@@ -784,6 +784,86 @@
       .presentation-wheel-area { width: 100%; }
       .presentation-wheel-shell { width: min(78vw, calc(100vw - 80px)); max-width: 100%; }
     }
+
+    /* Dopa-Gaki stage: saturated accents, a single clear impact and a quiet resting state. */
+    .deluxe-wheel .presentation-shell {
+      background: radial-gradient(ellipse at 12% 18%,#3d2169 0%,transparent 47%),
+                  radial-gradient(ellipse at 88% 66%,#075d76 0%,transparent 49%),
+                  radial-gradient(ellipse at 50% 50%,#251649,#080c20 76%);
+    }
+    .deluxe-wheel .presentation-shell::before {
+      opacity: .24;
+      background: repeating-conic-gradient(from 0deg,rgba(112,224,255,.16) 0deg 4deg,transparent 7deg 28deg);
+    }
+    .deluxe-wheel .presentation-shell::after {
+      background: radial-gradient(ellipse at 20% 20%,rgba(205,93,255,.22),transparent 40%),
+                  radial-gradient(ellipse at 80% 70%,rgba(37,217,248,.2),transparent 42%);
+    }
+    .deluxe-wheel .presentation-wheel-shell {
+      filter: drop-shadow(0 0 26px rgba(72,222,255,.45)) drop-shadow(0 0 15px rgba(243,119,255,.35));
+    }
+    .deluxe-wheel .presentation-wheel-shell::before {
+      border-color: #a9efff;
+      box-shadow: 0 0 18px #40d8f3,0 0 40px rgba(213,92,255,.36);
+    }
+    .deluxe-wheel .show-marquee > span:nth-child(3n+1) { background:#a9f5ff; box-shadow:0 0 10px #41d8ff,0 0 18px #41d8ff; }
+    .deluxe-wheel .show-marquee > span:nth-child(3n+2) { background:#ffd2fb; box-shadow:0 0 10px #f47ce6,0 0 18px #c45fff; }
+    .deluxe-wheel .show-marquee > span:nth-child(3n) { background:#fff4bc; box-shadow:0 0 10px #ffce6b,0 0 18px #ffce6b; }
+    .deluxe-wheel.final-stretch .show-marquee > span { animation-duration: 1.2s; }
+    .deluxe-wheel.final-stretch .presentation-shell::after {
+      background: radial-gradient(ellipse at center,rgba(255,212,112,.18),transparent 60%);
+    }
+    .deluxe-wheel .deluxe-countdown { text-shadow:0 3px 12px #13132d,0 0 35px #40d8f3,0 0 55px #c45fff; }
+    .deluxe-wheel .deluxe-curtain {
+      background: radial-gradient(ellipse at center,#201a3e 0%,#090b1e 75%);
+    }
+    .deluxe-wheel .deluxe-curtain-inner {
+      border-color:#a9efff;
+      text-shadow:0 0 16px #39c8ed;
+    }
+    /* One fading, localized light accent instead of a high-luminance full-screen flash. */
+    .deluxe-wheel.revealed .deluxe-flash {
+      background: radial-gradient(ellipse at center,rgba(255,219,129,.26),rgba(184,108,244,.12) 24%,transparent 58%);
+      animation: dopa-soft-impact .65s ease-out both;
+    }
+    .deluxe-wheel.revealed .presentation-content::before {
+      opacity:.35;
+      animation: dopa-reveal-rays 1.6s ease-out both;
+    }
+    .deluxe-wheel.revealed .show-result {
+      border-color:#ffe6a0;
+      background: radial-gradient(ellipse at 50% 0%,rgba(255,202,102,.22),transparent 66%),
+                  linear-gradient(145deg,#30234f,#171832 54%,#153d48);
+      box-shadow:0 0 0 5px rgba(255,232,169,.12),0 0 34px rgba(255,208,113,.36),
+                 0 0 65px rgba(135,113,255,.24),0 18px 70px rgba(3,4,15,.75);
+      animation: dopa-card-impact .75s cubic-bezier(.2,.8,.3,1) both;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-kicker {
+      color:#ffe9a9;
+      text-shadow:0 0 12px rgba(255,187,64,.6);
+    }
+    .deluxe-wheel.revealed .show-result .presentation-label {
+      color:#fffaf0;
+      animation: dopa-label-impact .6s cubic-bezier(.2,.8,.25,1) .08s both;
+    }
+    .deluxe-wheel.revealed .show-result::after { animation-iteration-count:1; }
+    @keyframes dopa-soft-impact { from {opacity:1;} to {opacity:0;} }
+    @keyframes dopa-reveal-rays { from {transform:scale(.85) rotate(-9deg);} to {transform:scale(1) rotate(0deg);} }
+    @keyframes dopa-card-impact {
+      0% {opacity:0;transform:scale(.88) translateY(8px);}
+      36% {opacity:1;transform:scale(1.035) translateY(0);}
+      63% {transform:scale(.99);}
+      100% {transform:scale(1);}
+    }
+    @keyframes dopa-label-impact {
+      0% {opacity:0;transform:scale(.94);}
+      45% {opacity:1;transform:scale(1.025);}
+      100% {opacity:1;transform:scale(1);}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .deluxe-wheel.revealed .show-result .presentation-label {animation:none;}
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
       .deluxe-wheel .presentation-shell::before, .deluxe-wheel .presentation-wheel-shell::before { animation: none; }
@@ -1563,7 +1643,14 @@
         renderResult(); burstConfetti(12);
       }
       let showAudioContext = null;
-      function playShowNote(frequency, duration = .15) {
+      const activeShowNotes = new Set();
+      function stopShowAudio() {
+        for (const oscillator of activeShowNotes) {
+          try { oscillator.stop(); } catch { /* Already ended. */ }
+        }
+        activeShowNotes.clear();
+      }
+      function playShowNote(frequency, duration = .15, options = {}) {
         if (!state.wheelSound || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         try {
           const AudioContextType = window.AudioContext || window.webkitAudioContext;
@@ -1572,14 +1659,28 @@
           if (showAudioContext.state === 'suspended') showAudioContext.resume().catch(() => {});
           const oscillator = showAudioContext.createOscillator();
           const gain = showAudioContext.createGain();
-          oscillator.type = 'sine';
-          oscillator.frequency.setValueAtTime(frequency,showAudioContext.currentTime);
-          gain.gain.setValueAtTime(.0001,showAudioContext.currentTime);
-          gain.gain.exponentialRampToValueAtTime(.1,showAudioContext.currentTime+.02);
-          gain.gain.exponentialRampToValueAtTime(.0001,showAudioContext.currentTime+duration);
+          const start = showAudioContext.currentTime + (options.delay || 0);
+          const attack = Math.min(.018,duration/3);
+          oscillator.type = options.type || 'sine';
+          oscillator.frequency.setValueAtTime(frequency,start);
+          if (options.endFrequency) oscillator.frequency.exponentialRampToValueAtTime(options.endFrequency,start+duration);
+          gain.gain.setValueAtTime(.0001,start);
+          gain.gain.exponentialRampToValueAtTime(options.volume || .065,start+attack);
+          gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
           oscillator.connect(gain); gain.connect(showAudioContext.destination);
-          oscillator.start(); oscillator.stop(showAudioContext.currentTime+duration+.02);
+          activeShowNotes.add(oscillator);
+          oscillator.onended = () => { activeShowNotes.delete(oscillator); oscillator.disconnect(); gain.disconnect(); };
+          oscillator.start(start); oscillator.stop(start+duration+.02);
         } catch { /* Sound is optional; drawing never depends on audio. */ }
+      }
+      function playShowFanfare() {
+        // An original, short, layered completion sound. No audio files or external resources.
+        playShowNote(156,.30,{endFrequency:64,volume:.075});
+        playShowNote(523.25,.42,{type:'triangle',volume:.035});
+        playShowNote(659.25,.42,{type:'triangle',volume:.026});
+        playShowNote(783.99,.50,{type:'triangle',volume:.028});
+        playShowNote(1046.5,.28,{delay:.13,volume:.04});
+        playShowNote(1318.51,.24,{delay:.24,volume:.028});
       }
       function launchDeluxeConfetti(token) {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1685,7 +1786,8 @@
           $('#deluxeCurtainText').textContent=t('deluxeSuspense');
           renderPresentationWheel(available,{wheelPending:selected.label,wheelStartRotation:startRotation,countdown:reduced ? '' : '3'});
           if (!dialog.open) dialog.showModal();
-          playShowNote(523,.16);
+          stopShowAudio();
+          playShowNote(523,.16,{type:'triangle'});
         } else if (dialog.open) {
           renderPresentationWheel(available,{wheelPending:selected.label,wheelStartRotation:startRotation});
         }
@@ -1705,10 +1807,8 @@
             renderPresentationResult();
             if (deluxe && !reduced) {
               launchDeluxeConfetti(token);
-              navigator.vibrate?.([35,55,90,60,130]);
-              for (const [tone,delay,duration] of [[659,0,.27],[784,110,.3],[988,220,.36],[1175,340,.48]]) {
-                setTimeout(()=>{ if (token===state.wheelSpinToken && dialog.open) playShowNote(tone,duration); },delay);
-              }
+              navigator.vibrate?.([45,55,85]);
+              playShowFanfare();
             }
           }
           if (!deluxe) burstConfetti();
@@ -1718,7 +1818,7 @@
           if (deluxe && !reduced && dialog.open) {
             // A brief suspense pause AFTER the wheel settles, not a fake near-miss.
             dialog.classList.add('suspense');
-            playShowNote(294,.4);
+            playShowNote(220,.17,{type:'triangle',endFrequency:110,volume:.045});
             setTimeout(finishSpin,720);
           } else finishSpin();
         }
@@ -1739,13 +1839,13 @@
             });
           }));
           if (deluxe && !reduced) {
-            playShowNote(392,.26);
+            playShowNote(196,.28,{type:'triangle',endFrequency:392,volume:.045});
             setTimeout(()=>{
               if (token!==state.wheelSpinToken || !dialog.open) return;
               dialog.classList.add('final-stretch');
               const current=$('#deluxeCountdown');
               if (current) current.textContent=t('deluxeFinalStretch');
-              playShowNote(440,.24);
+              playShowNote(440,.20,{type:'triangle',volume:.045});
             },5150);
           }
           setTimeout(afterWheelStops,reduced ? 30 : spinDuration);
@@ -1761,7 +1861,7 @@
                 void countdown.offsetWidth;
                 countdown.style.animation='';
               }
-              playShowNote(frequency,.16);
+              playShowNote(frequency,.16,{type:'triangle'});
             },delay);
           }
           setTimeout(beginSpin,2300);
@@ -1788,7 +1888,7 @@
         const center = size/2, radius = center-10, count = candidates.length, segment = Math.PI*2/count;
         const deluxe = Boolean(canvas.closest?.('.deluxe-wheel'));
         const colors = deluxe
-          ? ['#145c59','#433973','#204e83','#87374e','#98513a','#305769','#674474','#98701c']
+          ? ['#0c707c','#6537a0','#175bb1','#ad356d','#9c4e21','#176d62','#843c8e','#886014']
           : ['#dcefe8','#f4e8c9','#dde7f2','#eee1ec','#e7ead7','#f2dfd9','#dfecea','#eee9db'];
         for (let index = 0; index < count; index += 1) {
           const start = index*segment, end = start+segment;
@@ -2230,6 +2330,8 @@
         $('#helpButton').addEventListener('click', () => $('#helpDialog').showModal()); $('#helpCloseButton').addEventListener('click', () => $('#helpDialog').close());
         $('#presentationCloseButton').addEventListener('click', () => $('#presentationDialog').close());
         $('#presentationDialog').addEventListener('close', () => {
+          stopShowAudio();
+          if ($('#presentationDialog').classList.contains('deluxe-wheel')) navigator.vibrate?.(0);
           $('#presentationDialog').classList.remove('deluxe-wheel');
           $('#presentationDialog').classList.remove('revealed');
           $('#presentationDialog').classList.remove('final-stretch');

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- v1.2.0: Refined Dopa-Gaki stage lighting, wheel colors and winner impact; replaced the bright reveal flash with a localized soft accent and added an original layered opt-in fanfare. Audio and vibration stop when the dialog closes. Preserved secure selection, standard wheel behavior and reduced-motion support.
+
 - Corrected the full-screen mode name to ドパガキ / Dopa-Gaki. Bounded decompression for legacy shared links and added a merge-only GitHub Actions tag/Release pipeline that verifies and attaches both standalone HTML variants.
 
 - Renamed the full-screen wheel option to Dopa-Gaki / ドパガキ. Allowed randomized in-segment stopping points without changing equal-probability picks. Fixed overscroll on the winner screen and added confetti cannons, foil streamers, expanding light rings, and card glints with reduced-motion support. Added stop-angle and winner-scroll regressions.

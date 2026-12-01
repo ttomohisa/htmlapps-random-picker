@@ -46,3 +46,16 @@ test('The stop angle may land anywhere inside the preselected segment, not just 
   assert.notEqual(f.api.wheelStopAngle(0,5,0),f.api.wheelStopAngle(0,5,8400),
     'different randomness changes the stopping point');
 });
+
+for (const file of ['src/index.template.html','random-picker.html']) {
+  const html = fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  test(`${file}: Dopa-Gaki stage effects and audio stay scoped to the optional presentation`,()=>{
+    assert.match(html,/\.deluxe-wheel\.revealed \.show-result \{[\s\S]*?animation: dopa-card-impact/);
+    assert.match(html,/function playShowFanfare\(\)/);
+    assert.match(html,/if \(!state\.wheelSound \|\| matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\) return;/);
+    assert.match(html,/addEventListener\('close', \(\) => \{\s*stopShowAudio\(\);/);
+    assert.match(html,/wheelSound: false/);
+    assert.match(html,/const selected=available\[secureRandomInt\(available\.length\)\];/);
+    assert.match(html,/\.deluxe-wheel\.revealed \.show-result \.presentation-label \{animation:none;\}/);
+  });
+}

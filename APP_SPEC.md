@@ -72,8 +72,8 @@ The application is fully local. Names and candidate lists can contain class, sta
 - Animate a Canvas wheel to the selected segment.
 - Respect `prefers-reduced-motion` and complete nearly immediately when reduced motion is requested.
 - Wheel mode never changes the Pick-mode excluded-candidate pool.
-- Classic retains the compact wheel. Dopa-Gaki (label `ドパガキ` in JA and `Dopa-Gaki` in EN) opens a full-screen countdown, illuminated stage, dramatic stop, gold winner reveal, and layered confetti, foil streamers, cannons and rings.
-- Use optional browser-generated sound (off by default) and optional supported-device vibration; never fetch an audio asset.
+- Classic retains the compact wheel. Dopa-Gaki (label `ドパガキ` in JA and `Dopa-Gaki` in EN) opens a full-screen countdown, illuminated stage, dramatic stop, gold winner reveal, cyan/magenta stage lighting, a bounded spring-like winner entrance, and layered confetti, foil streamers, cannons and rings.
+- Use optional browser-generated sound (off by default), including an original layered completion chord, and supported-device vibration; cancel both when the presentation closes. Never fetch an audio asset.
 - Do not render or activate the wheel canvas when more than 200 candidates exist.
 - Reduced-motion preferences skip countdown, long spin, flashing, and confetti. Sound is always opt-in; no external audio or runtime network assets.
 
