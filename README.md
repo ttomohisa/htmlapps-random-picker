@@ -109,7 +109,7 @@ Use the wheel when the selection process itself should be visible.
 - Tap the wheel or the action button to spin.
 - Open the large view before spinning to show the wheel prominently during the animation.
 - The result remains visible after the wheel stops.
-- Select **Dopa-Gaki** for a full-screen countdown, chasing lights, suspense, a gold winner reveal on a cyan/magenta stage, a spring-like card entrance, foil, ribbons, expanding light rings, and a short synthesized fanfare. Sound is off by default; reduced-motion preferences skip animation.
+- Select **Dopa-Gaki** for a full-screen countdown, chasing lights, suspense, an oversized countdown, a rotating neon light tunnel, a huge gold winner title, peripheral fireworks, foil, ribbons, expanding light rings, and a short synthesized fanfare. Sound is off by default; reduced-motion preferences skip animation.
 
 The wheel supports up to 200 candidates. Each candidate has an equal chance, and the pointer can stop at different positions within its selected segment, away from segment boundaries. For larger lists, use Pick mode.
 

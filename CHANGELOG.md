@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- v1.2.0: Refined Dopa-Gaki stage lighting, wheel colors and winner impact; replaced the bright reveal flash with a localized soft accent and added an original layered opt-in fanfare. Audio and vibration stop when the dialog closes. Preserved secure selection, standard wheel behavior and reduced-motion support.
+- v1.2.0: Rebuilt the Dopa-Gaki stage with an oversized countdown, neon tunnel and moving rings, a spin progress line, oversized gold winner title and finite peripheral fireworks; replaced the bright reveal flash with a localized soft accent and added an original layered opt-in fanfare. Audio and vibration stop when the dialog closes. Preserved secure selection, standard wheel behavior and reduced-motion support.
 
 - Corrected the full-screen mode name to ドパガキ / Dopa-Gaki. Bounded decompression for legacy shared links and added a merge-only GitHub Actions tag/Release pipeline that verifies and attaches both standalone HTML variants.
 

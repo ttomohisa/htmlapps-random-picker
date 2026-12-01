@@ -864,6 +864,190 @@
       .deluxe-wheel.revealed .show-result .presentation-label {animation:none;}
     }
 
+
+    /* Stadium-scale stage, entirely decorative and clipped to the dialog. */
+    .dopa-scene, .dopa-fireworks { display:none; }
+    .deluxe-wheel .dopa-scene {
+      display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+      background:linear-gradient(115deg,transparent 12%,rgba(255,61,193,.13) 13%,transparent 14%,transparent 83%,rgba(28,237,255,.15) 84%,transparent 85%);
+    }
+    .dopa-tunnel,.dopa-orbit,.dopa-side {
+      position:absolute;pointer-events:none;
+    }
+    .dopa-tunnel {
+      inset:-48%;opacity:.60;
+      background:repeating-conic-gradient(from 8deg at 50% 50%,transparent 0deg 6deg,rgba(63,225,255,.3) 7deg 7.6deg,transparent 8deg 13deg,rgba(255,75,206,.27) 14deg 14.6deg,transparent 15deg 20deg);
+      -webkit-mask-image:radial-gradient(ellipse,transparent 13%,#000 38%,#000 70%);
+      mask-image:radial-gradient(ellipse,transparent 13%,#000 38%,#000 70%);
+      transform:rotate(-12deg);
+    }
+    .dopa-orbit {
+      width: min(91vw,88dvh);aspect-ratio:1;left:50%;top:50%;border-radius:50%;
+      border:clamp(3px,.6vmin,7px) solid #37e2ff;
+      box-shadow:0 0 16px #2dd7ff,0 0 45px rgba(31,200,255,.5),inset 0 0 30px rgba(197,72,255,.5);
+      opacity:.7;transform:translate(-50%,-50%) rotate(-20deg) scaleX(1.08);
+    }
+    .dopa-orbit:nth-child(3) {
+      width:min(96vw,98dvh);border-color:#f755c8;border-style:dashed;
+      box-shadow:0 0 14px rgba(255,76,201,.7);transform:translate(-50%,-50%) rotate(25deg) scaleX(1.1);
+    }
+    .dopa-side {
+      inset:5% auto 5% 0;width:clamp(17px,5vw,80px);
+      background:repeating-linear-gradient(145deg,#ff6fd6 0 7px,transparent 8px 20px);
+      opacity:.45;transform:skewY(-14deg);
+    }
+    .dopa-side:last-child {left:auto;right:0;background:repeating-linear-gradient(35deg,#54eaff 0 7px,transparent 8px 20px);}
+    .deluxe-wheel .presentation-shell {
+      background:radial-gradient(ellipse at 12% 20%,#a01a83 0%,transparent 50%),
+                 radial-gradient(ellipse at 90% 78%,#0059a6 0%,transparent 52%),
+                 radial-gradient(ellipse at center,#26325f 0%,#0b0730 70%,#080719 100%);
+    }
+    .deluxe-wheel .presentation-shell::before {animation:none;opacity:.13;}
+    .deluxe-wheel .presentation-shell::after {opacity:.8;}
+    .deluxe-wheel[data-dopa-phase="countdown"] .dopa-orbit {animation:dopa-orbit-in 2.3s ease-out both;}
+    .deluxe-wheel[data-dopa-phase="spin"] .dopa-tunnel {animation:dopa-tunnel-rush 7.35s cubic-bezier(.13,.6,.2,1) both;}
+    .deluxe-wheel[data-dopa-phase="spin"] .dopa-orbit {animation:dopa-orbit-spin 7.35s cubic-bezier(.12,.55,.25,1) both;}
+    .deluxe-wheel[data-dopa-phase="spin"] .dopa-orbit:nth-child(3) {animation-direction:reverse;}
+    .deluxe-wheel .presentation-wheel-shell {
+      width:min(67dvh,82vw,740px);
+      filter:drop-shadow(0 0 15px #31dfff) drop-shadow(0 0 36px rgba(245,77,207,.75));
+    }
+    .deluxe-wheel .presentation-wheel-shell::before {
+      inset:-11px;border:5px solid #d7f9ff;
+      box-shadow:0 0 0 5px #3c94da,0 0 24px #32d9ff,inset 0 0 18px #e282ff;
+      animation:none;
+    }
+    .deluxe-wheel .show-marquee {inset:-25px;}
+    .deluxe-wheel .show-marquee > span {width:clamp(8px,2.15vmin,17px);height:clamp(8px,2.15vmin,17px);}
+    .deluxe-wheel .show-marquee > span,
+    .deluxe-wheel.final-stretch .show-marquee > span {animation:none;opacity:.92;}
+    .deluxe-wheel .wheel-canvas {box-shadow:0 0 0 4px #ffedb2,0 0 0 8px #bb7f32,0 18px 45px #08091e;}
+    .deluxe-wheel .presentation-wheel-shell::after {border-right-color:#fff1ab;filter:drop-shadow(0 0 9px #ffbe37);z-index:5;}
+    .deluxe-wheel .deluxe-countdown:not([data-phase="spin"]) {
+      font-size:clamp(110px,43vmin,440px);font-style:italic;line-height:1;
+      color:#fff2a0;-webkit-text-stroke:clamp(2px,.55vmin,5px) #ac5300;
+      paint-order:stroke fill;
+      text-shadow:0 6px #a95005,0 12px #59285a,0 18px 0 #24194a,0 0 28px #ffb84c,0 0 55px #ff5bcc;
+      animation:dopa-count-impact .52s cubic-bezier(.15,.75,.28,1) both;
+    }
+    .deluxe-wheel .deluxe-countdown[data-phase="spin"] {
+      inset:auto 0 -12px;position:absolute;font-size:clamp(16px,3.5vmin,30px);
+      font-style:italic;color:#fff3bd;letter-spacing:.07em;text-shadow:0 3px #42134f,0 0 16px #f8bc4d;
+    }
+    .deluxe-wheel .presentation-wheel-note {visibility:hidden;}
+    .deluxe-wheel:not([data-dopa-phase]) .presentation-wheel-note {visibility:visible;}
+    .dopa-meter {display:none;}
+    .deluxe-wheel[data-dopa-phase="spin"] .dopa-meter {
+      display:block;position:absolute;left:15%;right:15%;bottom:0;height:4px;border-radius:4px;
+      overflow:hidden;background:rgba(255,255,255,.16);pointer-events:none;
+    }
+    .dopa-meter::before {content:"";display:block;width:100%;height:100%;transform-origin:left;
+      background:linear-gradient(90deg,#4ceaff,#f56ee9,#ffe171);animation:dopa-meter-fill 7.35s linear both;}
+    .deluxe-wheel.final-stretch .dopa-orbit {border-color:#ffcb55;}
+    .deluxe-wheel .deluxe-curtain {
+      background:radial-gradient(ellipse at center,#2b1451 0%,#0b071e 74%);
+    }
+    .deluxe-wheel .deluxe-curtain-inner {
+      border:0;transform:skew(-5deg);font-size:clamp(26px,7.8vmin,84px);
+      color:#ffdf80;text-shadow:0 4px #a65e18,0 8px #521c45,0 0 30px #d67bf1;
+      background:linear-gradient(100deg,transparent,#70215980,transparent);
+      box-shadow:0 3px 0 #e3a65c,0 -3px 0 #e3a65c;
+    }
+    .deluxe-wheel.revealed .presentation-shell {
+      background:radial-gradient(ellipse at 50% 48%,#754a2c 0%,#4b245d 26%,#18123d 64%,#070918 100%);
+    }
+    .deluxe-wheel.revealed .dopa-tunnel {
+      background:repeating-conic-gradient(from 5deg at 50% 50%,rgba(255,198,65,.40) 0deg 3deg,transparent 4deg 10deg,rgba(255,87,195,.23) 11deg 12deg,transparent 13deg 18deg);
+      animation:dopa-crown-rays 1.3s ease-out both;opacity:.85;
+    }
+    .deluxe-wheel.revealed .dopa-orbit {opacity:.35;border-color:#ffd36a;animation:none;}
+    .deluxe-wheel.revealed .presentation-content {background:none;position:relative;z-index:2;}
+    .deluxe-wheel.revealed .presentation-content::before {display:none;}
+    .deluxe-wheel.revealed .show-result {
+      width:min(100%,1050px);max-height:100%;padding:clamp(14px,3dvh,40px) clamp(10px,3vw,34px);
+      background:radial-gradient(ellipse at 50% 47%,rgba(35,14,56,.94),rgba(19,12,42,.9) 60%,rgba(19,12,42,.65) 100%);
+      border:3px solid #ffd56d;border-radius:clamp(12px,2.4vmin,26px);
+      box-shadow:0 0 0 3px #935322,0 0 0 7px #ffe8a655,0 0 30px #ed8e53,0 0 65px #d754d96b,inset 0 0 26px #b96adb48;
+      animation:dopa-card-impact .85s cubic-bezier(.13,.72,.26,1) both;
+    }
+    .deluxe-wheel.revealed .show-result::before {
+      inset:6px;border:1px solid #f5c85c88;
+    }
+    .deluxe-wheel.revealed .show-emblem {
+      width:clamp(40px,11vmin,112px);height:clamp(40px,11vmin,112px);
+      margin:0 auto clamp(6px,1.5dvh,18px);
+      border:3px solid #fff4b2;
+      background:radial-gradient(circle at 30% 20%,#ffffdf,#ffd055 48%,#d48b24 75%,#6c320a);
+      box-shadow:0 0 0 6px #eabd643b,0 0 32px #ffc95c;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-kicker {
+      font-size:clamp(34px,9.3vmin,112px);line-height:1.1;letter-spacing:.015em;margin:0;
+      font-style:italic;font-weight:950;color:#ffe77d;-webkit-text-stroke:1px #ffeb8a;paint-order:stroke fill;
+      text-shadow:0 3px #b8641f,0 7px #6f2e28,0 10px #2d1741,0 0 30px #fa9b43;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-label {
+      font-size:clamp(32px,min(12vw,11dvh),132px);line-height:1.13;letter-spacing:-.035em;
+      margin:clamp(10px,2.5dvh,30px) 0 0;color:#fffce9;
+      text-shadow:0 4px #4f276a,0 0 20px #f6b26c;
+      filter:none;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-sub:empty {display:none;}
+    .deluxe-wheel.revealed .show-result::after {
+      background:linear-gradient(112deg,transparent 25%,#73e8ff10 36%,#fff7c02e 47%,#e9aaff1a 55%,transparent 67%);
+      background-size:300% 100%;
+      animation:dopa-card-glint 1.4s ease-out .3s 1 both;
+    }
+    .deluxe-wheel .presentation-actions {
+      background:#0d0a24dd;z-index:6;border-color:#f0b85b55;
+    }
+    .deluxe-wheel .presentation-actions .primary {
+      background:linear-gradient(180deg,#fff3a1,#ffcf55);border:1px solid #fff3b6;color:#432c21;
+      box-shadow:0 3px #aa6b29,0 0 16px #e9a54d44;
+    }
+    .deluxe-wheel .dopa-fireworks {display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+    .dopa-firework {
+      position:absolute;left:var(--fx);top:var(--fy);width:1px;height:1px;
+    }
+    .dopa-firework i {
+      position:absolute;left:0;top:0;width:clamp(2px,.65vmin,6px);height:clamp(14px,3.5vmin,38px);
+      border-radius:5px;background:linear-gradient(var(--fire-color),transparent);
+      transform-origin:center top;opacity:0;
+      animation:dopa-firework 1.65s cubic-bezier(.12,.56,.4,1) var(--fire-delay) both;
+    }
+    .deluxe-confetti > .show-burst-ring {border-width:4px;box-shadow:0 0 24px var(--ring-color);}
+    @keyframes dopa-count-impact {
+      0% {opacity:.3;transform:scale(1.25) rotate(-6deg);}
+      45% {opacity:1;transform:scale(.96) rotate(-3deg);}
+      100% {opacity:1;transform:scale(1) rotate(-3deg);}
+    }
+    @keyframes dopa-tunnel-rush {from {transform:rotate(-40deg) scale(.85);}to {transform:rotate(225deg) scale(1.12);}}
+    @keyframes dopa-orbit-spin {from {transform:translate(-50%,-50%) rotate(-30deg) scaleX(1.1);}to {transform:translate(-50%,-50%) rotate(300deg) scaleX(1.1);}}
+    @keyframes dopa-orbit-in {from {transform:translate(-50%,-50%) scale(.72);}to {transform:translate(-50%,-50%) scale(1);}}
+    @keyframes dopa-meter-fill {from {transform:scaleX(0);}to {transform:scaleX(1);}}
+    @keyframes dopa-crown-rays {from {transform:rotate(-14deg) scale(.8);}to {transform:rotate(0) scale(1);}}
+    @keyframes dopa-firework {
+      0% {opacity:0;transform:rotate(var(--fire-angle)) translateY(0) scaleY(.2);}
+      12% {opacity:.95;}
+      60% {opacity:.75;}
+      100% {opacity:0;transform:rotate(var(--fire-angle)) translateY(var(--fire-distance)) scaleY(.48);}
+    }
+    @media (max-width:620px) {
+      .deluxe-wheel .presentation-wheel-shell {width:min(53dvh,73vw,480px);}
+      .deluxe-wheel .show-marquee {inset:-17px;}
+      .deluxe-wheel.revealed .show-result {width:100%;}
+    }
+    @media (max-height:460px) {
+      .deluxe-wheel .presentation-wheel-shell {width:min(43dvh,65vw,420px);}
+      .deluxe-wheel.revealed .show-result {padding:10px;}
+      .deluxe-wheel.revealed .show-emblem {width:34px;height:34px;margin-bottom:4px;}
+      .deluxe-wheel.revealed .show-result .presentation-kicker {font-size:clamp(24px,8dvh,40px);}
+      .deluxe-wheel.revealed .show-result .presentation-label {font-size:clamp(26px,10dvh,48px);margin-top:6px;}
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .deluxe-wheel .dopa-tunnel,.deluxe-wheel .dopa-orbit,.deluxe-wheel .dopa-meter,.deluxe-wheel .dopa-fireworks {display:none!important;}
+      .deluxe-wheel .dopa-scene {opacity:.4;}
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
       .deluxe-wheel .presentation-shell::before, .deluxe-wheel .presentation-wheel-shell::before { animation: none; }
@@ -1231,6 +1415,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg>
         </button>
       </div>
+      <div class="dopa-scene" aria-hidden="true"><div class="dopa-tunnel"></div><div class="dopa-orbit"></div><div class="dopa-orbit"></div><div class="dopa-side"></div><div class="dopa-side"></div></div>
       <div class="deluxe-confetti" id="deluxeConfetti" aria-hidden="true"></div>
       <div class="deluxe-curtain" id="deluxeCurtain" aria-hidden="true"><div class="deluxe-curtain-inner" id="deluxeCurtainText"></div></div>
       <div class="deluxe-flash" aria-hidden="true"></div>
@@ -1291,7 +1476,7 @@
           introTitle: 'ランダムピッカー', lead: '抽選・順番決め・チーム分け・ルーレットに対応。', localBadge: '完全ローカル処理',
           candidateTitle: '候補', candidateMetric: '候補', candidateDesc: '1行に1つずつ入力・貼り付け', candidateInputLabel: '候補入力', candidatePlaceholder: '田中\n鈴木\n佐藤\n高木', items: '件', remaining: '残り',
           sample: 'サンプル', shareCandidates: '候補を共有', savedLists: '保存リスト', savedListsTitle: '候補リストを保存', listName: 'リスト名', listNamePlaceholder: '例: 3年A組', saveList: '保存', saveListHint: '現在の候補をこの端末に最大30件保存します。同じ名前は確認して置き換えます。', savedListsEmpty: '保存したリストはまだありません。', loadList: '読み込む', deleteList: '削除', listSaved: '「{name}」を保存しました', listUpdated: '「{name}」を更新しました', listLoaded: '「{name}」を読み込みました', listDeleted: '「{name}」を削除しました', listNameRequired: 'リスト名を入力してください。', listSourceRequired: '保存する候補を入力してください。', organize: '整理', trimLines: '前後の空白を整理', removeBlank: '空行を削除', removeDuplicates: '重複を削除', clear: 'すべて消去',
-          modePick: '抽選', modeOrder: '順番', modeTeams: 'チーム', modeWheel: 'ルーレット', pickCount: '抽選数', nextDraw: '次の抽選', excludeSelected: '選んだ候補を除外', excludeSelectedHint: '当選済みを次回から外す', orderPresentation: '大きく表示するとき', oneByOne: '1人ずつ発表', showAll: '一覧で表示', teamSplitMethod: '分け方', splitByCount: 'チーム数', splitBySize: '1チームの人数', teamCount: 'チーム数', teamSize: '1チームの人数', teamPreview: '分けた結果', teamSummaryCount: '{people}人 → {teams}チーム（{min}〜{max}人）', teamSummarySize: '{people}人 → {teams}チーム（最大{size}人）', wheelStyleLabel: '演出', wheelStyleClassic: '通常', wheelStyleDeluxe: 'ドパガキ', wheelSound: '効果音', wheelSoundHint: '初期設定はオフ', deluxeReady: 'いよいよ抽選', deluxeSpinning: '運命のルーレット', deluxeFinalStretch: 'あと少し…', deluxeSuspense: '結果発表', deluxeWinner: '当選！', wheelDisplay: '表示', openLargeWheel: '大きなルーレットで回す', distribution: '分け方', balancedTeams: '人数を均等に', balancedTeamsHint: '差は最大1人',
+          modePick: '抽選', modeOrder: '順番', modeTeams: 'チーム', modeWheel: 'ルーレット', pickCount: '抽選数', nextDraw: '次の抽選', excludeSelected: '選んだ候補を除外', excludeSelectedHint: '当選済みを次回から外す', orderPresentation: '大きく表示するとき', oneByOne: '1人ずつ発表', showAll: '一覧で表示', teamSplitMethod: '分け方', splitByCount: 'チーム数', splitBySize: '1チームの人数', teamCount: 'チーム数', teamSize: '1チームの人数', teamPreview: '分けた結果', teamSummaryCount: '{people}人 → {teams}チーム（{min}〜{max}人）', teamSummarySize: '{people}人 → {teams}チーム（最大{size}人）', wheelStyleLabel: '演出', wheelStyleClassic: '通常', wheelStyleDeluxe: 'ドパガキ', wheelSound: '効果音', wheelSoundHint: '初期設定はオフ', deluxeReady: 'いよいよ抽選', deluxeSpinning: '回転中！', deluxeFinalStretch: 'まもなく停止！', deluxeSuspense: '結果発表', deluxeWinner: '当選！', wheelDisplay: '表示', openLargeWheel: '大きなルーレットで回す', distribution: '分け方', balancedTeams: '人数を均等に', balancedTeamsHint: '差は最大1人',
           runPick: '選ぶ', runOrder: '順番を決める', runTeams: 'チーム分けする', runWheel: 'ルーレットを回す', fairRandom: '各候補を同じ確率で抽選', restorePool: '除外をすべて戻す',
           resultTitle: '結果', copy: 'コピー', copyPick: '当選者をコピー', copyOrder: '順番をコピー', copyOrderNumbered: '番号ありでコピー', copyOrderPlain: '番号なしでコピー', copyTeams: 'チームをコピー', copyWheel: '当選者をコピー', present: '大きく表示', emptyResultTitle: '候補を入力すると抽選できます', emptyResultBody: '候補は1行に1つ。重複した名前も別候補として扱います。', again: 'もう一度', share: '共有',
           historyTitle: '抽選履歴', historyDesc: '最近の結果を最大50件記録', clearHistory: '履歴を消去', clearHistoryShort: '消去', historyEmpty: 'まだ抽選結果はありません。', cancel: 'キャンセル', clearCandidatesConfirmTitle: '候補をすべて消去しますか？', clearCandidatesConfirmBody: '入力中の候補と、この候補リストの抽選履歴・除外状態が消去されます。', clearCandidatesConfirmAction: 'すべて消去', clearHistoryConfirmTitle: '抽選履歴を消去しますか？', clearHistoryConfirmBody: 'この候補リストの抽選・ルーレット履歴をすべて消去します。候補一覧は残ります。', clearHistoryConfirmAction: '履歴を消去',
@@ -1311,7 +1496,7 @@
           introTitle: 'Random Picker', lead: 'Pick, shuffle, make teams, or spin a wheel.', localBadge: 'Fully local processing',
           candidateTitle: 'Candidates', candidateMetric: 'Items', candidateDesc: 'Enter or paste one item per line', candidateInputLabel: 'Candidate list', candidatePlaceholder: 'Alex\nJamie\nTaylor\nMorgan', items: 'items', remaining: 'left',
           sample: 'Sample', shareCandidates: 'Share candidates', savedLists: 'Saved lists', savedListsTitle: 'Save candidate list', listName: 'List name', listNamePlaceholder: 'e.g. Class 3A', saveList: 'Save', saveListHint: 'Save up to 30 named lists on this device. Confirm to replace a matching name.', savedListsEmpty: 'No saved lists yet.', loadList: 'Load', deleteList: 'Delete', listSaved: 'Saved “{name}”', listUpdated: 'Updated “{name}”', listLoaded: 'Loaded “{name}”', listDeleted: 'Deleted “{name}”', listNameRequired: 'Enter a list name.', listSourceRequired: 'Enter candidates to save.', organize: 'Clean up', trimLines: 'Trim line whitespace', removeBlank: 'Remove blank lines', removeDuplicates: 'Remove duplicates', clear: 'Clear all',
-          modePick: 'Pick', modeOrder: 'Order', modeTeams: 'Teams', modeWheel: 'Wheel', pickCount: 'Number to pick', nextDraw: 'Next draw', excludeSelected: 'Remove selected items', excludeSelectedHint: 'Keep winners out of the next draw', orderPresentation: 'When shown large', oneByOne: 'Reveal one by one', showAll: 'Show full list', teamSplitMethod: 'Split by', splitByCount: 'Number of teams', splitBySize: 'People per team', teamCount: 'Number of teams', teamSize: 'People per team', teamPreview: 'Resulting groups', teamSummaryCount: '{people} people → {teams} teams ({min}–{max} each)', teamSummarySize: '{people} people → {teams} teams (up to {size} each)', wheelStyleLabel: 'Style', wheelStyleClassic: 'Classic', wheelStyleDeluxe: 'Dopa-Gaki', wheelSound: 'Sound effects', wheelSoundHint: 'Off by default', deluxeReady: 'Ready to draw', deluxeSpinning: 'Here we go', deluxeFinalStretch: 'Almost there…', deluxeSuspense: 'And the winner is…', deluxeWinner: 'WINNER!', wheelDisplay: 'Display', openLargeWheel: 'Spin a large wheel', distribution: 'Distribution', balancedTeams: 'Balance team sizes', balancedTeamsHint: 'Difference is at most one',
+          modePick: 'Pick', modeOrder: 'Order', modeTeams: 'Teams', modeWheel: 'Wheel', pickCount: 'Number to pick', nextDraw: 'Next draw', excludeSelected: 'Remove selected items', excludeSelectedHint: 'Keep winners out of the next draw', orderPresentation: 'When shown large', oneByOne: 'Reveal one by one', showAll: 'Show full list', teamSplitMethod: 'Split by', splitByCount: 'Number of teams', splitBySize: 'People per team', teamCount: 'Number of teams', teamSize: 'People per team', teamPreview: 'Resulting groups', teamSummaryCount: '{people} people → {teams} teams ({min}–{max} each)', teamSummarySize: '{people} people → {teams} teams (up to {size} each)', wheelStyleLabel: 'Style', wheelStyleClassic: 'Classic', wheelStyleDeluxe: 'Dopa-Gaki', wheelSound: 'Sound effects', wheelSoundHint: 'Off by default', deluxeReady: 'Ready to draw', deluxeSpinning: 'SPIN!', deluxeFinalStretch: 'FINAL TURN!', deluxeSuspense: 'And the winner is…', deluxeWinner: 'WINNER!', wheelDisplay: 'Display', openLargeWheel: 'Spin a large wheel', distribution: 'Distribution', balancedTeams: 'Balance team sizes', balancedTeamsHint: 'Difference is at most one',
           runPick: 'Pick', runOrder: 'Randomize order', runTeams: 'Make teams', runWheel: 'Spin the wheel', fairRandom: 'Equal chance for every candidate', restorePool: 'Restore all removed items',
           resultTitle: 'Result', copy: 'Copy', copyPick: 'Copy winners', copyOrder: 'Copy order', copyOrderNumbered: 'Copy with numbers', copyOrderPlain: 'Copy names only', copyTeams: 'Copy teams', copyWheel: 'Copy winner', present: 'Show large', emptyResultTitle: 'Enter candidates to start', emptyResultBody: 'Use one item per line. Duplicate labels are treated as separate candidates.', again: 'Again', share: 'Share',
           historyTitle: 'Draw history', historyDesc: 'Up to 50 recent results', clearHistory: 'Clear history', clearHistoryShort: 'Clear', historyEmpty: 'No draw results yet.', cancel: 'Cancel', clearCandidatesConfirmTitle: 'Clear all candidates?', clearCandidatesConfirmBody: 'This clears the candidate list plus its draw history and removed-item state.', clearCandidatesConfirmAction: 'Clear all', clearHistoryConfirmTitle: 'Clear draw history?', clearHistoryConfirmBody: 'This clears all Pick and Wheel history for this candidate list. The candidates remain.', clearHistoryConfirmAction: 'Clear history',
@@ -1675,12 +1860,38 @@
       }
       function playShowFanfare() {
         // An original, short, layered completion sound. No audio files or external resources.
-        playShowNote(156,.30,{endFrequency:64,volume:.075});
+        playShowNote(175,.33,{endFrequency:55,volume:.085});
+        playShowNote(261.63,.39,{type:'triangle',volume:.035});
         playShowNote(523.25,.42,{type:'triangle',volume:.035});
         playShowNote(659.25,.42,{type:'triangle',volume:.026});
         playShowNote(783.99,.50,{type:'triangle',volume:.028});
         playShowNote(1046.5,.28,{delay:.13,volume:.04});
         playShowNote(1318.51,.24,{delay:.24,volume:.028});
+        playShowNote(1567.98,.24,{delay:.36,volume:.024});
+        playShowNote(1046.5,.47,{type:'triangle',delay:.44,volume:.027});
+      }
+      function launchDopaFireworks(root,onPhone) {
+        const layer=document.createElement('div');
+        layer.className='dopa-fireworks';
+        // Peripheral, finite bursts. No flashing full-screen overlay and no frame loop.
+        const positions=onPhone ? [[8,20],[91,21],[10,77],[89,77]] : [[11,19],[89,19],[9,76],[91,76],[30,11],[70,88]];
+        const colors=['#ffd477','#45e8ff','#f78adf','#b79cff'];
+        positions.forEach(([x,y],index)=>{
+          const fire=document.createElement('div');
+          fire.className='dopa-firework';
+          fire.style.setProperty('--fx',x+'%');
+          fire.style.setProperty('--fy',y+'%');
+          for(let ray=0;ray<(onPhone?14:20);ray+=1){
+            const spark=document.createElement('i');
+            spark.style.setProperty('--fire-angle',(ray*360/(onPhone?14:20)+index*11)+'deg');
+            spark.style.setProperty('--fire-distance',(onPhone?55+secureRandomInt(55):90+secureRandomInt(105))+'px');
+            spark.style.setProperty('--fire-color',colors[(index+ray)%colors.length]);
+            spark.style.setProperty('--fire-delay',(index*115+secureRandomInt(150))+'ms');
+            fire.append(spark);
+          }
+          layer.append(fire);
+        });
+        root.append(layer);
       }
       function launchDeluxeConfetti(token) {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1688,6 +1899,7 @@
         root.innerHTML = '';
         const palette = ['#ffda69','#fff3c3','#6fe7c7','#86b4f0','#f895a4','#ffffff','#db8dff'];
         const onPhone = matchMedia('(max-width: 620px)').matches;
+        launchDopaFireworks(root,onPhone);
         // A larger layered celebration: falling foil, cannons, streamers and light rings.
         // CSS transforms drive every effect; no per-frame JavaScript and no remote assets.
         for (let index=0; index<(onPhone ? 108 : 190); index+=1) {
@@ -1782,6 +1994,8 @@
         if (deluxe) {
           dialog.classList.add('deluxe-wheel');
           dialog.classList.remove('revealed','final-stretch','suspense');
+          if (!reduced) dialog.dataset.dopaPhase='countdown';
+          else delete dialog.dataset.dopaPhase;
           $('#deluxeConfetti').innerHTML='';
           $('#deluxeCurtainText').textContent=t('deluxeSuspense');
           renderPresentationWheel(available,{wheelPending:selected.label,wheelStartRotation:startRotation,countdown:reduced ? '' : '3'});
@@ -1801,6 +2015,7 @@
           addHistory([selected],'wheel'); saveState(); renderResult(); updateCandidateStats();
           if (dialog.open) {
             if (deluxe) {
+              delete dialog.dataset.dopaPhase;
               dialog.classList.remove('suspense','final-stretch');
               dialog.classList.add('revealed');
             }
@@ -1817,6 +2032,7 @@
           if (token!==state.wheelSpinToken) return;
           if (deluxe && !reduced && dialog.open) {
             // A brief suspense pause AFTER the wheel settles, not a fake near-miss.
+            dialog.dataset.dopaPhase='suspense';
             dialog.classList.add('suspense');
             playShowNote(220,.17,{type:'triangle',endFrequency:110,volume:.045});
             setTimeout(finishSpin,720);
@@ -1827,6 +2043,7 @@
           state.wheelRotation=finalRotation;
           const countdown=$('#deluxeCountdown');
           if (deluxe && countdown && dialog.open) {
+            if (!reduced) dialog.dataset.dopaPhase='spin';
             countdown.textContent=t('deluxeSpinning');
             countdown.dataset.phase='spin';
           }
@@ -1840,6 +2057,8 @@
           }));
           if (deluxe && !reduced) {
             playShowNote(196,.28,{type:'triangle',endFrequency:392,volume:.045});
+            playShowNote(130,.24,{endFrequency:65,volume:.055});
+            playShowNote(523,.23,{delay:.10,type:'triangle',volume:.03});
             setTimeout(()=>{
               if (token!==state.wheelSpinToken || !dialog.open) return;
               dialog.classList.add('final-stretch');
@@ -1888,7 +2107,7 @@
         const center = size/2, radius = center-10, count = candidates.length, segment = Math.PI*2/count;
         const deluxe = Boolean(canvas.closest?.('.deluxe-wheel'));
         const colors = deluxe
-          ? ['#0c707c','#6537a0','#175bb1','#ad356d','#9c4e21','#176d62','#843c8e','#886014']
+          ? ['#007ca4','#7320b3','#1747c4','#c1207e','#bb4f17','#00836c','#ad319c','#9a6810']
           : ['#dcefe8','#f4e8c9','#dde7f2','#eee1ec','#e7ead7','#f2dfd9','#dfecea','#eee9db'];
         for (let index = 0; index < count; index += 1) {
           const start = index*segment, end = start+segment;
@@ -2167,6 +2386,8 @@
           countdown.setAttribute('aria-live','polite');
           countdown.textContent=options.countdown ?? t('deluxeReady');
           area.append(countdown);
+          const meter=document.createElement('div');
+          meter.className='dopa-meter'; meter.setAttribute('aria-hidden','true'); area.append(meter);
         }
         const canvas = $('#presentationWheelCanvas'); const displayRotation = options.wheelStartRotation ?? state.wheelRotation; canvas.style.setProperty('--wheel-rotation',`${displayRotation}deg`); drawWheel(canvas,candidates);
         const shell = area.querySelector('.wheel-shell');
@@ -2265,6 +2486,7 @@
         const canPreviewWheel = state.mode === 'wheel' && candidates.length > 0 && candidates.length <= MAX_WHEEL;
         if (!state.result && !canPreviewWheel) return;
         const dialog=$('#presentationDialog');
+        delete dialog.dataset.dopaPhase;
         dialog.classList.toggle('deluxe-wheel',state.mode === 'wheel' && state.wheelStyle === 'deluxe');
         dialog.classList.toggle('revealed',state.mode === 'wheel' && state.wheelStyle === 'deluxe' && state.result?.type === 'wheel');
         if (canPreviewWheel && (!state.result || state.result.type !== 'wheel')) renderPresentationWheel(candidates);
@@ -2331,6 +2553,7 @@
         $('#presentationCloseButton').addEventListener('click', () => $('#presentationDialog').close());
         $('#presentationDialog').addEventListener('close', () => {
           stopShowAudio();
+          delete $('#presentationDialog').dataset.dopaPhase;
           if ($('#presentationDialog').classList.contains('deluxe-wheel')) navigator.vibrate?.(0);
           $('#presentationDialog').classList.remove('deluxe-wheel');
           $('#presentationDialog').classList.remove('revealed');

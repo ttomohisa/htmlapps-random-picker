@@ -59,3 +59,16 @@ for (const file of ['src/index.template.html','random-picker.html']) {
     assert.match(html,/\.deluxe-wheel\.revealed \.show-result \.presentation-label \{animation:none;\}/);
   });
 }
+
+for (const file of ['src/index.template.html','random-picker.html']) {
+  const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  test(`${file}: Dopa-Gaki stadium has bounded stage phases and decorative fireworks`,()=>{
+    for (const phase of ['countdown','spin','suspense']) assert.ok(html.includes("dialog.dataset.dopaPhase='"+phase+"'"));
+    assert.ok(html.includes('delete dialog.dataset.dopaPhase;'));
+    assert.ok(html.includes("delete $('#presentationDialog').dataset.dopaPhase;"));
+    assert.match(html,/class="dopa-scene" aria-hidden="true"/);
+    assert.match(html,/launchDopaFireworks\(root,onPhone\)/);
+    assert.match(html,/animation:dopa-firework 1\.65s/);
+    assert.match(html,/\.dopa-fireworks \{display:none!important;\}/);
+  });
+}
