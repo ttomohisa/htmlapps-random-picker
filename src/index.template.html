@@ -1161,11 +1161,27 @@
       color:#2c1306;background:linear-gradient(#ffefb3,#e9b54d 52%,#ac691e);border:1px solid #ffe8a0;
       box-shadow:0 3px #63360a,0 0 12px #b87a2a55;
     }
+    .deluxe-wheel .dopa-scene {
+      background:radial-gradient(ellipse at 50% 48%,#60150c55,transparent 62%),
+        linear-gradient(90deg,#09090b,transparent 17%,transparent 83%,#09090b),
+        repeating-linear-gradient(120deg,#141418 0 2px,#0c0c0f 2px 5px);
+    }
+    .deluxe-wheel.final-stretch .dopa-scene {
+      background:radial-gradient(ellipse at 50% 48%,#45100855,#080709 75%);
+    }
+    .deluxe-wheel.revealed .dopa-scene {
+      background:radial-gradient(ellipse at 50% 48%,#a85b2455,#381009 45%,#080709 82%);
+    }
+    .deluxe-wheel.revealed .deluxe-flash {
+      background:radial-gradient(ellipse at center,#ffd87b33,#e14d231a 28%,transparent 58%);
+    }
+    .deluxe-wheel .presentation-head {z-index:7;}
     /* Two distinct, center-origin expanding shockwaves. No strobing or whole-screen white flash. */
     .dopa-impact-layer {display:none;}
     .deluxe-wheel .dopa-impact-layer {
       display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4;
     }
+    .deluxe-wheel.suspense .dopa-impact-layer {z-index:6;}
     .dopa-shockwave {
       position:absolute;top:50%;left:50%;width:clamp(54px,12vmin,120px);aspect-ratio:1;
       border-radius:50%;border:clamp(4px,1vmin,9px) solid var(--impact-color,#ffd66d);

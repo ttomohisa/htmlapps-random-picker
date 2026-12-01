@@ -226,9 +226,15 @@ async function main() {
         await page.screenshot({path:path.join(evidence,'show-slowdown-ja-390.png')});
         await page.locator('#presentationDialog.suspense').waitFor({timeout:8000});
         assert.equal(await page.locator('#dopaImpact .dopa-shockwave').count(),1,'one stop shockwave');
+        const stoppedIndex=await page.locator('#presentationWheelCanvas').evaluate(canvas=>{
+          const m=new DOMMatrixReadOnly(getComputedStyle(canvas).transform);
+          const angle=((360-Math.atan2(m.b,m.a)*180/Math.PI)%360+360)%360;
+          return Math.floor(angle/90);
+        });
         await page.locator('#presentationDialog.revealed .show-result .presentation-label').waitFor({timeout:6000});
         const selected=(await page.locator('#presentationDialog .show-result .presentation-label').textContent()).trim();
         assert.ok(['ラーメン','カレー','寿司','焼肉'].includes(selected),'Show winner is a real candidate');
+        assert.equal(selected,['ラーメン','カレー','寿司','焼肉'][stoppedIndex],'actual final pointer angle matches winner');
         assert.equal(await page.locator('#historyList .history-item').count(),1,'one recorded draw');
         assert.ok(await page.locator('#deluxeConfetti > .show-cannon').count()>=50,'left and right confetti cannons');
         assert.ok(await page.locator('#deluxeConfetti > .show-streamer').count()>=18,'falling metallic streamers');
