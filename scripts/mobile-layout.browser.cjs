@@ -79,6 +79,7 @@ async function controls(page, width, height, label) {
     assert.equal(await page.locator('#presentationDialog').isVisible(),true,label + ': show opens fullscreen');
     await page.locator('#presentationDialog.revealed .presentation-label').waitFor();
     assert.equal(await page.locator('.dopa-firework').count(),0,label + ': reduced motion skips fireworks');
+    assert.equal(await page.locator('.dopa-shockwave').count(),0,label + ': reduced motion skips shockwaves');
     assert.equal(await page.locator('#presentationDialog .dopa-tunnel').isVisible(),false,label + ': reduced motion hides tunnel');
     assert.ok(['Alpha','Beta','Gamma'].includes((await page.locator('#presentationDialog .presentation-label').textContent()).trim()),label + ': show selects one candidate');
     await page.locator('#presentationCloseButton').click();
@@ -213,15 +214,18 @@ async function main() {
             };
           }
         });
-        await page.locator('#wheelSound').check();
+        await page.locator('#wheelSoundRow .switch-track').click();
+        assert.equal(await page.locator('#wheelSound').isChecked(),true,'sound toggle enabled');
         await page.locator('#runButton').click();
         await page.locator('#presentationDialog.deluxe-wheel').waitFor();
         assert.equal(await page.locator('#presentationDialog .show-marquee > span').count(),32,'32 marquee lamps');
         assert.equal(await page.locator('#presentationDialog').getAttribute('data-dopa-phase'),'countdown');
         await page.locator('#presentationDialog[data-dopa-phase="spin"] .dopa-meter').waitFor();
         await page.screenshot({path:path.join(evidence,'show-spin-ja-390.png')});
-        await page.locator('#presentationDialog.final-stretch').waitFor({timeout:14000});
+        await page.locator('#presentationDialog.final-stretch[data-dopa-phase="slowdown"]').waitFor({timeout:14000});
+        await page.screenshot({path:path.join(evidence,'show-slowdown-ja-390.png')});
         await page.locator('#presentationDialog.suspense').waitFor({timeout:8000});
+        assert.equal(await page.locator('#dopaImpact .dopa-shockwave').count(),1,'one stop shockwave');
         await page.locator('#presentationDialog.revealed .show-result .presentation-label').waitFor({timeout:6000});
         const selected=(await page.locator('#presentationDialog .show-result .presentation-label').textContent()).trim();
         assert.ok(['ラーメン','カレー','寿司','焼肉'].includes(selected),'Show winner is a real candidate');
@@ -229,6 +233,7 @@ async function main() {
         assert.ok(await page.locator('#deluxeConfetti > .show-cannon').count()>=50,'left and right confetti cannons');
         assert.ok(await page.locator('#deluxeConfetti > .show-streamer').count()>=18,'falling metallic streamers');
         assert.equal(await page.locator('#deluxeConfetti > .show-burst-ring').count(),3,'expanding light rings');
+        assert.equal(await page.locator('#dopaImpact .dopa-shockwave').count(),2,'two reveal shockwaves');
         assert.equal(await page.locator('#deluxeConfetti .dopa-firework').count(),4,'four bounded phone fireworks');
         assert.equal(await page.locator('#deluxeConfetti .dopa-firework i').count(),56,'bounded number of firework rays');
         const audio=await page.evaluate(()=>window.__showAudioTest);

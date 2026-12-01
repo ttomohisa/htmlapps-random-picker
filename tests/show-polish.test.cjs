@@ -81,9 +81,23 @@ for (const file of ['src/index.template.html','random-picker.html']) {
     assert.match(html,/compressor\.connect\(output\); output\.connect\(ctx\.destination\)/);
     assert.match(html,/gain\.connect\(showAudioBus\)/);
     assert.doesNotMatch(html,/gain\.connect\(showAudioContext\.destination\)/);
-    assert.match(html,/beat<18/);
+    assert.match(html,/beat<13/);
     assert.match(html,/stopShowAudio\(\);\s*playShowFanfare\(\);/);
     assert.match(html,/if\(!state\.wheelSound\) stopShowAudio\(\)/);
     assert.match(html,/visibilitychange',\(\)=>\{if\(document\.hidden\) stopShowAudio\(\);\}/);
+  });
+}
+
+for (const file of ['src/index.template.html','random-picker.html']) {
+  const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  test(`${file}: cabinet stage uses real deceleration and finite shockwaves`,()=>{
+    assert.match(html,/const brakeRotation=finalRotation-135/);
+    assert.match(html,/dialog.dataset.dopaPhase='slowdown'/);
+    assert.match(html,/setTimeout\(afterWheelStops,2200\)/);
+    assert.match(html,/new DOMMatrixReadOnly/);
+    assert.match(html,/now-lastTick>=95/);
+    assert.match(html,/launchDopaShockwave\('stop'\)/);
+    assert.match(html,/launchDopaShockwave\('reveal'\)/);
+    assert.match(html,/\['#ffe29b',0,920,13\],\['#e65326',220,980,15\]/);
   });
 }

@@ -1048,6 +1048,154 @@
       .deluxe-wheel .dopa-scene {opacity:.4;}
     }
 
+
+    /* Cabinet-style stage: red lacquer, machined metal, embossed gold and physical lamps. */
+    .deluxe-wheel .presentation-shell {
+      background:radial-gradient(ellipse at 50% 43%,#461009 0%,#1d0606 40%,#070709 76%);
+    }
+    .deluxe-wheel .presentation-shell::before,.deluxe-wheel .presentation-shell::after {display:none;}
+    .deluxe-wheel .dopa-scene {
+      inset:0;
+      background:linear-gradient(90deg,#09090b,transparent 17%,transparent 83%,#09090b),
+        repeating-linear-gradient(120deg,#141418 0 2px,#0c0c0f 2px 5px);
+    }
+    .deluxe-wheel .dopa-scene::before {
+      content:"";position:absolute;inset:clamp(7px,2vmin,24px);border-radius:clamp(12px,3vmin,34px);
+      border:clamp(6px,1.7vmin,18px) solid #a96b20;
+      border-top-color:#fff1b2;border-left-color:#e9bd5b;border-right-color:#6c3910;border-bottom-color:#60320b;
+      box-shadow:0 0 0 3px #160b03,0 0 0 5px #ac803d,inset 0 0 0 3px #f4cf79,inset 0 0 25px #000,0 0 28px #000;
+    }
+    .deluxe-wheel .dopa-scene::after {
+      content:"";position:absolute;left:12%;right:12%;top:3%;height:clamp(5px,1.1vmin,12px);
+      background:repeating-linear-gradient(90deg,#ffcf70 0 12px,#9b180e 12px 16px,#16120a 16px 24px);
+      box-shadow:0 0 12px #e48b34;border-radius:3px;
+    }
+    .deluxe-wheel .dopa-tunnel {
+      inset:5%;transform:none;opacity:.55;mask-image:none;-webkit-mask-image:none;
+      background:repeating-conic-gradient(from 0deg at 50% 48%,transparent 0deg 11deg,#6c140d 12deg 14deg,transparent 15deg 25deg,#8b5a204d 26deg 27deg,transparent 28deg 36deg);
+    }
+    .deluxe-wheel .dopa-orbit {border-color:#ae742e;border-width:2px;opacity:.45;box-shadow:0 0 14px #8b4d19;}
+    .deluxe-wheel .dopa-orbit:nth-child(3) {border-color:#f3c767;box-shadow:none;}
+    .deluxe-wheel .dopa-side {
+      inset:15% auto 15% 2.2%;width:clamp(10px,3vw,48px);border:1px solid #b38339;
+      border-radius:6px;transform:none;opacity:1;
+      background:repeating-linear-gradient(180deg,#fff1a5 0 3px,#c76b15 4px 10px,#4c0a09 11px 15px,#18120b 16px 23px);
+      box-shadow:0 0 9px #a9421c,inset 0 0 5px #1c0801;
+    }
+    .deluxe-wheel .dopa-side:last-child {left:auto;right:2.2%;background:repeating-linear-gradient(180deg,#fff1a5 0 3px,#c76b15 4px 10px,#4c0a09 11px 15px,#18120b 16px 23px);}
+    .deluxe-wheel .presentation-head,.deluxe-wheel .presentation-actions {padding-inline:max(24px,env(safe-area-inset-left),env(safe-area-inset-right));}
+    .deluxe-wheel .presentation-content {padding:clamp(10px,2vmin,25px) clamp(22px,6vw,78px);overflow:hidden;}
+    .deluxe-wheel .presentation-wheel-shell {
+      width:min(60dvh,72vw,660px);
+      filter:drop-shadow(0 0 10px #f2a93f) drop-shadow(0 0 29px #a82013);
+    }
+    .deluxe-wheel .presentation-wheel-shell::before {
+      inset:-12px;border:6px solid #d0a256;border-top-color:#fff4bd;border-left-color:#e9b957;border-bottom-color:#633006;border-right-color:#88480e;
+      box-shadow:0 0 0 4px #321a0b,0 0 0 8px #f3c565,0 0 28px #d07922,inset 0 0 16px #2a1006;animation:none;
+    }
+    .deluxe-wheel .show-marquee {inset:-23px;}
+    .deluxe-wheel .show-marquee > span:nth-child(n) {
+      background:radial-gradient(circle at 35% 25%,#fffbe2,#ffd66b 40%,#bb4b12 78%,#58210b);
+      border:1px solid #ffecab;box-shadow:0 0 8px #f3a447;opacity:.95;animation:none;
+    }
+    .deluxe-wheel .show-marquee > span:nth-child(4n) {
+      background:radial-gradient(circle at 35% 25%,#ffe1b3,#e53b20 52%,#6e0a09 86%);box-shadow:0 0 8px #e83415;
+    }
+    .deluxe-wheel .wheel-canvas {box-shadow:0 0 0 3px #ffedb2,0 0 0 7px #713d13,0 14px 38px #000;}
+    .deluxe-wheel .presentation-wheel-shell::after {border-right-color:#ffe27b;filter:drop-shadow(0 0 5px #f44f24);}
+    .deluxe-wheel .wheel-area.spinning .wheel-shell::after {animation:none;}
+    .deluxe-wheel .deluxe-countdown:not([data-phase="spin"]) {
+      color:#ffdb73;-webkit-text-stroke:clamp(3px,.7vmin,7px) #6c1709;
+      text-shadow:0 5px #ba6d18,0 10px #582006,0 16px #100503,0 0 25px #ff6b23;
+    }
+    .deluxe-wheel .dopa-meter::before {background:linear-gradient(90deg,#a92c11,#f1a32c,#ffe39b);}
+    .deluxe-wheel .deluxe-countdown[data-phase="spin"] {color:#ffeeb1;text-shadow:0 2px #6d2109,0 0 10px #e17625;}
+    .deluxe-wheel.final-stretch .presentation-shell {background:radial-gradient(ellipse at center,#290504,#070608 72%);}
+    .deluxe-wheel.final-stretch .dopa-tunnel {opacity:.25;animation:none;}
+    .deluxe-wheel.final-stretch .dopa-orbit {animation:none;opacity:.25;}
+    .deluxe-wheel.final-stretch .presentation-wheel-shell {
+      filter:drop-shadow(0 0 7px #fbc55f) drop-shadow(0 0 20px #b21b12);
+    }
+    .deluxe-wheel.final-stretch .presentation-wheel-shell::before {border-color:#ffb93e;border-bottom-color:#713207;}
+    .deluxe-wheel.final-stretch .deluxe-countdown[data-phase="spin"] {
+      color:#fff0b0;font-size:clamp(18px,4.5vmin,38px);font-style:italic;
+      text-shadow:0 3px #8c2809,0 0 12px #f68a23;
+    }
+    .deluxe-wheel.final-stretch .dopa-meter {display:block;bottom:0;height:4px;}
+    .deluxe-wheel.final-stretch .dopa-meter::before {animation-duration:2.2s;background:linear-gradient(90deg,#76250d,#e79a27,#ffdd83);}
+    .deluxe-wheel .deluxe-curtain {
+      background:radial-gradient(ellipse at center,#360e07f5,#080608fc 72%);
+    }
+    .deluxe-wheel .deluxe-curtain-inner {
+      border:0;color:#ffdd74;background:linear-gradient(90deg,transparent,#82231588,transparent);
+      text-shadow:0 4px #9b4210,0 8px #431009,0 0 24px #b14a11;
+      box-shadow:0 3px #f0b755,0 -3px #f0b755;
+    }
+    .deluxe-wheel.revealed .presentation-shell {
+      background:radial-gradient(ellipse at center,#6d3915 0%,#400e07 35%,#0d0708 76%);
+    }
+    .deluxe-wheel.revealed .dopa-tunnel {
+      inset:3%;opacity:.85;mask-image:none;-webkit-mask-image:none;
+      background:repeating-conic-gradient(from 2deg at 50% 48%,#ecaa3c44 0deg 3deg,transparent 4deg 12deg,#a7271940 13deg 16deg,transparent 17deg 24deg);
+      animation:dopa-crown-rays 1.15s ease-out both;
+    }
+    .deluxe-wheel.revealed .show-result {
+      width:min(100%,980px);padding:clamp(16px,3dvh,42px) clamp(12px,3vw,36px);
+      background:radial-gradient(ellipse at center,#451309f5,#190807f5 62%,#130c0afa);
+      border:clamp(4px,1vmin,10px) solid #e4ab45;border-top-color:#fff2b6;border-left-color:#ecca72;border-right-color:#a46a20;border-bottom-color:#68340e;
+      border-radius:clamp(12px,2vmin,22px);
+      box-shadow:0 0 0 2px #210d05,0 0 0 5px #ba7928,0 0 28px #cf791c,inset 0 0 24px #d58b2b40;
+      animation:dopa-card-impact .78s cubic-bezier(.13,.72,.26,1) both;
+    }
+    .deluxe-wheel.revealed .show-emblem {background:radial-gradient(circle at 35% 15%,#fff6b7,#edbd50 42%,#a85913 80%);box-shadow:0 0 0 5px #e2a94833,0 0 24px #f8bd51;}
+    .deluxe-wheel.revealed .show-result .presentation-kicker {
+      color:#ffdf72;font-size:clamp(36px,13vmin,144px);font-weight:950;
+      -webkit-text-stroke:clamp(1px,.26vmin,3px) #ffdd75;
+      text-shadow:0 4px #b46510,0 8px #6e2008,0 12px #2b0804,0 0 24px #fd972b;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-label {
+      color:#fff5d1;text-shadow:0 3px #743112,0 0 12px #b87532;filter:none;
+    }
+    .deluxe-wheel .presentation-actions {background:#0b0909ee;border-color:#a16c2e;}
+    .deluxe-wheel .presentation-actions .primary {
+      color:#2c1306;background:linear-gradient(#ffefb3,#e9b54d 52%,#ac691e);border:1px solid #ffe8a0;
+      box-shadow:0 3px #63360a,0 0 12px #b87a2a55;
+    }
+    /* Two distinct, center-origin expanding shockwaves. No strobing or whole-screen white flash. */
+    .dopa-impact-layer {display:none;}
+    .deluxe-wheel .dopa-impact-layer {
+      display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4;
+    }
+    .dopa-shockwave {
+      position:absolute;top:50%;left:50%;width:clamp(54px,12vmin,120px);aspect-ratio:1;
+      border-radius:50%;border:clamp(4px,1vmin,9px) solid var(--impact-color,#ffd66d);
+      box-shadow:0 0 10px var(--impact-color,#ffd66d),inset 0 0 10px var(--impact-color,#ffd66d);
+      opacity:0;transform:translate(-50%,-50%) scale(.4);
+      animation:dopa-shockwave var(--impact-duration,.85s) cubic-bezier(.11,.67,.24,1) var(--impact-delay,0ms) both;
+    }
+    .dopa-shockwave::before {
+      content:"";position:absolute;inset:-8%;border:1px solid var(--impact-color,#ffd66d);border-radius:50%;opacity:.55;
+    }
+    @keyframes dopa-shockwave {
+      0% {opacity:.0;transform:translate(-50%,-50%) scale(.4);}
+      12% {opacity:.86;}
+      55% {opacity:.48;}
+      100% {opacity:0;transform:translate(-50%,-50%) scale(var(--impact-scale,11));}
+    }
+    @media (max-width:620px) {
+      .deluxe-wheel .presentation-wheel-shell {width:min(52dvh,69vw,480px);}
+      .deluxe-wheel .show-marquee {inset:-16px;}
+    }
+    @media (max-height:460px) {
+      .deluxe-wheel .presentation-wheel-shell {width:min(40dvh,62vw,420px);}
+      .deluxe-wheel.revealed .show-result {padding:8px;}
+      .deluxe-wheel.revealed .show-result .presentation-kicker {font-size:clamp(23px,8dvh,40px);}
+      .deluxe-wheel.revealed .show-result .presentation-label {font-size:clamp(24px,10dvh,48px);}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .deluxe-wheel .dopa-impact-layer,.deluxe-wheel .dopa-meter {display:none!important;}
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
       .deluxe-wheel .presentation-shell::before, .deluxe-wheel .presentation-wheel-shell::before { animation: none; }
@@ -1416,6 +1564,7 @@
         </button>
       </div>
       <div class="dopa-scene" aria-hidden="true"><div class="dopa-tunnel"></div><div class="dopa-orbit"></div><div class="dopa-orbit"></div><div class="dopa-side"></div><div class="dopa-side"></div></div>
+      <div class="dopa-impact-layer" id="dopaImpact" aria-hidden="true"></div>
       <div class="deluxe-confetti" id="deluxeConfetti" aria-hidden="true"></div>
       <div class="deluxe-curtain" id="deluxeCurtain" aria-hidden="true"><div class="deluxe-curtain-inner" id="deluxeCurtainText"></div></div>
       <div class="deluxe-flash" aria-hidden="true"></div>
@@ -1476,7 +1625,7 @@
           introTitle: 'ランダムピッカー', lead: '抽選・順番決め・チーム分け・ルーレットに対応。', localBadge: '完全ローカル処理',
           candidateTitle: '候補', candidateMetric: '候補', candidateDesc: '1行に1つずつ入力・貼り付け', candidateInputLabel: '候補入力', candidatePlaceholder: '田中\n鈴木\n佐藤\n高木', items: '件', remaining: '残り',
           sample: 'サンプル', shareCandidates: '候補を共有', savedLists: '保存リスト', savedListsTitle: '候補リストを保存', listName: 'リスト名', listNamePlaceholder: '例: 3年A組', saveList: '保存', saveListHint: '現在の候補をこの端末に最大30件保存します。同じ名前は確認して置き換えます。', savedListsEmpty: '保存したリストはまだありません。', loadList: '読み込む', deleteList: '削除', listSaved: '「{name}」を保存しました', listUpdated: '「{name}」を更新しました', listLoaded: '「{name}」を読み込みました', listDeleted: '「{name}」を削除しました', listNameRequired: 'リスト名を入力してください。', listSourceRequired: '保存する候補を入力してください。', organize: '整理', trimLines: '前後の空白を整理', removeBlank: '空行を削除', removeDuplicates: '重複を削除', clear: 'すべて消去',
-          modePick: '抽選', modeOrder: '順番', modeTeams: 'チーム', modeWheel: 'ルーレット', pickCount: '抽選数', nextDraw: '次の抽選', excludeSelected: '選んだ候補を除外', excludeSelectedHint: '当選済みを次回から外す', orderPresentation: '大きく表示するとき', oneByOne: '1人ずつ発表', showAll: '一覧で表示', teamSplitMethod: '分け方', splitByCount: 'チーム数', splitBySize: '1チームの人数', teamCount: 'チーム数', teamSize: '1チームの人数', teamPreview: '分けた結果', teamSummaryCount: '{people}人 → {teams}チーム（{min}〜{max}人）', teamSummarySize: '{people}人 → {teams}チーム（最大{size}人）', wheelStyleLabel: '演出', wheelStyleClassic: '通常', wheelStyleDeluxe: 'ドパガキ', wheelSound: '効果音', wheelSoundHint: '音量に注意（初期設定はオフ）', deluxeReady: 'いよいよ抽選', deluxeSpinning: '回転中！', deluxeFinalStretch: 'まもなく停止！', deluxeSuspense: '結果発表', deluxeWinner: '当選！', wheelDisplay: '表示', openLargeWheel: '大きなルーレットで回す', distribution: '分け方', balancedTeams: '人数を均等に', balancedTeamsHint: '差は最大1人',
+          modePick: '抽選', modeOrder: '順番', modeTeams: 'チーム', modeWheel: 'ルーレット', pickCount: '抽選数', nextDraw: '次の抽選', excludeSelected: '選んだ候補を除外', excludeSelectedHint: '当選済みを次回から外す', orderPresentation: '大きく表示するとき', oneByOne: '1人ずつ発表', showAll: '一覧で表示', teamSplitMethod: '分け方', splitByCount: 'チーム数', splitBySize: '1チームの人数', teamCount: 'チーム数', teamSize: '1チームの人数', teamPreview: '分けた結果', teamSummaryCount: '{people}人 → {teams}チーム（{min}〜{max}人）', teamSummarySize: '{people}人 → {teams}チーム（最大{size}人）', wheelStyleLabel: '演出', wheelStyleClassic: '通常', wheelStyleDeluxe: 'ドパガキ', wheelSound: '効果音', wheelSoundHint: '音量に注意（初期設定はオフ）', deluxeReady: 'いよいよ抽選', deluxeSpinning: '回転中！', deluxeFinalStretch: 'まもなく停止…', deluxeSuspense: '結果発表', deluxeWinner: '当選！', wheelDisplay: '表示', openLargeWheel: '大きなルーレットで回す', distribution: '分け方', balancedTeams: '人数を均等に', balancedTeamsHint: '差は最大1人',
           runPick: '選ぶ', runOrder: '順番を決める', runTeams: 'チーム分けする', runWheel: 'ルーレットを回す', fairRandom: '各候補を同じ確率で抽選', restorePool: '除外をすべて戻す',
           resultTitle: '結果', copy: 'コピー', copyPick: '当選者をコピー', copyOrder: '順番をコピー', copyOrderNumbered: '番号ありでコピー', copyOrderPlain: '番号なしでコピー', copyTeams: 'チームをコピー', copyWheel: '当選者をコピー', present: '大きく表示', emptyResultTitle: '候補を入力すると抽選できます', emptyResultBody: '候補は1行に1つ。重複した名前も別候補として扱います。', again: 'もう一度', share: '共有',
           historyTitle: '抽選履歴', historyDesc: '最近の結果を最大50件記録', clearHistory: '履歴を消去', clearHistoryShort: '消去', historyEmpty: 'まだ抽選結果はありません。', cancel: 'キャンセル', clearCandidatesConfirmTitle: '候補をすべて消去しますか？', clearCandidatesConfirmBody: '入力中の候補と、この候補リストの抽選履歴・除外状態が消去されます。', clearCandidatesConfirmAction: 'すべて消去', clearHistoryConfirmTitle: '抽選履歴を消去しますか？', clearHistoryConfirmBody: 'この候補リストの抽選・ルーレット履歴をすべて消去します。候補一覧は残ります。', clearHistoryConfirmAction: '履歴を消去',
@@ -1496,7 +1645,7 @@
           introTitle: 'Random Picker', lead: 'Pick, shuffle, make teams, or spin a wheel.', localBadge: 'Fully local processing',
           candidateTitle: 'Candidates', candidateMetric: 'Items', candidateDesc: 'Enter or paste one item per line', candidateInputLabel: 'Candidate list', candidatePlaceholder: 'Alex\nJamie\nTaylor\nMorgan', items: 'items', remaining: 'left',
           sample: 'Sample', shareCandidates: 'Share candidates', savedLists: 'Saved lists', savedListsTitle: 'Save candidate list', listName: 'List name', listNamePlaceholder: 'e.g. Class 3A', saveList: 'Save', saveListHint: 'Save up to 30 named lists on this device. Confirm to replace a matching name.', savedListsEmpty: 'No saved lists yet.', loadList: 'Load', deleteList: 'Delete', listSaved: 'Saved “{name}”', listUpdated: 'Updated “{name}”', listLoaded: 'Loaded “{name}”', listDeleted: 'Deleted “{name}”', listNameRequired: 'Enter a list name.', listSourceRequired: 'Enter candidates to save.', organize: 'Clean up', trimLines: 'Trim line whitespace', removeBlank: 'Remove blank lines', removeDuplicates: 'Remove duplicates', clear: 'Clear all',
-          modePick: 'Pick', modeOrder: 'Order', modeTeams: 'Teams', modeWheel: 'Wheel', pickCount: 'Number to pick', nextDraw: 'Next draw', excludeSelected: 'Remove selected items', excludeSelectedHint: 'Keep winners out of the next draw', orderPresentation: 'When shown large', oneByOne: 'Reveal one by one', showAll: 'Show full list', teamSplitMethod: 'Split by', splitByCount: 'Number of teams', splitBySize: 'People per team', teamCount: 'Number of teams', teamSize: 'People per team', teamPreview: 'Resulting groups', teamSummaryCount: '{people} people → {teams} teams ({min}–{max} each)', teamSummarySize: '{people} people → {teams} teams (up to {size} each)', wheelStyleLabel: 'Style', wheelStyleClassic: 'Classic', wheelStyleDeluxe: 'Dopa-Gaki', wheelSound: 'Sound effects', wheelSoundHint: 'Check your volume (off by default)', deluxeReady: 'Ready to draw', deluxeSpinning: 'SPIN!', deluxeFinalStretch: 'FINAL TURN!', deluxeSuspense: 'And the winner is…', deluxeWinner: 'WINNER!', wheelDisplay: 'Display', openLargeWheel: 'Spin a large wheel', distribution: 'Distribution', balancedTeams: 'Balance team sizes', balancedTeamsHint: 'Difference is at most one',
+          modePick: 'Pick', modeOrder: 'Order', modeTeams: 'Teams', modeWheel: 'Wheel', pickCount: 'Number to pick', nextDraw: 'Next draw', excludeSelected: 'Remove selected items', excludeSelectedHint: 'Keep winners out of the next draw', orderPresentation: 'When shown large', oneByOne: 'Reveal one by one', showAll: 'Show full list', teamSplitMethod: 'Split by', splitByCount: 'Number of teams', splitBySize: 'People per team', teamCount: 'Number of teams', teamSize: 'People per team', teamPreview: 'Resulting groups', teamSummaryCount: '{people} people → {teams} teams ({min}–{max} each)', teamSummarySize: '{people} people → {teams} teams (up to {size} each)', wheelStyleLabel: 'Style', wheelStyleClassic: 'Classic', wheelStyleDeluxe: 'Dopa-Gaki', wheelSound: 'Sound effects', wheelSoundHint: 'Check your volume (off by default)', deluxeReady: 'Ready to draw', deluxeSpinning: 'SPIN!', deluxeFinalStretch: 'FINAL TURN', deluxeSuspense: 'And the winner is…', deluxeWinner: 'WINNER!', wheelDisplay: 'Display', openLargeWheel: 'Spin a large wheel', distribution: 'Distribution', balancedTeams: 'Balance team sizes', balancedTeamsHint: 'Difference is at most one',
           runPick: 'Pick', runOrder: 'Randomize order', runTeams: 'Make teams', runWheel: 'Spin the wheel', fairRandom: 'Equal chance for every candidate', restorePool: 'Restore all removed items',
           resultTitle: 'Result', copy: 'Copy', copyPick: 'Copy winners', copyOrder: 'Copy order', copyOrderNumbered: 'Copy with numbers', copyOrderPlain: 'Copy names only', copyTeams: 'Copy teams', copyWheel: 'Copy winner', present: 'Show large', emptyResultTitle: 'Enter candidates to start', emptyResultBody: 'Use one item per line. Duplicate labels are treated as separate candidates.', again: 'Again', share: 'Share',
           historyTitle: 'Draw history', historyDesc: 'Up to 50 recent results', clearHistory: 'Clear history', clearHistoryShort: 'Clear', historyEmpty: 'No draw results yet.', cancel: 'Cancel', clearCandidatesConfirmTitle: 'Clear all candidates?', clearCandidatesConfirmBody: 'This clears the candidate list plus its draw history and removed-item state.', clearCandidatesConfirmAction: 'Clear all', clearHistoryConfirmTitle: 'Clear draw history?', clearHistoryConfirmBody: 'This clears all Pick and Wheel history for this candidate list. The candidates remain.', clearHistoryConfirmAction: 'Clear history',
@@ -1942,10 +2091,10 @@
         playShowNoise(0,.16,.06,'highpass',4800,8500);
       }
       function playShowSpinScore() {
-        // A fixed 7.35-second stage score, not dependent on the chosen candidate.
-        // 150 BPM: drums, bass and bright synth chords; silence before the reveal.
+        // A fixed opening score, not dependent on the chosen candidate.
+        // 150 BPM: the first 5.15 seconds carry drums and bass; real pointer ticks take over during braking.
         const chordRoots=[130.81,146.83,174.61,196];
-        for(let beat=0;beat<18;beat+=1) {
+        for(let beat=0;beat<13;beat+=1) {
           const at=beat*.4;
           const root=chordRoots[Math.min(3,Math.floor(beat/4))];
           showKick(at,.14);
@@ -1959,8 +2108,8 @@
         }
         playShowNoise(0,.65,.12,'bandpass',420,5400,true);
         playShowNote(110,.48,{endFrequency:880,type:'sawtooth',cutoff:2200,volume:.095});
-        playShowNoise(5.15,2.08,.11,'bandpass',650,6500,true);
-        for(let i=0;i<10;i+=1) showSnare(5.25+i*.19,.07+i*.004);
+        playShowNoise(4.1,.90,.09,'bandpass',650,4400,true);
+        for(let i=0;i<4;i+=1) showSnare(4.25+i*.19,.07+i*.004);
       }
       function playShowFanfare() {
         // Stadium victory sting: impact, brass chords, melodic flourish, crash and sparkle.
@@ -1993,12 +2142,50 @@
         playShowNote(65.41,1.3,{delay:1.17,type:'triangle',volume:.15,sustain:.65});
         showKick(1.62,.13);showSnare(1.85,.075);showKick(2.08,.12);
       }
+      function launchDopaShockwave(phase) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const layer=$('#dopaImpact');
+        layer.innerHTML='';
+        const waves=phase==='stop'
+          ? [['#e9893e',0,580,7]]
+          : [['#ffe29b',0,920,13],['#e65326',220,980,15]];
+        for(const [color,delay,duration,scale] of waves) {
+          const ring=document.createElement('div');ring.className='dopa-shockwave';
+          ring.style.setProperty('--impact-color',color);
+          ring.style.setProperty('--impact-delay',delay+'ms');
+          ring.style.setProperty('--impact-duration',duration+'ms');
+          ring.style.setProperty('--impact-scale',scale);
+          layer.append(ring);
+        }
+      }
+      function playDopaPointerTicks(canvas,count,token,dialog) {
+        // Sample the displayed angle, not a made-up near miss. Cap audio rate on dense wheels.
+        if(!canvas || !state.wheelSound) return;
+        let previous=null,lastTick=-Infinity;
+        function frame(now) {
+          if(token!==state.wheelSpinToken || !dialog.open || dialog.dataset.dopaPhase!=='slowdown' || !state.wheelSound) return;
+          try {
+            const transform=getComputedStyle(canvas).transform;
+            const m=new DOMMatrixReadOnly(transform==='none'?undefined:transform);
+            const angle=((360-Math.atan2(m.b,m.a)*180/Math.PI)%360+360)%360;
+            const index=Math.floor(angle/(360/count));
+            if(previous!==null && index!==previous && now-lastTick>=95) {
+              playShowNote(760,.075,{type:'triangle',endFrequency:420,volume:.11});
+              playShowNoise(0,.055,.055,'bandpass',2400,1100);
+              lastTick=now;
+            }
+            previous=index;
+            requestAnimationFrame(frame);
+          } catch { /* Optional visual/audio synchronization. */ }
+        }
+        requestAnimationFrame(frame);
+      }
       function launchDopaFireworks(root,onPhone) {
         const layer=document.createElement('div');
         layer.className='dopa-fireworks';
         // Peripheral, finite bursts. No flashing full-screen overlay and no frame loop.
         const positions=onPhone ? [[8,20],[91,21],[10,77],[89,77]] : [[11,19],[89,19],[9,76],[91,76],[30,11],[70,88]];
-        const colors=['#ffd477','#45e8ff','#f78adf','#b79cff'];
+        const colors=['#ffd477','#f89b4e','#ee5540','#f7e8b7'];
         positions.forEach(([x,y],index)=>{
           const fire=document.createElement('div');
           fire.className='dopa-firework';
@@ -2120,6 +2307,7 @@
           if (!reduced) dialog.dataset.dopaPhase='countdown';
           else delete dialog.dataset.dopaPhase;
           $('#deluxeConfetti').innerHTML='';
+          $('#dopaImpact').innerHTML='';
           $('#deluxeCurtainText').textContent=t('deluxeSuspense');
           renderPresentationWheel(available,{wheelPending:selected.label,wheelStartRotation:startRotation,countdown:reduced ? '' : '3'});
           if (!dialog.open) dialog.showModal();
@@ -2144,6 +2332,7 @@
             }
             renderPresentationResult();
             if (deluxe && !reduced) {
+              launchDopaShockwave('reveal');
               launchDeluxeConfetti(token);
               navigator.vibrate?.([45,55,85]);
               stopShowAudio();
@@ -2159,7 +2348,8 @@
             dialog.dataset.dopaPhase='suspense';
             dialog.classList.add('suspense');
             stopShowAudio();
-            showKick(0,.15);
+            showKick(0,.18);
+            launchDopaShockwave('stop');
             setTimeout(finishSpin,720);
           } else finishSpin();
         }
@@ -2173,23 +2363,49 @@
             countdown.dataset.phase='spin';
           }
           const canvases=$$('.wheel-canvas');
+          if (deluxe && !reduced && canvases.length) {
+            // Two real forward-motion stages. The last 135 degrees are reserved
+            // for controlled deceleration, independent of the selected label.
+            const brakeRotation=finalRotation-135;
+            requestAnimationFrame(()=>requestAnimationFrame(()=>{
+              if(token!==state.wheelSpinToken || !dialog.open) return;
+              canvases.forEach(canvas=>{
+                canvas.classList.add('spinning');
+                canvas.style.transitionDuration='5150ms';
+                canvas.style.transitionTimingFunction='cubic-bezier(.08,.56,.52,.88)';
+                canvas.style.setProperty('--wheel-rotation',brakeRotation+'deg');
+              });
+              playShowSpinScore();
+              setTimeout(()=>{
+                if(token!==state.wheelSpinToken || !dialog.open) return;
+                dialog.classList.add('final-stretch');
+                dialog.dataset.dopaPhase='slowdown';
+                const current=$('#deluxeCountdown');
+                if(current) current.textContent=t('deluxeFinalStretch');
+                const meter=dialog.querySelector('.dopa-meter');
+                if(meter) {meter.style.display='none';void meter.offsetWidth;meter.style.display='';}
+                stopShowAudio();
+                // Low sustained tone and the actual pointer crossing sounds leave room for the stop.
+                playShowNote(110,2.08,{type:'triangle',volume:.085,attack:.08,sustain:.62});
+                playShowNoise(0,.65,.08,'lowpass',460,130);
+                canvases.forEach(canvas=>{
+                  canvas.style.transitionDuration='2200ms';
+                  canvas.style.transitionTimingFunction='cubic-bezier(.14,.45,.25,1)';
+                  canvas.style.setProperty('--wheel-rotation',finalRotation+'deg');
+                });
+                playDopaPointerTicks($('#presentationWheelCanvas'),available.length,token,dialog);
+                setTimeout(afterWheelStops,2200);
+              },5150);
+            }));
+            return;
+          }
           if (canvases.length) requestAnimationFrame(()=>requestAnimationFrame(()=>{
             if (token!==state.wheelSpinToken) return;
             canvases.forEach(canvas=>{
               canvas.classList.add('spinning');
-              canvas.style.setProperty('--wheel-rotation',`${state.wheelRotation}deg`);
+              canvas.style.setProperty('--wheel-rotation',state.wheelRotation+'deg');
             });
           }));
-          if (deluxe && !reduced) {
-            playShowSpinScore();
-            setTimeout(()=>{
-              if (token!==state.wheelSpinToken || !dialog.open) return;
-              dialog.classList.add('final-stretch');
-              const current=$('#deluxeCountdown');
-              if (current) current.textContent=t('deluxeFinalStretch');
-              // The final drum fill is already scheduled by playShowSpinScore.
-            },5150);
-          }
           setTimeout(afterWheelStops,reduced ? 30 : spinDuration);
         }
         if (deluxe && !reduced) {
@@ -2230,7 +2446,7 @@
         const center = size/2, radius = center-10, count = candidates.length, segment = Math.PI*2/count;
         const deluxe = Boolean(canvas.closest?.('.deluxe-wheel'));
         const colors = deluxe
-          ? ['#007ca4','#7320b3','#1747c4','#c1207e','#bb4f17','#00836c','#ad319c','#9a6810']
+          ? ['#9a2517','#5b1e21','#926017','#163b71','#923319','#175749','#6d316e','#7b4a16']
           : ['#dcefe8','#f4e8c9','#dde7f2','#eee1ec','#e7ead7','#f2dfd9','#dfecea','#eee9db'];
         for (let index = 0; index < count; index += 1) {
           const start = index*segment, end = start+segment;
@@ -2685,6 +2901,7 @@
           $('#presentationDialog').classList.remove('final-stretch');
           $('#presentationDialog').classList.remove('suspense');
           $('#deluxeConfetti').innerHTML='';
+          $('#dopaImpact').innerHTML='';
           if (state.isSpinning && state.mode === 'wheel' && state.wheelStyle === 'deluxe') {
             state.wheelSpinToken += 1; state.isSpinning = false; state.wheelRotation = 0;
             renderResult(); updateCandidateStats();
