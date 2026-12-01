@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Rebuilt Dopa-Gaki's screen composition with an inset LCD, original SVG machined-metal bezel, side lamp columns, separate control deck and phase status. Retained the actual wheel, existing timing, shockwaves, and accessibility preferences.
+
 - Enlarged the finale typography and metal side plates, added a mechanical crown and finite radial impact rays, and strengthened the synthesized stop and reveal accents. Preserved timing, odds and sound/motion preferences.
 
 - Removed the spin gauge, opaque stop curtain and medal/card. Added gold stage wings, a visible stop stamp, a continuous braking soundtrack and full-stage winner banner; shortened the actual-stop pause to 420ms.

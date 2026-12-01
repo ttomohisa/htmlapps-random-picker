@@ -258,6 +258,9 @@ async function main() {
         await page.locator('#presentationDialog.deluxe-wheel').waitFor();
         assert.equal(await page.locator('#presentationDialog .show-marquee > span').count(),32,'32 marquee lamps');
         assert.equal(await page.locator('.dopa-meter').count(),0,'spin gauge removed');
+        assert.equal(await page.locator('.dopa-cabinet').isVisible(),true,'mechanical bezel visible');
+        assert.equal(await page.locator('.dopa-lcd-status').isVisible(),true,'LCD status visible');
+        await bounds(page.locator('#presentationCloseButton'),390,844,'cabinet close');
         // Do not take screenshots on the critical path of transient stages.
         await page.locator('#presentationDialog.revealed .show-result .presentation-label').waitFor({timeout:20000});
         const stage=await page.evaluate(()=>window.__showStageTest);

@@ -1337,6 +1337,140 @@
       .deluxe-wheel.revealed .show-result .presentation-kicker,.deluxe-wheel.revealed .show-result .presentation-label {animation:none;}
     }
 
+
+    /* Mechanical cabinet redesign. The LCD, not the wheel decoration, defines the layout. */
+    .dopa-cabinet {display:none;}
+    .deluxe-wheel .presentation-shell {
+      isolation:isolate;
+      background:#100f12;
+      grid-template-rows:auto minmax(0,1fr) auto;
+    }
+    .deluxe-wheel .dopa-scene {
+      background:radial-gradient(ellipse at 50% 50%,#36110c 0%,#170a0a 49%,#0c0c0f 78%);
+    }
+    .deluxe-wheel .dopa-scene::before,.deluxe-wheel .dopa-scene::after,
+    .deluxe-wheel .dopa-side,.deluxe-wheel .dopa-orbit {display:none;}
+    .deluxe-wheel .dopa-cabinet {
+      display:block;position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;
+    }
+    .dopa-cabinet > svg {display:block;width:100%;height:100%;}
+    .dopa-cabinet .cabinet-lamp {fill:#a63723;}
+    .deluxe-wheel.final-stretch .cabinet-lamp,.deluxe-wheel.suspense .cabinet-lamp {fill:#edb54e;}
+    .deluxe-wheel.revealed .cabinet-lamp {fill:#f5cf7b;}
+    .deluxe-wheel .presentation-head {
+      min-height:clamp(52px,8dvh,80px);padding-top:max(8px,env(safe-area-inset-top));
+      padding-inline:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));
+      align-items:center;justify-content:space-between;z-index:8;
+    }
+    .dopa-brand {display:none;}
+    .deluxe-wheel .dopa-brand {
+      display:block;margin-left:clamp(4px,2vw,24px);
+      font-size:clamp(16px,3vmin,26px);font-weight:950;font-style:italic;letter-spacing:.08em;
+      color:#ffdfa0;text-shadow:0 2px #78360c,0 4px #210c08;
+    }
+    .deluxe-wheel .presentation-head .dialog-close {
+      background:#171316;border:1px solid #a98a57;box-shadow:inset 0 1px #c7a36d;color:#fff3d2;
+    }
+    .deluxe-wheel .presentation-content {
+      position:relative;z-index:2;margin:0 clamp(21px,7.5vw,105px);padding:clamp(12px,3vmin,28px);
+      border:clamp(3px,.8vmin,9px) solid #ad8245;border-top-color:#4b311b;border-left-color:#5b412a;
+      border-bottom-color:#f4cf89;border-right-color:#c5a066;border-radius:clamp(12px,2.2vmin,24px);
+      background:radial-gradient(ellipse at center,#431307,#15080b 72%);
+      box-shadow:0 0 0 3px #161317,0 0 0 6px #b6966155,inset 0 0 24px #000;
+      overflow:hidden;min-height:0;
+    }
+    .deluxe-wheel .presentation-wheel-area {
+      width:100%;max-width:none;min-height:0;gap:clamp(9px,2vmin,20px);
+    }
+    .deluxe-wheel .presentation-wheel-shell {
+      width:min(53dvh,66vw,590px);max-width:calc(100% - 25px);
+      filter:drop-shadow(0 0 11px #c9984d);
+    }
+    .deluxe-wheel .presentation-wheel-shell::before {
+      inset:-7px;border:4px solid #d2a863;border-top-color:#fff0b7;border-bottom-color:#805124;
+      box-shadow:0 0 0 3px #24150c,0 0 0 6px #d0a15a;
+    }
+    .deluxe-wheel .show-marquee {inset:-13px;}
+    .deluxe-wheel .show-marquee > span:nth-child(n) {
+      width:clamp(6px,1.6vmin,13px);height:clamp(6px,1.6vmin,13px);
+      box-shadow:none;background:radial-gradient(circle at 35% 25%,#fff5c8,#c88b37 75%);
+    }
+    .deluxe-wheel .presentation-wheel-shell::after {
+      border-right-color:#ffe5a0;filter:drop-shadow(0 0 4px #ffbf50);
+    }
+    .dopa-lcd-status {display:none;}
+    .deluxe-wheel .dopa-lcd-status {
+      display:block;position:relative;width:min(100%,500px);padding:5px 12px;
+      background:linear-gradient(180deg,#262124,#08080a);border:1px solid #ba9458;border-radius:3px;
+      color:#ffe0a1;font-size:clamp(12px,2.5vmin,19px);font-weight:850;letter-spacing:.1em;
+      text-align:center;
+    }
+    .deluxe-wheel .presentation-wheel-note {display:none;}
+    .deluxe-wheel .deluxe-countdown[data-phase="spin"] {display:none;}
+    .deluxe-wheel.final-stretch .presentation-content,.deluxe-wheel.suspense .presentation-content {
+      background:radial-gradient(ellipse at center,#6d250e,#25090a 66%,#13090c);
+    }
+    .deluxe-wheel.final-stretch .dopa-finale,.deluxe-wheel.suspense .dopa-finale {z-index:3;}
+    .deluxe-wheel .dopa-finale::before,.deluxe-wheel .dopa-finale::after {
+      top:14%;bottom:17%;width:clamp(20px,12vw,180px);
+      clip-path:polygon(0 0,62% 3%,100% 24%,75% 43%,100% 50%,75% 57%,100% 76%,62% 97%,0 100%);
+      background:linear-gradient(100deg,#382010,#a76c2b 15%,#fbe5ac 25%,#745125 34%,#1a181b 39%,#333238 54%,#d6ae68 60%,#f5e5bc 67%,#8b5727 76%,#23191a);
+    }
+    .deluxe-wheel .dopa-stop-label {
+      inset:auto 0 0;position:relative;display:none;font-size:clamp(19px,4vmin,35px);
+      line-height:1.1;text-shadow:0 2px #702a0e;
+    }
+    .deluxe-wheel.suspense .dopa-lcd-status {display:none;}
+    .deluxe-wheel.suspense .dopa-stop-label {display:block;}
+    .deluxe-wheel.revealed .presentation-content {
+      background:radial-gradient(ellipse at 50% 43%,#974418,#3f110b 50%,#16090c 90%);
+    }
+    .deluxe-wheel.revealed .show-result {width:100%;padding:clamp(8px,2vmin,25px) 2px;}
+    .deluxe-wheel.revealed .show-result .presentation-kicker {
+      font-size:clamp(37px,min(14vw,17dvh),165px);
+      text-shadow:0 2px #e9b95e,0 5px #b77724,0 8px #7c350e,0 12px #210b07;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-kicker::before {
+      inset:10% -5% 1%;background:linear-gradient(170deg,#4e1007,#9c2b0d 35%,#581309 76%);
+      clip-path:polygon(0 16%,8% 0,100% 4%,94% 100%,0 89%);
+    }
+    .deluxe-wheel.revealed .show-result .presentation-label {
+      font-size:clamp(30px,min(10vw,10dvh),120px);margin-top:clamp(12px,3dvh,27px);
+      border-top:2px solid #d7af63;border-bottom:2px solid #d7af63;box-shadow:none;
+    }
+    .deluxe-wheel .presentation-actions {
+      min-height:clamp(64px,10dvh,100px);align-items:center;justify-content:center;
+      padding:8px max(20px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+      background:linear-gradient(#242024,#111014 45%,#252226);border-top:3px solid #a98751;z-index:7;
+    }
+    .deluxe-wheel .presentation-actions .primary {
+      width:min(60vw,300px);min-height:44px;border:2px solid #d7ab64;border-radius:8px;
+      background:linear-gradient(#f3d69a,#c79546 48%,#b17d37 51%,#eed09a);
+      color:#301a0d;box-shadow:0 4px #624018,0 6px #111;
+      font-size:clamp(15px,2.5vmin,21px);font-weight:900;
+    }
+    .deluxe-wheel .presentation-actions .primary:disabled {
+      background:linear-gradient(#474044,#272428);border-color:#71604b;color:#b9aba0;box-shadow:none;opacity:1;
+    }
+    @media(max-width:620px) {
+      .deluxe-wheel .presentation-content {margin-inline:24px;padding:10px;}
+      .deluxe-wheel .presentation-wheel-shell {width:min(46dvh,66vw,460px);max-width:calc(100% - 22px);}
+      .deluxe-wheel .show-marquee {inset:-12px;}
+      .deluxe-wheel .presentation-head {min-height:58px;}
+      .deluxe-wheel .presentation-actions {min-height:67px;}
+    }
+    @media(max-height:460px) {
+      .deluxe-wheel .presentation-head {min-height:42px;padding-block:3px;}
+      .deluxe-wheel .presentation-actions {min-height:50px;padding-block:3px;}
+      .deluxe-wheel .presentation-actions .primary {min-height:36px;}
+      .deluxe-wheel .presentation-content {padding:5px;margin-inline:clamp(19px,5vw,55px);}
+      .deluxe-wheel .presentation-wheel-shell {width:min(36dvh,58vw,360px);}
+      .deluxe-wheel .presentation-wheel-area {gap:3px;}
+      .deluxe-wheel .dopa-lcd-status {padding:2px 8px;font-size:11px;}
+      .deluxe-wheel.revealed .show-result .presentation-kicker {font-size:clamp(24px,10dvh,48px);}
+      .deluxe-wheel.revealed .show-result .presentation-label {font-size:clamp(22px,10dvh,46px);margin-top:6px;padding:5px;}
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
       .deluxe-wheel .presentation-shell::before, .deluxe-wheel .presentation-wheel-shell::before { animation: none; }
@@ -1700,6 +1834,7 @@
   <dialog class="presentation-dialog" id="presentationDialog" aria-labelledby="presentationTitle">
     <div class="presentation-shell">
       <div class="presentation-head">
+        <span class="dopa-brand" aria-hidden="true">DOPA-GAKI</span>
         <button class="dialog-close" id="presentationCloseButton" type="button" data-i18n-aria-label="close" aria-label="閉じる">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg>
         </button>
@@ -1707,6 +1842,22 @@
       <div class="dopa-scene" aria-hidden="true"><div class="dopa-tunnel"></div><div class="dopa-orbit"></div><div class="dopa-orbit"></div><div class="dopa-side"></div><div class="dopa-side"></div></div>
       <div class="dopa-impact-layer" id="dopaImpact" aria-hidden="true"></div>
       <div class="deluxe-confetti" id="deluxeConfetti" aria-hidden="true"></div>
+      <div class="dopa-cabinet" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cabinetMetal"><stop stop-color="#342824"/><stop offset=".14" stop-color="#7c6d62"/><stop offset=".26" stop-color="#d2c4a7"/><stop offset=".36" stop-color="#49413d"/><stop offset=".6" stop-color="#27242a"/><stop offset=".83" stop-color="#b3a08a"/><stop offset="1" stop-color="#534335"/></linearGradient>
+          <linearGradient id="cabinetGold"><stop stop-color="#805322"/><stop offset=".23" stop-color="#e6c58b"/><stop offset=".48" stop-color="#a57230"/><stop offset=".72" stop-color="#f5dda5"/><stop offset="1" stop-color="#795020"/></linearGradient>
+        </defs>
+        <path d="M0 0H100V5L93 9H7L0 5Z" fill="url(#cabinetMetal)"/>
+        <path d="M0 5L7 9V87L0 93Z M100 5L93 9V87L100 93Z" fill="url(#cabinetMetal)" stroke="#1d1719" stroke-width=".4"/>
+        <path d="M1 10L5 13V83L1 88Z M99 10L95 13V83L99 88Z" fill="#141217" stroke="url(#cabinetGold)" stroke-width=".6"/>
+        <path d="M0 93L7 87H93L100 93V100H0Z" fill="url(#cabinetMetal)" stroke="#1a1719" stroke-width=".4"/>
+        <path d="M8 8H92 M7 9V87 M93 9V87 M8 88H92" stroke="url(#cabinetGold)" stroke-width=".7" fill="none"/>
+        <g fill="#201a1a" stroke="#a28a6b" stroke-width=".2">
+          <path d="M1.7 15H4.2V23H1.7Z M1.7 27H4.2V35H1.7Z M1.7 39H4.2V47H1.7Z M1.7 51H4.2V59H1.7Z M1.7 63H4.2V71H1.7Z M1.7 75H4.2V81H1.7Z"/>
+          <path d="M95.8 15H98.3V23H95.8Z M95.8 27H98.3V35H95.8Z M95.8 39H98.3V47H95.8Z M95.8 51H98.3V59H95.8Z M95.8 63H98.3V71H95.8Z M95.8 75H98.3V81H95.8Z"/>
+        </g>
+        <g class="cabinet-lamp"><path d="M2 16H3.9V22H2Z M2 28H3.9V34H2Z M2 40H3.9V46H2Z M2 52H3.9V58H2Z M2 64H3.9V70H2Z M2 76H3.9V80H2Z M96.1 16H98V22H96.1Z M96.1 28H98V34H96.1Z M96.1 40H98V46H96.1Z M96.1 52H98V58H96.1Z M96.1 64H98V70H96.1Z M96.1 76H98V80H96.1Z"/></g>
+      </svg></div>
       <div class="dopa-crown" aria-hidden="true"><i></i></div>
       <div class="dopa-finale" aria-hidden="true"></div>
       <div class="deluxe-flash" aria-hidden="true"></div>
@@ -2541,6 +2692,7 @@
                 dialog.dataset.dopaPhase='slowdown';
                 const current=$('#deluxeCountdown');
                 if(current) current.textContent=t('deluxeFinalStretch');
+                const status=dialog.querySelector('.dopa-lcd-status');if(status) status.textContent=t('deluxeFinalStretch');
                 stopShowAudio();
                 // Continue the score through actual braking, with real pointer crossings.
                 for(const [at,root] of [[0,196],[.6,220],[1.2,246.94]]) {
@@ -2869,6 +3021,7 @@
         area.innerHTML = `<div class="wheel-shell presentation-wheel-shell"><canvas id="presentationWheelCanvas" class="wheel-canvas" aria-label="Wheel"></canvas></div><div class="presentation-wheel-note">${options.wheelPending ? t('wheelSpinning') : t('wheelReady')}</div>`;
         content.append(area);
         if (state.wheelStyle === 'deluxe') {
+          const status=document.createElement('div');status.className='dopa-lcd-status';status.textContent=options.wheelPending?t('deluxeSpinning'):t('wheelReady');area.append(status);
           const marquee = document.createElement('div');
           marquee.className = 'show-marquee';
           marquee.setAttribute('aria-hidden','true');

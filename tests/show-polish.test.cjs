@@ -122,3 +122,13 @@ for(const file of ['src/index.template.html','random-picker.html']) {
     assert.match(html,/\.dopa-sunburst \{display:none!important;\}/);
   });
 }
+
+for(const file of ['src/index.template.html','random-picker.html']) {
+  const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  test(`${file}: Dopa-Gaki cabinet has an independent LCD and control deck`,()=>{
+    assert.match(html,/class="dopa-cabinet" aria-hidden="true"><svg/);
+    assert.match(html,/class="cabinet-lamp"/);
+    assert.match(html,/status\.className='dopa-lcd-status'/);
+    assert.match(html,/\.deluxe-wheel \.presentation-content \{[\s\S]*?border:/);
+  });
+}
