@@ -220,12 +220,15 @@ async function main() {
         await page.locator('#presentationDialog.deluxe-wheel').waitFor();
         assert.equal(await page.locator('#presentationDialog .show-marquee > span').count(),32,'32 marquee lamps');
         assert.equal(await page.locator('#presentationDialog').getAttribute('data-dopa-phase'),'countdown');
-        await page.locator('#presentationDialog[data-dopa-phase="spin"] .dopa-meter').waitFor();
+        await page.locator('#presentationDialog[data-dopa-phase="spin"] #presentationWheelCanvas').waitFor();
+        assert.equal(await page.locator('.dopa-meter').count(),0,'spin gauge removed');
         await page.screenshot({path:path.join(evidence,'show-spin-ja-390.png')});
         await page.locator('#presentationDialog.final-stretch[data-dopa-phase="slowdown"]').waitFor({timeout:14000});
         await page.screenshot({path:path.join(evidence,'show-slowdown-ja-390.png')});
         await page.locator('#presentationDialog.suspense').waitFor({timeout:8000});
         assert.equal(await page.locator('#dopaImpact .dopa-shockwave').count(),1,'one stop shockwave');
+        assert.equal(await page.locator('#deluxeCurtain').count(),0,'no opaque stop curtain');
+        assert.equal(await page.locator('#presentationWheelCanvas').isVisible(),true,'actual stopped wheel stays visible');
         const stoppedIndex=await page.locator('#presentationWheelCanvas').evaluate(canvas=>{
           const m=new DOMMatrixReadOnly(getComputedStyle(canvas).transform);
           const angle=((360-Math.atan2(m.b,m.a)*180/Math.PI)%360+360)%360;

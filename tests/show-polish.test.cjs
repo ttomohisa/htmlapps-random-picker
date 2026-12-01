@@ -19,10 +19,10 @@ for (const file of ['src/index.template.html','random-picker.html']) {
     assert.equal((button.match(/<circle /g)||[]).length,5,'five visible pips');
     assert.doesNotMatch(button,/M5 7h4l7 10h3/);
   });
-  test(`${file}: Show stage has a curtain, reveal, and reduced-motion fallbacks`,()=>{
-    for (const item of ['id="deluxeCurtain"','id="deluxeCurtainText"','class="deluxe-flash"','show-marquee','show-result','prefers-reduced-motion: reduce']) assert.ok(html.includes(item),item);
+  test(`${file}: Show stage has a visible stop, reveal, and reduced-motion fallbacks`,()=>{
+    for (const item of ['class="dopa-finale"','dopa-stop-label','class="deluxe-flash"','show-marquee','show-result','prefers-reduced-motion: reduce']) assert.ok(html.includes(item),item);
     assert.match(html, /dialog\.classList\.add\('suspense'\)/);
-    assert.match(html, /setTimeout\(finishSpin,720\)/);
+    assert.match(html, /setTimeout\(finishSpin,420\)/);
   });
 }
 
@@ -99,5 +99,15 @@ for (const file of ['src/index.template.html','random-picker.html']) {
     assert.match(html,/launchDopaShockwave\('stop'\)/);
     assert.match(html,/launchDopaShockwave\('reveal'\)/);
     assert.match(html,/\['#ffe29b',0,920,13\],\['#e65326',220,980,15\]/);
+  });
+}
+
+for(const file of ['src/index.template.html','random-picker.html']) {
+  const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  test(`${file}: finale removes gauge and opaque curtain`,()=>{
+    assert.doesNotMatch(html,/dopa-meter|deluxeCurtain/);
+    assert.match(html,/class="dopa-finale" aria-hidden="true"/);
+    assert.match(html,/stopLabel\.textContent=t\('deluxeStopped'\)/);
+    assert.match(html,/setTimeout\(finishSpin,420\)/);
   });
 }

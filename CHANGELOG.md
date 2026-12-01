@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Removed the spin gauge, opaque stop curtain and medal/card. Added gold stage wings, a visible stop stamp, a continuous braking soundtrack and full-stage winner banner; shortened the actual-stop pause to 420ms.
+
 - Replaced Dopa-Gaki's neon stage with a red-and-gold metal cabinet. Added real two-stage forward deceleration, pointer crossing sounds with a rate cap, one stop shockwave and two reveal shockwaves. Fixed the browser test's sound-toggle interaction.
 
 - v1.2.0: Rebuilt the Dopa-Gaki stage with an oversized countdown, neon tunnel and moving rings, a spin progress line, oversized gold winner title and finite peripheral fireworks; replaced the bright reveal flash with a localized soft accent and added an opt-in original synthesized countdown, 7.35-second drum/synth spin score and layered victory fanfare with brass, bass, cymbals and sparkle. Shared output compression and cancellation on dialog close, sound disable and page hide; vibration stops on dialog close. Preserved secure selection, standard wheel behavior and reduced-motion support.
