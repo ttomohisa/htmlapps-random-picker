@@ -111,3 +111,14 @@ for(const file of ['src/index.template.html','random-picker.html']) {
     assert.match(html,/setTimeout\(finishSpin,420\)/);
   });
 }
+
+for(const file of ['src/index.template.html','random-picker.html']) {
+  const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  test(`${file}: finite mechanical impact accents`,()=>{
+    assert.match(html,/class="dopa-crown" aria-hidden="true"/);
+    assert.match(html,/const count=phase==='stop'\?12:/);
+    assert.match(html,/\.dopa-blast-ray \{/);
+    assert.match(html,/animation:dopa-blast-ray 1\.05s/);
+    assert.match(html,/\.dopa-sunburst \{display:none!important;\}/);
+  });
+}

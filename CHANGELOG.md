@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Enlarged the finale typography and metal side plates, added a mechanical crown and finite radial impact rays, and strengthened the synthesized stop and reveal accents. Preserved timing, odds and sound/motion preferences.
+
 - Removed the spin gauge, opaque stop curtain and medal/card. Added gold stage wings, a visible stop stamp, a continuous braking soundtrack and full-stage winner banner; shortened the actual-stop pause to 420ms.
 
 - Replaced Dopa-Gaki's neon stage with a red-and-gold metal cabinet. Added real two-stage forward deceleration, pointer crossing sounds with a rate cap, one stop shockwave and two reveal shockwaves. Fixed the browser test's sound-toggle interaction.

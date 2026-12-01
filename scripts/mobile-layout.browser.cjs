@@ -80,6 +80,7 @@ async function controls(page, width, height, label) {
     await page.locator('#presentationDialog.revealed .presentation-label').waitFor();
     assert.equal(await page.locator('.dopa-firework').count(),0,label + ': reduced motion skips fireworks');
     assert.equal(await page.locator('.dopa-shockwave').count(),0,label + ': reduced motion skips shockwaves');
+    assert.equal(await page.locator('.dopa-blast-ray').count(),0,label + ': reduced motion skips radial rays');
     assert.equal(await page.locator('#presentationDialog .dopa-tunnel').isVisible(),false,label + ': reduced motion hides tunnel');
     assert.ok(['Alpha','Beta','Gamma'].includes((await page.locator('#presentationDialog .presentation-label').textContent()).trim()),label + ': show selects one candidate');
     await page.locator('#presentationCloseButton').click();
@@ -230,6 +231,7 @@ async function main() {
               const angle=matrix ? ((360-Math.atan2(matrix.b,matrix.a)*180/Math.PI)%360+360)%360 : null;
               evidence.stop={
                 waves:dialog.querySelectorAll('#dopaImpact .dopa-shockwave').length,
+                impactRays:dialog.querySelectorAll('#dopaImpact .dopa-blast-ray').length,
                 curtain:dialog.querySelectorAll('#deluxeCurtain').length,
                 visible:!!canvas && !!canvas.getClientRects().length && style.visibility==='visible' && style.display!=='none',
                 index:angle===null?null:Math.floor(angle/90)
@@ -238,6 +240,7 @@ async function main() {
             if(phase==='revealed') {
               evidence.reveal={
                 waves:dialog.querySelectorAll('#dopaImpact .dopa-shockwave').length,
+                impactRays:dialog.querySelectorAll('#dopaImpact .dopa-blast-ray').length,
                 cannons:dialog.querySelectorAll('#deluxeConfetti > .show-cannon').length,
                 streamers:dialog.querySelectorAll('#deluxeConfetti > .show-streamer').length,
                 rings:dialog.querySelectorAll('#deluxeConfetti > .show-burst-ring').length,
@@ -261,6 +264,7 @@ async function main() {
         assert.deepEqual(stage.phases,['countdown','spin','slowdown','suspense','revealed'],'all stages observed in order');
         assert.ok(stage.stop,'actual stop observed');
         assert.equal(stage.stop.waves,1,'one stop shockwave');
+        assert.equal(stage.stop.impactRays,12,'stop radial burst');
         assert.equal(stage.stop.curtain,0,'no opaque stop curtain');
         assert.equal(stage.stop.visible,true,'actual stopped wheel stays visible');
         const selected=(await page.locator('#presentationDialog .show-result .presentation-label').textContent()).trim();
@@ -272,6 +276,7 @@ async function main() {
         assert.ok(stage.reveal.streamers>=18,'falling metallic streamers');
         assert.equal(stage.reveal.rings,3,'expanding light rings');
         assert.equal(stage.reveal.waves,2,'two reveal shockwaves');
+        assert.equal(stage.reveal.impactRays,28,'bounded phone reveal rays');
         assert.equal(stage.reveal.fireworks,4,'four bounded phone fireworks');
         assert.equal(stage.reveal.rays,56,'bounded number of firework rays');
         const audio=await page.evaluate(()=>window.__showAudioTest);

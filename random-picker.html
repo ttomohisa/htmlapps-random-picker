@@ -1244,6 +1244,99 @@
     @media(max-height:460px) {.deluxe-wheel.revealed .show-result .presentation-kicker {font-size:clamp(26px,12dvh,60px);}.deluxe-wheel.revealed .show-result .presentation-label {margin-top:8px;padding:7px 8px;font-size:clamp(24px,10dvh,48px);}}
     @media(prefers-reduced-motion:reduce) {.deluxe-wheel .dopa-finale {display:none!important;}.deluxe-wheel.revealed .show-result .presentation-kicker {animation:none;}}
 
+
+    /* Oversized mechanical finale: stamped typography, metal shutters, radial debris.
+       All movement is finite; the actual wheel and winner remain readable. */
+    .dopa-crown,.dopa-sunburst {display:none;}
+    .deluxe-wheel .dopa-crown {
+      display:block;position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none;
+    }
+    .dopa-crown > i {
+      position:absolute;left:50%;top:50%;width:min(77vw,85dvh);aspect-ratio:1;
+      border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.6);
+      background:repeating-conic-gradient(from 0deg,#ffdb7944 0deg 2deg,transparent 3deg 12deg,#f3a52333 13deg 15deg,transparent 16deg 22deg);
+      mask-image:radial-gradient(circle,transparent 34%,#000 48%,#000 65%,transparent 72%);
+      -webkit-mask-image:radial-gradient(circle,transparent 34%,#000 48%,#000 65%,transparent 72%);
+    }
+    .deluxe-wheel.final-stretch .dopa-crown > i {animation:dopa-crown-lock .7s ease-out both;}
+    .deluxe-wheel.suspense .dopa-crown > i {opacity:1;transform:translate(-50%,-50%) scale(1.1);}
+    .deluxe-wheel.revealed .dopa-crown > i {animation:dopa-crown-release 1.3s ease-out both;}
+    .deluxe-wheel .dopa-finale::before,.deluxe-wheel .dopa-finale::after {
+      top:8%;bottom:8%;width:clamp(56px,21vw,270px);
+      background:linear-gradient(105deg,#361607 0%,#c78325 10%,#fff1b5 15%,#a54f0e 22%,#392013 26%,#df9b39 32%,#fff5bd 39%,#bc6c1c 45%,#3d1409 52%,#ffd266 59%,#9a410c 68%,#200b05 84%);
+      clip-path:polygon(0 0,72% 9%,100% 25%,65% 39%,92% 50%,65% 61%,100% 75%,72% 91%,0 100%);
+      filter:drop-shadow(0 0 9px #c76b20);
+    }
+    .deluxe-wheel.final-stretch .dopa-scene,.deluxe-wheel.suspense .dopa-scene {
+      background:radial-gradient(ellipse at 50% 46%,#bb591a 0%,#88270c 31%,#310b08 65%,#100709 92%);
+    }
+    .deluxe-wheel.final-stretch .presentation-wheel-shell::before {
+      border-color:#ffe5a0;border-bottom-color:#bd741f;
+      box-shadow:0 0 0 5px #4d1809,0 0 0 9px #e5ac4e,0 0 24px #ffc75a,inset 0 0 10px #7d2609;
+    }
+    .deluxe-wheel.suspense .presentation-wheel-shell::after {
+      filter:drop-shadow(0 0 7px #ffe7a1);border-right-color:#fff5bb;
+    }
+    .deluxe-wheel .dopa-stop-label {
+      font-size:clamp(34px,8vmin,82px);line-height:1.05;bottom:-8px;
+      color:#fff0a6;-webkit-text-stroke:1px #ffe292;
+      text-shadow:0 4px #ad580e,0 8px #562006,0 12px #210a04,0 0 18px #eaa343;
+    }
+    .deluxe-wheel.suspense .dopa-stop-label {animation:dopa-heavy-stamp .32s cubic-bezier(.17,.72,.24,1) both;}
+    .deluxe-wheel.revealed .dopa-scene {background:radial-gradient(ellipse at 50% 45%,#c8862a,#91350e 32%,#400d08 65%,#100709 93%);}
+    .deluxe-wheel.revealed .show-result {
+      width:100%;max-width:1200px;padding-inline:2px;isolation:isolate;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-kicker {
+      position:relative;width:100%;font-size:clamp(44px,min(19vw,20dvh),196px);line-height:1.1;
+      color:#ffe89d;letter-spacing:-.04em;
+      -webkit-text-stroke:clamp(1px,.3vmin,3px) #ffe7a1;
+      paint-order:stroke fill;
+      text-shadow:0 3px #f8c25b,0 6px #c57516,0 9px #9c4109,0 13px #642109,0 17px #250905,0 0 27px #eaa63b;
+      animation:dopa-heavy-stamp .56s cubic-bezier(.17,.72,.24,1) both;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-kicker::before {
+      content:"";position:absolute;z-index:-1;inset:13% -12% 4%;
+      background:linear-gradient(170deg,#7d1e0a 0%,#d95416 37%,#7b1808 72%,#3b0b04 100%);
+      clip-path:polygon(0 25%,10% 0,100% 10%,90% 100%,0 85%,7% 55%);
+      border-top:3px solid #ffc868;border-bottom:3px solid #eeb259;
+      opacity:.92;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-label {
+      margin-top:clamp(20px,4dvh,40px);
+      background:linear-gradient(100deg,transparent,#210805f5 9%,#210805f5 91%,transparent);
+      border-top:3px solid #ffd788;border-bottom:3px solid #ffd788;
+      box-shadow:0 -3px 0 #75310b,0 3px 0 #75310b;
+      animation:dopa-label-impact .52s cubic-bezier(.2,.8,.25,1) .08s both;
+    }
+    .dopa-shockwave {border-width:clamp(3px,.8vmin,8px);box-shadow:0 0 12px var(--impact-color),inset 0 0 10px var(--impact-color);}
+    .dopa-shockwave::before {inset:-12%;border-width:2px;}
+    .dopa-sunburst {position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+    .deluxe-wheel .dopa-sunburst {display:block;}
+    .dopa-blast-ray {
+      position:absolute;left:50%;top:48%;width:clamp(4px,1vmin,10px);height:clamp(24px,11vmin,112px);
+      background:linear-gradient(0deg,transparent,var(--ray-color) 66%,#fff0bb);
+      clip-path:polygon(50% 0,100% 100%,0 100%);opacity:0;transform-origin:50% 0;
+      animation:dopa-blast-ray 1.05s cubic-bezier(.1,.6,.2,1) var(--ray-delay) both;
+    }
+    @keyframes dopa-crown-lock {from{opacity:0;transform:translate(-50%,-50%) scale(.65) rotate(-24deg);}to{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(0);}}
+    @keyframes dopa-crown-release {from{opacity:1;transform:translate(-50%,-50%) scale(.95);}to{opacity:.5;transform:translate(-50%,-50%) scale(1.5) rotate(12deg);}}
+    @keyframes dopa-heavy-stamp {0%{opacity:0;transform:scale(1.28) translateY(-10px);}36%{opacity:1;transform:scale(.97) translateY(2px);}65%{transform:scale(1.025) translateY(0);}100%{opacity:1;transform:scale(1);}}
+    @keyframes dopa-blast-ray {
+      0%{opacity:0;transform:rotate(var(--ray-angle)) translateY(12px) scaleY(.35);}
+      14%{opacity:.86;}55%{opacity:.7;}
+      100%{opacity:0;transform:rotate(var(--ray-angle)) translateY(var(--ray-distance)) scaleY(1.1);}
+    }
+    @media(max-height:460px) {
+      .deluxe-wheel .dopa-stop-label {font-size:clamp(22px,9dvh,38px);bottom:0;}
+      .deluxe-wheel.revealed .show-result .presentation-kicker {font-size:clamp(28px,13dvh,60px);}
+      .deluxe-wheel.revealed .show-result .presentation-label {margin-top:9px;padding:7px 8px;}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .deluxe-wheel .dopa-crown,.deluxe-wheel .dopa-sunburst {display:none!important;}
+      .deluxe-wheel.revealed .show-result .presentation-kicker,.deluxe-wheel.revealed .show-result .presentation-label {animation:none;}
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
       .deluxe-wheel .presentation-shell::before, .deluxe-wheel .presentation-wheel-shell::before { animation: none; }
@@ -1614,6 +1707,7 @@
       <div class="dopa-scene" aria-hidden="true"><div class="dopa-tunnel"></div><div class="dopa-orbit"></div><div class="dopa-orbit"></div><div class="dopa-side"></div><div class="dopa-side"></div></div>
       <div class="dopa-impact-layer" id="dopaImpact" aria-hidden="true"></div>
       <div class="deluxe-confetti" id="deluxeConfetti" aria-hidden="true"></div>
+      <div class="dopa-crown" aria-hidden="true"><i></i></div>
       <div class="dopa-finale" aria-hidden="true"></div>
       <div class="deluxe-flash" aria-hidden="true"></div>
       <div class="presentation-content" id="presentationContent"><div><div class="presentation-kicker" id="presentationKicker"></div><div class="presentation-label" id="presentationTitle"></div><div class="presentation-sub" id="presentationSub"></div></div></div>
@@ -2160,11 +2254,14 @@
         for(let i=0;i<4;i+=1) showSnare(4.25+i*.19,.07+i*.004);
       }
       function playShowFanfare() {
-        // Stadium victory sting: impact, brass chords, melodic flourish, crash and sparkle.
+        // Original victory sting, with a metallic crash and a wider harmonic impact.
         showKick(0,.26);
         playShowNote(130,.48,{endFrequency:42,volume:.23});
         playShowNoise(0,1.18,.16,'highpass',5600,3100);
         playShowNoise(0,.35,.12,'lowpass',950,160);
+        for(const frequency of [311,467,727,1063]) playShowNote(frequency,.22,{type:'triangle',endFrequency:frequency*.72,volume:.048});
+        playShowNoise(.12,.42,.10,'bandpass',3700,820);
+        showKick(.22,.16);
         const chords=[
           [0,.43,[261.63,329.63,392,523.25]],
           [.46,.30,[293.66,349.23,440,587.33]],
@@ -2205,6 +2302,17 @@
           ring.style.setProperty('--impact-scale',scale);
           layer.append(ring);
         }
+        const rays=document.createElement('div');rays.className='dopa-sunburst';
+        const count=phase==='stop'?12:(matchMedia('(max-width: 620px)').matches?28:44);
+        for(let i=0;i<count;i+=1) {
+          const ray=document.createElement('i');ray.className='dopa-blast-ray';
+          ray.style.setProperty('--ray-angle',(i*360/count)+'deg');
+          ray.style.setProperty('--ray-distance',(phase==='stop'?55:105)+secureRandomInt(phase==='stop'?85:160)+'px');
+          ray.style.setProperty('--ray-color',i%3===0?'#f06b27':'#ffd36c');
+          ray.style.setProperty('--ray-delay',(i%4)*40+'ms');
+          rays.append(ray);
+        }
+        layer.append(rays);
       }
       function playDopaPointerTicks(canvas,count,token,dialog) {
         // Sample the displayed angle, not a made-up near miss. Cap audio rate on dense wheels.
@@ -2397,6 +2505,8 @@
             stopShowAudio();
             showKick(0,.23);
             showBrass(261.63,0,.34,.095);
+            playShowNote(780,.24,{type:'triangle',endFrequency:195,volume:.10});
+            playShowNoise(0,.16,.08,'bandpass',3100,900);
             playShowNoise(0,.24,.09,'highpass',3700,1600);
             launchDopaShockwave('stop');
             setTimeout(finishSpin,420);
@@ -2439,6 +2549,8 @@
                 }
                 playShowNote(110,2.08,{type:'triangle',volume:.10,attack:.08,sustain:.62});
                 playShowNoise(0,1.95,.08,'bandpass',700,3600,true);
+                showSnare(.72,.075);showSnare(1.34,.085);
+                playShowNote(392,.48,{delay:1.5,type:'sawtooth',cutoff:2200,volume:.055,endFrequency:784});
                 canvases.forEach(canvas=>{
                   canvas.style.transitionDuration='2200ms';
                   canvas.style.transitionTimingFunction='cubic-bezier(.24,.24,.44,1)';
