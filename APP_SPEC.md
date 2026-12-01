@@ -73,7 +73,7 @@ The application is fully local. Names and candidate lists can contain class, sta
 - Respect `prefers-reduced-motion` and complete nearly immediately when reduced motion is requested.
 - Wheel mode never changes the Pick-mode excluded-candidate pool.
 - Classic retains the compact wheel. Dopa-Gaki (label `ドパガキ` in JA and `Dopa-Gaki` in EN) opens a full-screen countdown, illuminated stage, dramatic stop, gold winner reveal, a full-screen neon stadium with an oversized countdown, finite rotating light tunnel and spin progress line, a large gold winner title, a bounded spring-like winner entrance, peripheral fireworks, and layered confetti, foil streamers, cannons and rings. All stage animation is decorative and independent of the result.
-- Use optional browser-generated sound (off by default), including an original layered completion chord, and supported-device vibration; cancel both when the presentation closes. Never fetch an audio asset.
+- Use optional browser-generated sound (off by default), including synthesized brass/countdown impacts, a fixed drum-and-bass synth score for the spin, and an original 2.7-second layered victory fanfare with cymbal noise, bass and melody. Audio uses a shared compressor/output gain, is independent of the draw, and stops on dialog close, sound disable, page hide or tab hide; supported-device vibration is canceled on dialog close. Never fetch an audio asset.
 - Do not render or activate the wheel canvas when more than 200 candidates exist.
 - Reduced-motion preferences skip countdown, long spin, flashing, and confetti. Sound is always opt-in; no external audio or runtime network assets.
 

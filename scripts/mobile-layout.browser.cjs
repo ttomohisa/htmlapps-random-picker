@@ -196,6 +196,24 @@ async function main() {
         await page.locator('[data-wheel-style="deluxe"]').click();
         assert.equal((await page.locator('[data-wheel-style="deluxe"]').textContent()).trim(),'ドパガキ');
         assert.equal(await page.locator('#wheelSound').isChecked(),false,'Dopa-Gaki sound defaults to off');
+        // Instrument real native Web Audio scheduling without relying on speakers.
+        await page.evaluate(()=>{
+          const ctx=window.AudioContext||window.webkitAudioContext;
+          if(!ctx) return;
+          const counts=window.__showAudioTest={oscillators:0,noise:0,compressors:0,stopped:0};
+          for(const [method,key] of [['createOscillator','oscillators'],['createBufferSource','noise'],['createDynamicsCompressor','compressors']]) {
+            const original=ctx.prototype[method];
+            ctx.prototype[method]=function(...args){
+              const node=original.apply(this,args);counts[key]++;
+              if(typeof node.stop==='function') {
+                const stop=node.stop.bind(node);
+                node.stop=(...times)=>{if(!times.length) counts.stopped++;return stop(...times);};
+              }
+              return node;
+            };
+          }
+        });
+        await page.locator('#wheelSound').check();
         await page.locator('#runButton').click();
         await page.locator('#presentationDialog.deluxe-wheel').waitFor();
         assert.equal(await page.locator('#presentationDialog .show-marquee > span').count(),32,'32 marquee lamps');
@@ -213,6 +231,9 @@ async function main() {
         assert.equal(await page.locator('#deluxeConfetti > .show-burst-ring').count(),3,'expanding light rings');
         assert.equal(await page.locator('#deluxeConfetti .dopa-firework').count(),4,'four bounded phone fireworks');
         assert.equal(await page.locator('#deluxeConfetti .dopa-firework i').count(),56,'bounded number of firework rays');
+        const audio=await page.evaluate(()=>window.__showAudioTest);
+        assert.ok(audio && audio.oscillators>100 && audio.noise>40,'rich score and fanfare schedule native tone and noise sources');
+        assert.equal(audio.compressors,1,'one shared compressor');
         assert.equal(await page.locator('#presentationDialog').getAttribute('data-dopa-phase'),null,'phase cleared on reveal');
         // Winner screen should be fixed in the viewport; only exceptionally long
         // winner labels may scroll inside the card itself.
@@ -245,6 +266,7 @@ async function main() {
         await page.waitForFunction(() => !document.querySelector('#runButton').disabled,{},{timeout:3000});
         assert.equal(await page.locator('#runButton').isEnabled(),true,'Run re-enabled after cancelling Show');
         assert.equal(await page.locator('#historyList .history-item').count(),1,'cancelled draw was not recorded');
+        assert.ok(await page.evaluate(()=>window.__showAudioTest.stopped)>0,'dialog close stops scheduled sources');
         assert.deepEqual(errors,[],'Show did not cause console errors');
         assert.deepEqual(requests,[],'Show made no network requests');
         console.log('PASS full-speed Dopa-Gaki ja 390x844: suspense, no winner-scroll, celebration and cancellation');

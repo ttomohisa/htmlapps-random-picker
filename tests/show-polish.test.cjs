@@ -72,3 +72,18 @@ for (const file of ['src/index.template.html','random-picker.html']) {
     assert.match(html,/\.dopa-fireworks \{display:none!important;\}/);
   });
 }
+
+for (const file of ['src/index.template.html','random-picker.html']) {
+  const html=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  test(`${file}: Dopa-Gaki uses bounded synthesized score and a shared output bus`,()=>{
+    for(const name of ['playShowSpinScore','playShowCountdown','showBrass','showKick','showSnare','playShowNoise']) assert.ok(html.includes('function '+name+'('));
+    assert.match(html,/createDynamicsCompressor\(\)/);
+    assert.match(html,/compressor\.connect\(output\); output\.connect\(ctx\.destination\)/);
+    assert.match(html,/gain\.connect\(showAudioBus\)/);
+    assert.doesNotMatch(html,/gain\.connect\(showAudioContext\.destination\)/);
+    assert.match(html,/beat<18/);
+    assert.match(html,/stopShowAudio\(\);\s*playShowFanfare\(\);/);
+    assert.match(html,/if\(!state\.wheelSound\) stopShowAudio\(\)/);
+    assert.match(html,/visibilitychange',\(\)=>\{if\(document\.hidden\) stopShowAudio\(\);\}/);
+  });
+}
