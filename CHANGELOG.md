@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Rebuilt Dopa-Gaki's screen composition with an inset LCD, original SVG machined-metal bezel, side lamp columns, separate control deck and phase status. Retained the actual wheel, existing timing, shockwaves, and accessibility preferences.
+
+- Enlarged the finale typography and metal side plates, added a mechanical crown and finite radial impact rays, and strengthened the synthesized stop and reveal accents. Preserved timing, odds and sound/motion preferences.
+
+- Removed the spin gauge, opaque stop curtain and medal/card. Added gold stage wings, a visible stop stamp, a continuous braking soundtrack and full-stage winner banner; shortened the actual-stop pause to 420ms.
+
+- Replaced Dopa-Gaki's neon stage with a red-and-gold metal cabinet. Added real two-stage forward deceleration, pointer crossing sounds with a rate cap, one stop shockwave and two reveal shockwaves. Fixed the browser test's sound-toggle interaction.
+
+- v1.2.0: Rebuilt the Dopa-Gaki stage with an oversized countdown, neon tunnel and moving rings, a spin progress line, oversized gold winner title and finite peripheral fireworks; replaced the bright reveal flash with a localized soft accent and added an opt-in original synthesized countdown, 7.35-second drum/synth spin score and layered victory fanfare with brass, bass, cymbals and sparkle. Shared output compression and cancellation on dialog close, sound disable and page hide; vibration stops on dialog close. Preserved secure selection, standard wheel behavior and reduced-motion support.
+
 - Corrected the full-screen mode name to ドパガキ / Dopa-Gaki. Bounded decompression for legacy shared links and added a merge-only GitHub Actions tag/Release pipeline that verifies and attaches both standalone HTML variants.
 
 - Renamed the full-screen wheel option to Dopa-Gaki / ドパガキ. Allowed randomized in-segment stopping points without changing equal-probability picks. Fixed overscroll on the winner screen and added confetti cannons, foil streamers, expanding light rings, and card glints with reduced-motion support. Added stop-angle and winner-scroll regressions.

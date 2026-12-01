@@ -784,6 +784,693 @@
       .presentation-wheel-area { width: 100%; }
       .presentation-wheel-shell { width: min(78vw, calc(100vw - 80px)); max-width: 100%; }
     }
+
+    /* Dopa-Gaki stage: saturated accents, a single clear impact and a quiet resting state. */
+    .deluxe-wheel .presentation-shell {
+      background: radial-gradient(ellipse at 12% 18%,#3d2169 0%,transparent 47%),
+                  radial-gradient(ellipse at 88% 66%,#075d76 0%,transparent 49%),
+                  radial-gradient(ellipse at 50% 50%,#251649,#080c20 76%);
+    }
+    .deluxe-wheel .presentation-shell::before {
+      opacity: .24;
+      background: repeating-conic-gradient(from 0deg,rgba(112,224,255,.16) 0deg 4deg,transparent 7deg 28deg);
+    }
+    .deluxe-wheel .presentation-shell::after {
+      background: radial-gradient(ellipse at 20% 20%,rgba(205,93,255,.22),transparent 40%),
+                  radial-gradient(ellipse at 80% 70%,rgba(37,217,248,.2),transparent 42%);
+    }
+    .deluxe-wheel .presentation-wheel-shell {
+      filter: drop-shadow(0 0 26px rgba(72,222,255,.45)) drop-shadow(0 0 15px rgba(243,119,255,.35));
+    }
+    .deluxe-wheel .presentation-wheel-shell::before {
+      border-color: #a9efff;
+      box-shadow: 0 0 18px #40d8f3,0 0 40px rgba(213,92,255,.36);
+    }
+    .deluxe-wheel .show-marquee > span:nth-child(3n+1) { background:#a9f5ff; box-shadow:0 0 10px #41d8ff,0 0 18px #41d8ff; }
+    .deluxe-wheel .show-marquee > span:nth-child(3n+2) { background:#ffd2fb; box-shadow:0 0 10px #f47ce6,0 0 18px #c45fff; }
+    .deluxe-wheel .show-marquee > span:nth-child(3n) { background:#fff4bc; box-shadow:0 0 10px #ffce6b,0 0 18px #ffce6b; }
+    .deluxe-wheel.final-stretch .show-marquee > span { animation-duration: 1.2s; }
+    .deluxe-wheel.final-stretch .presentation-shell::after {
+      background: radial-gradient(ellipse at center,rgba(255,212,112,.18),transparent 60%);
+    }
+    .deluxe-wheel .deluxe-countdown { text-shadow:0 3px 12px #13132d,0 0 35px #40d8f3,0 0 55px #c45fff; }
+    .deluxe-wheel .deluxe-curtain {
+      background: radial-gradient(ellipse at center,#201a3e 0%,#090b1e 75%);
+    }
+    .deluxe-wheel .deluxe-curtain-inner {
+      border-color:#a9efff;
+      text-shadow:0 0 16px #39c8ed;
+    }
+    /* One fading, localized light accent instead of a high-luminance full-screen flash. */
+    .deluxe-wheel.revealed .deluxe-flash {
+      background: radial-gradient(ellipse at center,rgba(255,219,129,.26),rgba(184,108,244,.12) 24%,transparent 58%);
+      animation: dopa-soft-impact .65s ease-out both;
+    }
+    .deluxe-wheel.revealed .presentation-content::before {
+      opacity:.35;
+      animation: dopa-reveal-rays 1.6s ease-out both;
+    }
+    .deluxe-wheel.revealed .show-result {
+      border-color:#ffe6a0;
+      background: radial-gradient(ellipse at 50% 0%,rgba(255,202,102,.22),transparent 66%),
+                  linear-gradient(145deg,#30234f,#171832 54%,#153d48);
+      box-shadow:0 0 0 5px rgba(255,232,169,.12),0 0 34px rgba(255,208,113,.36),
+                 0 0 65px rgba(135,113,255,.24),0 18px 70px rgba(3,4,15,.75);
+      animation: dopa-card-impact .75s cubic-bezier(.2,.8,.3,1) both;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-kicker {
+      color:#ffe9a9;
+      text-shadow:0 0 12px rgba(255,187,64,.6);
+    }
+    .deluxe-wheel.revealed .show-result .presentation-label {
+      color:#fffaf0;
+      animation: dopa-label-impact .6s cubic-bezier(.2,.8,.25,1) .08s both;
+    }
+    .deluxe-wheel.revealed .show-result::after { animation-iteration-count:1; }
+    @keyframes dopa-soft-impact { from {opacity:1;} to {opacity:0;} }
+    @keyframes dopa-reveal-rays { from {transform:scale(.85) rotate(-9deg);} to {transform:scale(1) rotate(0deg);} }
+    @keyframes dopa-card-impact {
+      0% {opacity:0;transform:scale(.88) translateY(8px);}
+      36% {opacity:1;transform:scale(1.035) translateY(0);}
+      63% {transform:scale(.99);}
+      100% {transform:scale(1);}
+    }
+    @keyframes dopa-label-impact {
+      0% {opacity:0;transform:scale(.94);}
+      45% {opacity:1;transform:scale(1.025);}
+      100% {opacity:1;transform:scale(1);}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .deluxe-wheel.revealed .show-result .presentation-label {animation:none;}
+    }
+
+
+    /* Stadium-scale stage, entirely decorative and clipped to the dialog. */
+    .dopa-scene, .dopa-fireworks { display:none; }
+    .deluxe-wheel .dopa-scene {
+      display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+      background:linear-gradient(115deg,transparent 12%,rgba(255,61,193,.13) 13%,transparent 14%,transparent 83%,rgba(28,237,255,.15) 84%,transparent 85%);
+    }
+    .dopa-tunnel,.dopa-orbit,.dopa-side {
+      position:absolute;pointer-events:none;
+    }
+    .dopa-tunnel {
+      inset:-48%;opacity:.60;
+      background:repeating-conic-gradient(from 8deg at 50% 50%,transparent 0deg 6deg,rgba(63,225,255,.3) 7deg 7.6deg,transparent 8deg 13deg,rgba(255,75,206,.27) 14deg 14.6deg,transparent 15deg 20deg);
+      -webkit-mask-image:radial-gradient(ellipse,transparent 13%,#000 38%,#000 70%);
+      mask-image:radial-gradient(ellipse,transparent 13%,#000 38%,#000 70%);
+      transform:rotate(-12deg);
+    }
+    .dopa-orbit {
+      width: min(91vw,88dvh);aspect-ratio:1;left:50%;top:50%;border-radius:50%;
+      border:clamp(3px,.6vmin,7px) solid #37e2ff;
+      box-shadow:0 0 16px #2dd7ff,0 0 45px rgba(31,200,255,.5),inset 0 0 30px rgba(197,72,255,.5);
+      opacity:.7;transform:translate(-50%,-50%) rotate(-20deg) scaleX(1.08);
+    }
+    .dopa-orbit:nth-child(3) {
+      width:min(96vw,98dvh);border-color:#f755c8;border-style:dashed;
+      box-shadow:0 0 14px rgba(255,76,201,.7);transform:translate(-50%,-50%) rotate(25deg) scaleX(1.1);
+    }
+    .dopa-side {
+      inset:5% auto 5% 0;width:clamp(17px,5vw,80px);
+      background:repeating-linear-gradient(145deg,#ff6fd6 0 7px,transparent 8px 20px);
+      opacity:.45;transform:skewY(-14deg);
+    }
+    .dopa-side:last-child {left:auto;right:0;background:repeating-linear-gradient(35deg,#54eaff 0 7px,transparent 8px 20px);}
+    .deluxe-wheel .presentation-shell {
+      background:radial-gradient(ellipse at 12% 20%,#a01a83 0%,transparent 50%),
+                 radial-gradient(ellipse at 90% 78%,#0059a6 0%,transparent 52%),
+                 radial-gradient(ellipse at center,#26325f 0%,#0b0730 70%,#080719 100%);
+    }
+    .deluxe-wheel .presentation-shell::before {animation:none;opacity:.13;}
+    .deluxe-wheel .presentation-shell::after {opacity:.8;}
+    .deluxe-wheel[data-dopa-phase="countdown"] .dopa-orbit {animation:dopa-orbit-in 2.3s ease-out both;}
+    .deluxe-wheel[data-dopa-phase="spin"] .dopa-tunnel {animation:dopa-tunnel-rush 7.35s cubic-bezier(.13,.6,.2,1) both;}
+    .deluxe-wheel[data-dopa-phase="spin"] .dopa-orbit {animation:dopa-orbit-spin 7.35s cubic-bezier(.12,.55,.25,1) both;}
+    .deluxe-wheel[data-dopa-phase="spin"] .dopa-orbit:nth-child(3) {animation-direction:reverse;}
+    .deluxe-wheel .presentation-wheel-shell {
+      width:min(67dvh,82vw,740px);
+      filter:drop-shadow(0 0 15px #31dfff) drop-shadow(0 0 36px rgba(245,77,207,.75));
+    }
+    .deluxe-wheel .presentation-wheel-shell::before {
+      inset:-11px;border:5px solid #d7f9ff;
+      box-shadow:0 0 0 5px #3c94da,0 0 24px #32d9ff,inset 0 0 18px #e282ff;
+      animation:none;
+    }
+    .deluxe-wheel .show-marquee {inset:-25px;}
+    .deluxe-wheel .show-marquee > span {width:clamp(8px,2.15vmin,17px);height:clamp(8px,2.15vmin,17px);}
+    .deluxe-wheel .show-marquee > span,
+    .deluxe-wheel.final-stretch .show-marquee > span {animation:none;opacity:.92;}
+    .deluxe-wheel .wheel-canvas {box-shadow:0 0 0 4px #ffedb2,0 0 0 8px #bb7f32,0 18px 45px #08091e;}
+    .deluxe-wheel .presentation-wheel-shell::after {border-right-color:#fff1ab;filter:drop-shadow(0 0 9px #ffbe37);z-index:5;}
+    .deluxe-wheel .deluxe-countdown:not([data-phase="spin"]) {
+      font-size:clamp(110px,43vmin,440px);font-style:italic;line-height:1;
+      color:#fff2a0;-webkit-text-stroke:clamp(2px,.55vmin,5px) #ac5300;
+      paint-order:stroke fill;
+      text-shadow:0 6px #a95005,0 12px #59285a,0 18px 0 #24194a,0 0 28px #ffb84c,0 0 55px #ff5bcc;
+      animation:dopa-count-impact .52s cubic-bezier(.15,.75,.28,1) both;
+    }
+    .deluxe-wheel .deluxe-countdown[data-phase="spin"] {
+      inset:auto 0 9px;position:absolute;font-size:clamp(16px,3.5vmin,30px);
+      font-style:italic;color:#fff3bd;letter-spacing:.07em;text-shadow:0 3px #42134f,0 0 16px #f8bc4d;
+    }
+    .deluxe-wheel .presentation-wheel-note {visibility:hidden;}
+    .deluxe-wheel:not([data-dopa-phase]) .presentation-wheel-note {visibility:visible;}
+    .deluxe-wheel.final-stretch .dopa-orbit {border-color:#ffcb55;}
+    .deluxe-wheel .deluxe-curtain {
+      background:radial-gradient(ellipse at center,#2b1451 0%,#0b071e 74%);
+    }
+    .deluxe-wheel .deluxe-curtain-inner {
+      border:0;transform:skew(-5deg);font-size:clamp(26px,7.8vmin,84px);
+      color:#ffdf80;text-shadow:0 4px #a65e18,0 8px #521c45,0 0 30px #d67bf1;
+      background:linear-gradient(100deg,transparent,#70215980,transparent);
+      box-shadow:0 3px 0 #e3a65c,0 -3px 0 #e3a65c;
+    }
+    .deluxe-wheel.revealed .presentation-shell {
+      background:radial-gradient(ellipse at 50% 48%,#754a2c 0%,#4b245d 26%,#18123d 64%,#070918 100%);
+    }
+    .deluxe-wheel.revealed .dopa-tunnel {
+      background:repeating-conic-gradient(from 5deg at 50% 50%,rgba(255,198,65,.40) 0deg 3deg,transparent 4deg 10deg,rgba(255,87,195,.23) 11deg 12deg,transparent 13deg 18deg);
+      animation:dopa-crown-rays 1.3s ease-out both;opacity:.85;
+    }
+    .deluxe-wheel.revealed .dopa-orbit {opacity:.35;border-color:#ffd36a;animation:none;}
+    .deluxe-wheel.revealed .presentation-content {background:none;position:relative;z-index:2;}
+    .deluxe-wheel.revealed .presentation-content::before {display:none;}
+    .deluxe-wheel.revealed .show-result {
+      width:min(100%,1050px);max-height:100%;padding:clamp(14px,3dvh,40px) clamp(10px,3vw,34px);
+      background:radial-gradient(ellipse at 50% 47%,rgba(35,14,56,.94),rgba(19,12,42,.9) 60%,rgba(19,12,42,.65) 100%);
+      border:3px solid #ffd56d;border-radius:clamp(12px,2.4vmin,26px);
+      box-shadow:0 0 0 3px #935322,0 0 0 7px #ffe8a655,0 0 30px #ed8e53,0 0 65px #d754d96b,inset 0 0 26px #b96adb48;
+      animation:dopa-card-impact .85s cubic-bezier(.13,.72,.26,1) both;
+    }
+    .deluxe-wheel.revealed .show-result::before {
+      inset:6px;border:1px solid #f5c85c88;
+    }
+    .deluxe-wheel.revealed .show-emblem {
+      width:clamp(48px,16vmin,128px);height:clamp(48px,16vmin,128px);
+      margin:0 auto clamp(6px,1.5dvh,18px);
+      border:3px solid #fff4b2;
+      background:radial-gradient(circle at 30% 20%,#ffffdf,#ffd055 48%,#d48b24 75%,#6c320a);
+      box-shadow:0 0 0 6px #eabd643b,0 0 32px #ffc95c;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-kicker {
+      font-size:clamp(36px,13vmin,144px);line-height:1.1;letter-spacing:.015em;margin:0;
+      font-style:italic;font-weight:950;color:#ffe77d;-webkit-text-stroke:1px #ffeb8a;paint-order:stroke fill;
+      text-shadow:0 3px #b8641f,0 7px #6f2e28,0 10px #2d1741,0 0 30px #fa9b43;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-label {
+      font-size:clamp(32px,min(12vw,11dvh),132px);line-height:1.13;letter-spacing:-.035em;
+      margin:clamp(10px,2.5dvh,30px) 0 0;color:#fffce9;
+      text-shadow:0 4px #4f276a,0 0 20px #f6b26c;
+      filter:none;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-sub:empty {display:none;}
+    .deluxe-wheel.revealed .show-result::after {
+      background:linear-gradient(112deg,transparent 25%,#73e8ff10 36%,#fff7c02e 47%,#e9aaff1a 55%,transparent 67%);
+      background-size:300% 100%;
+      animation:dopa-card-glint 1.4s ease-out .3s 1 both;
+    }
+    .deluxe-wheel .presentation-actions {
+      background:#0d0a24dd;z-index:6;border-color:#f0b85b55;
+    }
+    .deluxe-wheel .presentation-actions .primary {
+      background:linear-gradient(180deg,#fff3a1,#ffcf55);border:1px solid #fff3b6;color:#432c21;
+      box-shadow:0 3px #aa6b29,0 0 16px #e9a54d44;
+    }
+    .deluxe-wheel .dopa-fireworks {display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+    .dopa-firework {
+      position:absolute;left:var(--fx);top:var(--fy);width:1px;height:1px;
+    }
+    .dopa-firework i {
+      position:absolute;left:0;top:0;width:clamp(2px,.65vmin,6px);height:clamp(14px,3.5vmin,38px);
+      border-radius:5px;background:linear-gradient(var(--fire-color),transparent);
+      transform-origin:center top;opacity:0;
+      animation:dopa-firework 1.65s cubic-bezier(.12,.56,.4,1) var(--fire-delay) both;
+    }
+    .deluxe-confetti > .show-burst-ring {border-width:4px;box-shadow:0 0 24px var(--ring-color);}
+    @keyframes dopa-count-impact {
+      0% {opacity:.3;transform:scale(1.25) rotate(-6deg);}
+      45% {opacity:1;transform:scale(.96) rotate(-3deg);}
+      100% {opacity:1;transform:scale(1) rotate(-3deg);}
+    }
+    @keyframes dopa-tunnel-rush {from {transform:rotate(-40deg) scale(.85);}to {transform:rotate(225deg) scale(1.12);}}
+    @keyframes dopa-orbit-spin {from {transform:translate(-50%,-50%) rotate(-30deg) scaleX(1.1);}to {transform:translate(-50%,-50%) rotate(300deg) scaleX(1.1);}}
+    @keyframes dopa-orbit-in {from {transform:translate(-50%,-50%) scale(.72);}to {transform:translate(-50%,-50%) scale(1);}}
+    @keyframes dopa-crown-rays {from {transform:rotate(-14deg) scale(.8);}to {transform:rotate(0) scale(1);}}
+    @keyframes dopa-firework {
+      0% {opacity:0;transform:rotate(var(--fire-angle)) translateY(0) scaleY(.2);}
+      12% {opacity:.95;}
+      60% {opacity:.75;}
+      100% {opacity:0;transform:rotate(var(--fire-angle)) translateY(var(--fire-distance)) scaleY(.48);}
+    }
+    @media (max-width:620px) {
+      .deluxe-wheel .presentation-wheel-shell {width:min(53dvh,73vw,480px);}
+      .deluxe-wheel .show-marquee {inset:-17px;}
+      .deluxe-wheel.revealed .show-result {width:100%;}
+    }
+    @media (max-height:460px) {
+      .deluxe-wheel .presentation-wheel-shell {width:min(43dvh,65vw,420px);}
+      .deluxe-wheel.revealed .show-result {padding:10px;}
+      .deluxe-wheel.revealed .show-emblem {width:34px;height:34px;margin-bottom:4px;}
+      .deluxe-wheel.revealed .show-result .presentation-kicker {font-size:clamp(24px,8dvh,40px);}
+      .deluxe-wheel.revealed .show-result .presentation-label {font-size:clamp(26px,10dvh,48px);margin-top:6px;}
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .deluxe-wheel .dopa-tunnel,.deluxe-wheel .dopa-orbit,.deluxe-wheel .dopa-fireworks {display:none!important;}
+      .deluxe-wheel .dopa-scene {opacity:.4;}
+    }
+
+
+    /* Cabinet-style stage: red lacquer, machined metal, embossed gold and physical lamps. */
+    .deluxe-wheel .presentation-shell {
+      background:radial-gradient(ellipse at 50% 43%,#461009 0%,#1d0606 40%,#070709 76%);
+    }
+    .deluxe-wheel .presentation-shell::before,.deluxe-wheel .presentation-shell::after {display:none;}
+    .deluxe-wheel .dopa-scene {
+      inset:0;
+      background:linear-gradient(90deg,#09090b,transparent 17%,transparent 83%,#09090b),
+        repeating-linear-gradient(120deg,#141418 0 2px,#0c0c0f 2px 5px);
+    }
+    .deluxe-wheel .dopa-scene::before {
+      content:"";position:absolute;inset:clamp(7px,2vmin,24px);border-radius:clamp(12px,3vmin,34px);
+      border:clamp(6px,1.7vmin,18px) solid #a96b20;
+      border-top-color:#fff1b2;border-left-color:#e9bd5b;border-right-color:#6c3910;border-bottom-color:#60320b;
+      box-shadow:0 0 0 3px #160b03,0 0 0 5px #ac803d,inset 0 0 0 3px #f4cf79,inset 0 0 25px #000,0 0 28px #000;
+    }
+    .deluxe-wheel .dopa-scene::after {
+      content:"";position:absolute;left:12%;right:12%;top:3%;height:clamp(5px,1.1vmin,12px);
+      background:repeating-linear-gradient(90deg,#ffcf70 0 12px,#9b180e 12px 16px,#16120a 16px 24px);
+      box-shadow:0 0 12px #e48b34;border-radius:3px;
+    }
+    .deluxe-wheel .dopa-tunnel {
+      inset:5%;transform:none;opacity:.55;mask-image:none;-webkit-mask-image:none;
+      background:repeating-conic-gradient(from 0deg at 50% 48%,transparent 0deg 11deg,#6c140d 12deg 14deg,transparent 15deg 25deg,#8b5a204d 26deg 27deg,transparent 28deg 36deg);
+    }
+    .deluxe-wheel .dopa-orbit {border-color:#ae742e;border-width:2px;opacity:.45;box-shadow:0 0 14px #8b4d19;}
+    .deluxe-wheel .dopa-orbit:nth-child(3) {border-color:#f3c767;box-shadow:none;}
+    .deluxe-wheel .dopa-side {
+      inset:15% auto 15% 2.2%;width:clamp(10px,3vw,48px);border:1px solid #b38339;
+      border-radius:6px;transform:none;opacity:1;
+      background:repeating-linear-gradient(180deg,#fff1a5 0 3px,#c76b15 4px 10px,#4c0a09 11px 15px,#18120b 16px 23px);
+      box-shadow:0 0 9px #a9421c,inset 0 0 5px #1c0801;
+    }
+    .deluxe-wheel .dopa-side:last-child {left:auto;right:2.2%;background:repeating-linear-gradient(180deg,#fff1a5 0 3px,#c76b15 4px 10px,#4c0a09 11px 15px,#18120b 16px 23px);}
+    .deluxe-wheel .presentation-head,.deluxe-wheel .presentation-actions {padding-inline:max(24px,env(safe-area-inset-left),env(safe-area-inset-right));}
+    .deluxe-wheel .presentation-content {padding:clamp(10px,2vmin,25px) clamp(22px,6vw,78px);overflow:hidden;}
+    .deluxe-wheel .presentation-wheel-shell {
+      width:min(60dvh,72vw,660px);
+      filter:drop-shadow(0 0 10px #f2a93f) drop-shadow(0 0 29px #a82013);
+    }
+    .deluxe-wheel .presentation-wheel-shell::before {
+      inset:-12px;border:6px solid #d0a256;border-top-color:#fff4bd;border-left-color:#e9b957;border-bottom-color:#633006;border-right-color:#88480e;
+      box-shadow:0 0 0 4px #321a0b,0 0 0 8px #f3c565,0 0 28px #d07922,inset 0 0 16px #2a1006;animation:none;
+    }
+    .deluxe-wheel .show-marquee {inset:-23px;}
+    .deluxe-wheel .show-marquee > span:nth-child(n) {
+      background:radial-gradient(circle at 35% 25%,#fffbe2,#ffd66b 40%,#bb4b12 78%,#58210b);
+      border:1px solid #ffecab;box-shadow:0 0 8px #f3a447;opacity:.95;animation:none;
+    }
+    .deluxe-wheel .show-marquee > span:nth-child(4n) {
+      background:radial-gradient(circle at 35% 25%,#ffe1b3,#e53b20 52%,#6e0a09 86%);box-shadow:0 0 8px #e83415;
+    }
+    .deluxe-wheel .wheel-canvas {box-shadow:0 0 0 3px #ffedb2,0 0 0 7px #713d13,0 14px 38px #000;}
+    .deluxe-wheel .presentation-wheel-shell::after {border-right-color:#ffe27b;filter:drop-shadow(0 0 5px #f44f24);}
+    .deluxe-wheel .wheel-area.spinning .wheel-shell::after {animation:none;}
+    .deluxe-wheel .deluxe-countdown:not([data-phase="spin"]) {
+      color:#ffdb73;-webkit-text-stroke:clamp(3px,.7vmin,7px) #6c1709;
+      text-shadow:0 5px #ba6d18,0 10px #582006,0 16px #100503,0 0 25px #ff6b23;
+    }
+    .deluxe-wheel .deluxe-countdown[data-phase="spin"] {color:#ffeeb1;text-shadow:0 2px #6d2109,0 0 10px #e17625;}
+    .deluxe-wheel.final-stretch .presentation-shell {background:radial-gradient(ellipse at center,#290504,#070608 72%);}
+    .deluxe-wheel.final-stretch .dopa-tunnel {opacity:.25;animation:none;}
+    .deluxe-wheel.final-stretch .dopa-orbit {animation:none;opacity:.25;}
+    .deluxe-wheel.final-stretch .presentation-wheel-shell {
+      filter:drop-shadow(0 0 7px #fbc55f) drop-shadow(0 0 20px #b21b12);
+    }
+    .deluxe-wheel.final-stretch .presentation-wheel-shell::before {border-color:#ffb93e;border-bottom-color:#713207;}
+    .deluxe-wheel.final-stretch .deluxe-countdown[data-phase="spin"] {
+      color:#fff0b0;font-size:clamp(18px,4.5vmin,38px);font-style:italic;
+      text-shadow:0 3px #8c2809,0 0 12px #f68a23;
+    }
+    .deluxe-wheel .deluxe-curtain {
+      background:radial-gradient(ellipse at center,#360e07f5,#080608fc 72%);
+    }
+    .deluxe-wheel .deluxe-curtain-inner {
+      border:0;color:#ffdd74;background:linear-gradient(90deg,transparent,#82231588,transparent);
+      text-shadow:0 4px #9b4210,0 8px #431009,0 0 24px #b14a11;
+      box-shadow:0 3px #f0b755,0 -3px #f0b755;
+    }
+    .deluxe-wheel.revealed .presentation-shell {
+      background:radial-gradient(ellipse at center,#6d3915 0%,#400e07 35%,#0d0708 76%);
+    }
+    .deluxe-wheel.revealed .dopa-tunnel {
+      inset:3%;opacity:.85;mask-image:none;-webkit-mask-image:none;
+      background:repeating-conic-gradient(from 2deg at 50% 48%,#ecaa3c44 0deg 3deg,transparent 4deg 12deg,#a7271940 13deg 16deg,transparent 17deg 24deg);
+      animation:dopa-crown-rays 1.15s ease-out both;
+    }
+    .deluxe-wheel.revealed .show-result {
+      width:min(100%,980px);padding:clamp(16px,3dvh,42px) clamp(12px,3vw,36px);
+      background:radial-gradient(ellipse at center,#451309f5,#190807f5 62%,#130c0afa);
+      border:clamp(4px,1vmin,10px) solid #e4ab45;border-top-color:#fff2b6;border-left-color:#ecca72;border-right-color:#a46a20;border-bottom-color:#68340e;
+      border-radius:clamp(12px,2vmin,22px);
+      box-shadow:0 0 0 2px #210d05,0 0 0 5px #ba7928,0 0 28px #cf791c,inset 0 0 24px #d58b2b40;
+      animation:dopa-card-impact .78s cubic-bezier(.13,.72,.26,1) both;
+    }
+    .deluxe-wheel.revealed .show-emblem {background:radial-gradient(circle at 35% 15%,#fff6b7,#edbd50 42%,#a85913 80%);box-shadow:0 0 0 5px #e2a94833,0 0 24px #f8bd51;}
+    .deluxe-wheel.revealed .show-result .presentation-kicker {
+      color:#ffdf72;font-size:clamp(36px,13vmin,144px);font-weight:950;
+      -webkit-text-stroke:clamp(1px,.26vmin,3px) #ffdd75;
+      text-shadow:0 4px #b46510,0 8px #6e2008,0 12px #2b0804,0 0 24px #fd972b;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-label {
+      color:#fff5d1;text-shadow:0 3px #743112,0 0 12px #b87532;filter:none;
+    }
+    .deluxe-wheel .presentation-actions {background:#0b0909ee;border-color:#a16c2e;}
+    .deluxe-wheel .presentation-actions .primary {
+      color:#2c1306;background:linear-gradient(#ffefb3,#e9b54d 52%,#ac691e);border:1px solid #ffe8a0;
+      box-shadow:0 3px #63360a,0 0 12px #b87a2a55;
+    }
+    .deluxe-wheel .dopa-scene {
+      background:radial-gradient(ellipse at 50% 48%,#60150c55,transparent 62%),
+        linear-gradient(90deg,#09090b,transparent 17%,transparent 83%,#09090b),
+        repeating-linear-gradient(120deg,#141418 0 2px,#0c0c0f 2px 5px);
+    }
+    .deluxe-wheel.final-stretch .dopa-scene {
+      background:radial-gradient(ellipse at 50% 48%,#45100855,#080709 75%);
+    }
+    .deluxe-wheel.revealed .dopa-scene {
+      background:radial-gradient(ellipse at 50% 48%,#a85b2455,#381009 45%,#080709 82%);
+    }
+    .deluxe-wheel.revealed .deluxe-flash {
+      background:radial-gradient(ellipse at center,#ffd87b33,#e14d231a 28%,transparent 58%);
+    }
+    .deluxe-wheel .presentation-head {z-index:7;}
+    /* Two distinct, center-origin expanding shockwaves. No strobing or whole-screen white flash. */
+    .dopa-impact-layer {display:none;}
+    .deluxe-wheel .dopa-impact-layer {
+      display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4;
+    }
+    .deluxe-wheel.suspense .dopa-impact-layer {z-index:6;}
+    .dopa-shockwave {
+      position:absolute;top:50%;left:50%;width:clamp(54px,12vmin,120px);aspect-ratio:1;
+      border-radius:50%;border:clamp(4px,1vmin,9px) solid var(--impact-color,#ffd66d);
+      box-shadow:0 0 10px var(--impact-color,#ffd66d),inset 0 0 10px var(--impact-color,#ffd66d);
+      opacity:0;transform:translate(-50%,-50%) scale(.4);
+      animation:dopa-shockwave var(--impact-duration,.85s) cubic-bezier(.11,.67,.24,1) var(--impact-delay,0ms) both;
+    }
+    .dopa-shockwave::before {
+      content:"";position:absolute;inset:-8%;border:1px solid var(--impact-color,#ffd66d);border-radius:50%;opacity:.55;
+    }
+    @keyframes dopa-shockwave {
+      0% {opacity:.0;transform:translate(-50%,-50%) scale(.4);}
+      12% {opacity:.86;}
+      55% {opacity:.48;}
+      100% {opacity:0;transform:translate(-50%,-50%) scale(var(--impact-scale,11));}
+    }
+    @media (max-width:620px) {
+      .deluxe-wheel .presentation-wheel-shell {width:min(52dvh,69vw,480px);}
+      .deluxe-wheel .show-marquee {inset:-16px;}
+    }
+    @media (max-height:460px) {
+      .deluxe-wheel .presentation-wheel-shell {width:min(40dvh,62vw,420px);}
+      .deluxe-wheel.revealed .show-result {padding:8px;}
+      .deluxe-wheel.revealed .show-result .presentation-kicker {font-size:clamp(23px,8dvh,40px);}
+      .deluxe-wheel.revealed .show-result .presentation-label {font-size:clamp(24px,10dvh,48px);}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .deluxe-wheel .dopa-impact-layer {display:none!important;}
+    }
+
+
+    /* The finale takes over the stage without hiding the stopped wheel. */
+    .dopa-finale {display:none;}
+    .deluxe-wheel .dopa-finale {display:block;position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;}
+    .dopa-finale::before,.dopa-finale::after {
+      content:"";position:absolute;top:12%;bottom:12%;width:clamp(42px,15vw,190px);opacity:0;
+      background:linear-gradient(105deg,#381509,#b86d1c 12%,#ffe29a 19%,#8b3d0a 27%,#e6a444 38%,#fff0b7 46%,#8c4815 53%,#2c0c06 78%);
+      clip-path:polygon(0 0,100% 28%,68% 50%,100% 72%,0 100%);
+      transform:translateX(-100%);
+    }
+    .dopa-finale::before {left:0;}
+    .dopa-finale::after {right:0;transform:translateX(100%) scaleX(-1);}
+    .deluxe-wheel.final-stretch .dopa-scene,.deluxe-wheel.suspense .dopa-scene {background:radial-gradient(ellipse at center,#a94412,#661608 35%,#150708 78%);}
+    .deluxe-wheel.final-stretch .dopa-tunnel {opacity:.72;animation:none;background:repeating-conic-gradient(from 4deg at 50% 48%,#e7a64755 0deg 2deg,transparent 3deg 9deg,#c7311d55 10deg 12deg,transparent 13deg 20deg);}
+    .deluxe-wheel.final-stretch .dopa-orbit {opacity:.65;border-color:#ffce78;}
+    .deluxe-wheel.final-stretch .dopa-finale::before {animation:dopa-wing-in .65s ease-out both;}
+    .deluxe-wheel.final-stretch .dopa-finale::after {animation:dopa-wing-in-right .65s ease-out both;}
+    .deluxe-wheel.final-stretch .presentation-wheel-shell {filter:drop-shadow(0 0 12px #fbd174) drop-shadow(0 0 26px #da511b);}
+    .deluxe-wheel.final-stretch .presentation-wheel-shell::before {border-color:#ffde8e;border-bottom-color:#c06d22;}
+    .deluxe-wheel.final-stretch .show-marquee > span:nth-child(n) {background:radial-gradient(circle at 35% 25%,#fffce6,#ffda79 45%,#e87d22 80%);border-color:#ffe6a3;}
+    .deluxe-wheel .presentation-wheel-area {position:relative;}
+    .dopa-stop-label {display:none;position:absolute;inset:auto 0 0;text-align:center;z-index:4;pointer-events:none;font-size:clamp(21px,5vmin,45px);font-weight:950;font-style:italic;color:#fff0a9;text-shadow:0 3px #94450b,0 6px #3c0a04,0 0 15px #f9af48;}
+    .deluxe-wheel.suspense .dopa-stop-label {display:block;animation:dopa-stop-stamp .27s ease-out both;}
+    .deluxe-wheel.suspense .deluxe-countdown {visibility:hidden;}
+    .deluxe-wheel.suspense .presentation-wheel-shell .wheel-canvas {transition:none;}
+    .deluxe-wheel.suspense .dopa-finale::before {opacity:.85;transform:translateX(0);}
+    .deluxe-wheel.suspense .dopa-finale::after {opacity:.85;transform:translateX(0) scaleX(-1);}
+    .deluxe-wheel.revealed .dopa-finale::before {animation:dopa-wing-out .7s ease-out both;}
+    .deluxe-wheel.revealed .dopa-finale::after {animation:dopa-wing-out-right .7s ease-out both;}
+    .deluxe-wheel.revealed .dopa-scene {background:radial-gradient(ellipse at 50% 42%,#b66e20,#6f240c 38%,#140708 80%);}
+    .deluxe-wheel.revealed .show-result {width:100%;max-width:1100px;max-height:100%;padding:clamp(10px,2dvh,26px) clamp(3px,1.5vw,18px);background:transparent;border:none;border-radius:0;box-shadow:none;animation:dopa-card-impact .55s cubic-bezier(.12,.75,.27,1) both;}
+    .deluxe-wheel.revealed .show-result::before,.deluxe-wheel.revealed .show-result::after {display:none;}
+    .deluxe-wheel.revealed .show-result .presentation-kicker {display:block;width:max-content;max-width:100%;margin:0 auto;color:#ffe595;font-size:clamp(42px,15vmin,170px);line-height:1.12;font-weight:950;font-style:italic;letter-spacing:-.025em;-webkit-text-stroke:1px #ffe4a1;text-shadow:0 4px #bb6816,0 8px #773006,0 12px #260804,0 0 25px #ffb84c;animation:dopa-title-stamp .48s ease-out both;}
+    .deluxe-wheel.revealed .show-result .presentation-label {margin:clamp(12px,3dvh,32px) auto 0;padding:clamp(12px,2.5dvh,30px) clamp(8px,3vw,32px);background:linear-gradient(100deg,transparent,#270b06ed 12%,#210a06f5 88%,transparent);border-top:2px solid #f9cf79;border-bottom:2px solid #f9cf79;color:#fff9e2;font-size:clamp(34px,min(13vw,12dvh),145px);line-height:1.17;text-shadow:0 3px #6a220e,0 0 15px #b46426;}
+    @keyframes dopa-wing-in {from{opacity:0;transform:translateX(-100%);}to{opacity:.85;transform:translateX(0);}}
+    @keyframes dopa-wing-in-right {from{opacity:0;transform:translateX(100%) scaleX(-1);}to{opacity:.85;transform:translateX(0) scaleX(-1);}}
+    @keyframes dopa-wing-out {from{opacity:.85;transform:translateX(0);}to{opacity:0;transform:translateX(-100%);}}
+    @keyframes dopa-wing-out-right {from{opacity:.85;transform:translateX(0) scaleX(-1);}to{opacity:0;transform:translateX(100%) scaleX(-1);}}
+    @keyframes dopa-stop-stamp {from{opacity:0;transform:scale(.8);}to{opacity:1;transform:scale(1);}}
+    @keyframes dopa-title-stamp {0%{opacity:0;transform:scale(1.18);}45%{opacity:1;transform:scale(.98);}100%{opacity:1;transform:scale(1);}}
+    @media(max-height:460px) {.deluxe-wheel.revealed .show-result .presentation-kicker {font-size:clamp(26px,12dvh,60px);}.deluxe-wheel.revealed .show-result .presentation-label {margin-top:8px;padding:7px 8px;font-size:clamp(24px,10dvh,48px);}}
+    @media(prefers-reduced-motion:reduce) {.deluxe-wheel .dopa-finale {display:none!important;}.deluxe-wheel.revealed .show-result .presentation-kicker {animation:none;}}
+
+
+    /* Oversized mechanical finale: stamped typography, metal shutters, radial debris.
+       All movement is finite; the actual wheel and winner remain readable. */
+    .dopa-crown,.dopa-sunburst {display:none;}
+    .deluxe-wheel .dopa-crown {
+      display:block;position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none;
+    }
+    .dopa-crown > i {
+      position:absolute;left:50%;top:50%;width:min(77vw,85dvh);aspect-ratio:1;
+      border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.6);
+      background:repeating-conic-gradient(from 0deg,#ffdb7944 0deg 2deg,transparent 3deg 12deg,#f3a52333 13deg 15deg,transparent 16deg 22deg);
+      mask-image:radial-gradient(circle,transparent 34%,#000 48%,#000 65%,transparent 72%);
+      -webkit-mask-image:radial-gradient(circle,transparent 34%,#000 48%,#000 65%,transparent 72%);
+    }
+    .deluxe-wheel.final-stretch .dopa-crown > i {animation:dopa-crown-lock .7s ease-out both;}
+    .deluxe-wheel.suspense .dopa-crown > i {opacity:1;transform:translate(-50%,-50%) scale(1.1);}
+    .deluxe-wheel.revealed .dopa-crown > i {animation:dopa-crown-release 1.3s ease-out both;}
+    .deluxe-wheel .dopa-finale::before,.deluxe-wheel .dopa-finale::after {
+      top:8%;bottom:8%;width:clamp(56px,21vw,270px);
+      background:linear-gradient(105deg,#361607 0%,#c78325 10%,#fff1b5 15%,#a54f0e 22%,#392013 26%,#df9b39 32%,#fff5bd 39%,#bc6c1c 45%,#3d1409 52%,#ffd266 59%,#9a410c 68%,#200b05 84%);
+      clip-path:polygon(0 0,72% 9%,100% 25%,65% 39%,92% 50%,65% 61%,100% 75%,72% 91%,0 100%);
+      filter:drop-shadow(0 0 9px #c76b20);
+    }
+    .deluxe-wheel.final-stretch .dopa-scene,.deluxe-wheel.suspense .dopa-scene {
+      background:radial-gradient(ellipse at 50% 46%,#bb591a 0%,#88270c 31%,#310b08 65%,#100709 92%);
+    }
+    .deluxe-wheel.final-stretch .presentation-wheel-shell::before {
+      border-color:#ffe5a0;border-bottom-color:#bd741f;
+      box-shadow:0 0 0 5px #4d1809,0 0 0 9px #e5ac4e,0 0 24px #ffc75a,inset 0 0 10px #7d2609;
+    }
+    .deluxe-wheel.suspense .presentation-wheel-shell::after {
+      filter:drop-shadow(0 0 7px #ffe7a1);border-right-color:#fff5bb;
+    }
+    .deluxe-wheel .dopa-stop-label {
+      font-size:clamp(34px,8vmin,82px);line-height:1.05;bottom:-8px;
+      color:#fff0a6;-webkit-text-stroke:1px #ffe292;
+      text-shadow:0 4px #ad580e,0 8px #562006,0 12px #210a04,0 0 18px #eaa343;
+    }
+    .deluxe-wheel.suspense .dopa-stop-label {animation:dopa-heavy-stamp .32s cubic-bezier(.17,.72,.24,1) both;}
+    .deluxe-wheel.revealed .dopa-scene {background:radial-gradient(ellipse at 50% 45%,#c8862a,#91350e 32%,#400d08 65%,#100709 93%);}
+    .deluxe-wheel.revealed .show-result {
+      width:100%;max-width:1200px;padding-inline:2px;isolation:isolate;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-kicker {
+      position:relative;width:100%;font-size:clamp(44px,min(19vw,20dvh),196px);line-height:1.1;
+      color:#ffe89d;letter-spacing:-.04em;
+      -webkit-text-stroke:clamp(1px,.3vmin,3px) #ffe7a1;
+      paint-order:stroke fill;
+      text-shadow:0 3px #f8c25b,0 6px #c57516,0 9px #9c4109,0 13px #642109,0 17px #250905,0 0 27px #eaa63b;
+      animation:dopa-heavy-stamp .56s cubic-bezier(.17,.72,.24,1) both;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-kicker::before {
+      content:"";position:absolute;z-index:-1;inset:13% -12% 4%;
+      background:linear-gradient(170deg,#7d1e0a 0%,#d95416 37%,#7b1808 72%,#3b0b04 100%);
+      clip-path:polygon(0 25%,10% 0,100% 10%,90% 100%,0 85%,7% 55%);
+      border-top:3px solid #ffc868;border-bottom:3px solid #eeb259;
+      opacity:.92;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-label {
+      margin-top:clamp(20px,4dvh,40px);
+      background:linear-gradient(100deg,transparent,#210805f5 9%,#210805f5 91%,transparent);
+      border-top:3px solid #ffd788;border-bottom:3px solid #ffd788;
+      box-shadow:0 -3px 0 #75310b,0 3px 0 #75310b;
+      animation:dopa-label-impact .52s cubic-bezier(.2,.8,.25,1) .08s both;
+    }
+    .dopa-shockwave {border-width:clamp(3px,.8vmin,8px);box-shadow:0 0 12px var(--impact-color),inset 0 0 10px var(--impact-color);}
+    .dopa-shockwave::before {inset:-12%;border-width:2px;}
+    .dopa-sunburst {position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+    .deluxe-wheel .dopa-sunburst {display:block;}
+    .dopa-blast-ray {
+      position:absolute;left:50%;top:48%;width:clamp(4px,1vmin,10px);height:clamp(24px,11vmin,112px);
+      background:linear-gradient(0deg,transparent,var(--ray-color) 66%,#fff0bb);
+      clip-path:polygon(50% 0,100% 100%,0 100%);opacity:0;transform-origin:50% 0;
+      animation:dopa-blast-ray 1.05s cubic-bezier(.1,.6,.2,1) var(--ray-delay) both;
+    }
+    @keyframes dopa-crown-lock {from{opacity:0;transform:translate(-50%,-50%) scale(.65) rotate(-24deg);}to{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(0);}}
+    @keyframes dopa-crown-release {from{opacity:1;transform:translate(-50%,-50%) scale(.95);}to{opacity:.5;transform:translate(-50%,-50%) scale(1.5) rotate(12deg);}}
+    @keyframes dopa-heavy-stamp {0%{opacity:0;transform:scale(1.28) translateY(-10px);}36%{opacity:1;transform:scale(.97) translateY(2px);}65%{transform:scale(1.025) translateY(0);}100%{opacity:1;transform:scale(1);}}
+    @keyframes dopa-blast-ray {
+      0%{opacity:0;transform:rotate(var(--ray-angle)) translateY(12px) scaleY(.35);}
+      14%{opacity:.86;}55%{opacity:.7;}
+      100%{opacity:0;transform:rotate(var(--ray-angle)) translateY(var(--ray-distance)) scaleY(1.1);}
+    }
+    @media(max-height:460px) {
+      .deluxe-wheel .dopa-stop-label {font-size:clamp(22px,9dvh,38px);bottom:0;}
+      .deluxe-wheel.revealed .show-result .presentation-kicker {font-size:clamp(28px,13dvh,60px);}
+      .deluxe-wheel.revealed .show-result .presentation-label {margin-top:9px;padding:7px 8px;}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .deluxe-wheel .dopa-crown,.deluxe-wheel .dopa-sunburst {display:none!important;}
+      .deluxe-wheel.revealed .show-result .presentation-kicker,.deluxe-wheel.revealed .show-result .presentation-label {animation:none;}
+    }
+
+
+    /* Mechanical cabinet redesign. The LCD, not the wheel decoration, defines the layout. */
+    .dopa-cabinet {display:none;}
+    .deluxe-wheel .presentation-shell {
+      isolation:isolate;
+      background:#100f12;
+      grid-template-rows:auto minmax(0,1fr) auto;
+    }
+    .deluxe-wheel .dopa-scene {
+      background:radial-gradient(ellipse at 50% 50%,#36110c 0%,#170a0a 49%,#0c0c0f 78%);
+    }
+    .deluxe-wheel .dopa-scene::before,.deluxe-wheel .dopa-scene::after,
+    .deluxe-wheel .dopa-side,.deluxe-wheel .dopa-orbit {display:none;}
+    .deluxe-wheel .dopa-cabinet {
+      display:block;position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;
+    }
+    .dopa-cabinet > svg {display:block;width:100%;height:100%;}
+    .dopa-cabinet .cabinet-lamp {fill:#a63723;}
+    .deluxe-wheel.final-stretch .cabinet-lamp,.deluxe-wheel.suspense .cabinet-lamp {fill:#edb54e;}
+    .deluxe-wheel.revealed .cabinet-lamp {fill:#f5cf7b;}
+    .deluxe-wheel .presentation-head {
+      min-height:clamp(52px,8dvh,80px);padding-top:max(8px,env(safe-area-inset-top));
+      padding-inline:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));
+      align-items:center;justify-content:space-between;z-index:8;
+    }
+    .dopa-brand {display:none;}
+    .deluxe-wheel .dopa-brand {
+      display:block;margin-left:clamp(4px,2vw,24px);
+      font-size:clamp(16px,3vmin,26px);font-weight:950;font-style:italic;letter-spacing:.08em;
+      color:#ffdfa0;text-shadow:0 2px #78360c,0 4px #210c08;
+    }
+    .deluxe-wheel .presentation-head .dialog-close {
+      background:#171316;border:1px solid #a98a57;box-shadow:inset 0 1px #c7a36d;color:#fff3d2;
+    }
+    .deluxe-wheel .presentation-content {
+      position:relative;z-index:2;margin:0 clamp(21px,7.5vw,105px);padding:clamp(12px,3vmin,28px);
+      border:clamp(3px,.8vmin,9px) solid #ad8245;border-top-color:#4b311b;border-left-color:#5b412a;
+      border-bottom-color:#f4cf89;border-right-color:#c5a066;border-radius:clamp(12px,2.2vmin,24px);
+      background:radial-gradient(ellipse at center,#431307,#15080b 72%);
+      box-shadow:0 0 0 3px #161317,0 0 0 6px #b6966155,inset 0 0 24px #000;
+      overflow:hidden;min-height:0;
+    }
+    .deluxe-wheel .presentation-wheel-area {
+      width:100%;max-width:none;min-height:0;gap:clamp(9px,2vmin,20px);
+    }
+    .deluxe-wheel .presentation-wheel-shell {
+      width:min(53dvh,66vw,590px);max-width:calc(100% - 25px);
+      filter:drop-shadow(0 0 11px #c9984d);
+    }
+    .deluxe-wheel .presentation-wheel-shell::before {
+      inset:-7px;border:4px solid #d2a863;border-top-color:#fff0b7;border-bottom-color:#805124;
+      box-shadow:0 0 0 3px #24150c,0 0 0 6px #d0a15a;
+    }
+    .deluxe-wheel .show-marquee {inset:-13px;}
+    .deluxe-wheel .show-marquee > span:nth-child(n) {
+      width:clamp(6px,1.6vmin,13px);height:clamp(6px,1.6vmin,13px);
+      box-shadow:none;background:radial-gradient(circle at 35% 25%,#fff5c8,#c88b37 75%);
+    }
+    .deluxe-wheel .presentation-wheel-shell::after {
+      border-right-color:#ffe5a0;filter:drop-shadow(0 0 4px #ffbf50);
+    }
+    .dopa-lcd-status {display:none;}
+    .deluxe-wheel .dopa-lcd-status {
+      display:block;position:relative;width:min(100%,500px);padding:5px 12px;
+      background:linear-gradient(180deg,#262124,#08080a);border:1px solid #ba9458;border-radius:3px;
+      color:#ffe0a1;font-size:clamp(12px,2.5vmin,19px);font-weight:850;letter-spacing:.1em;
+      text-align:center;
+    }
+    .deluxe-wheel .presentation-wheel-note {display:none;}
+    .deluxe-wheel .deluxe-countdown[data-phase="spin"] {display:none;}
+    .deluxe-wheel.final-stretch .presentation-content,.deluxe-wheel.suspense .presentation-content {
+      background:radial-gradient(ellipse at center,#6d250e,#25090a 66%,#13090c);
+    }
+    .deluxe-wheel.final-stretch .dopa-finale,.deluxe-wheel.suspense .dopa-finale {z-index:3;}
+    .deluxe-wheel .dopa-finale::before,.deluxe-wheel .dopa-finale::after {
+      top:14%;bottom:17%;width:clamp(20px,12vw,180px);
+      clip-path:polygon(0 0,62% 3%,100% 24%,75% 43%,100% 50%,75% 57%,100% 76%,62% 97%,0 100%);
+      background:linear-gradient(100deg,#382010,#a76c2b 15%,#fbe5ac 25%,#745125 34%,#1a181b 39%,#333238 54%,#d6ae68 60%,#f5e5bc 67%,#8b5727 76%,#23191a);
+    }
+    .deluxe-wheel .dopa-stop-label {
+      inset:auto 0 0;position:relative;display:none;font-size:clamp(19px,4vmin,35px);
+      line-height:1.1;text-shadow:0 2px #702a0e;
+    }
+    .deluxe-wheel.suspense .dopa-lcd-status {display:none;}
+    .deluxe-wheel.suspense .dopa-stop-label {display:block;}
+    .deluxe-wheel.revealed .presentation-content {
+      background:radial-gradient(ellipse at 50% 43%,#974418,#3f110b 50%,#16090c 90%);
+    }
+    .deluxe-wheel.revealed .show-result {width:100%;padding:clamp(8px,2vmin,25px) 2px;}
+    .deluxe-wheel.revealed .show-result .presentation-kicker {
+      font-size:clamp(37px,min(14vw,17dvh),165px);
+      text-shadow:0 2px #e9b95e,0 5px #b77724,0 8px #7c350e,0 12px #210b07;
+    }
+    .deluxe-wheel.revealed .show-result .presentation-kicker::before {
+      inset:10% -5% 1%;background:linear-gradient(170deg,#4e1007,#9c2b0d 35%,#581309 76%);
+      clip-path:polygon(0 16%,8% 0,100% 4%,94% 100%,0 89%);
+    }
+    .deluxe-wheel.revealed .show-result .presentation-label {
+      font-size:clamp(30px,min(10vw,10dvh),120px);margin-top:clamp(12px,3dvh,27px);
+      border-top:2px solid #d7af63;border-bottom:2px solid #d7af63;box-shadow:none;
+    }
+    .deluxe-wheel .presentation-actions {
+      min-height:clamp(64px,10dvh,100px);align-items:center;justify-content:center;
+      padding:8px max(20px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+      background:linear-gradient(#242024,#111014 45%,#252226);border-top:3px solid #a98751;z-index:7;
+    }
+    .deluxe-wheel .presentation-actions .primary {
+      width:min(60vw,300px);min-height:44px;border:2px solid #d7ab64;border-radius:8px;
+      background:linear-gradient(#f3d69a,#c79546 48%,#b17d37 51%,#eed09a);
+      color:#301a0d;box-shadow:0 4px #624018,0 6px #111;
+      font-size:clamp(15px,2.5vmin,21px);font-weight:900;
+    }
+    .deluxe-wheel .presentation-actions .primary:disabled {
+      background:linear-gradient(#474044,#272428);border-color:#71604b;color:#b9aba0;box-shadow:none;opacity:1;
+    }
+    @media(max-width:620px) {
+      .deluxe-wheel .presentation-content {margin-inline:24px;padding:10px;}
+      .deluxe-wheel .presentation-wheel-shell {width:min(46dvh,66vw,460px);max-width:calc(100% - 22px);}
+      .deluxe-wheel .show-marquee {inset:-12px;}
+      .deluxe-wheel .presentation-head {min-height:58px;}
+      .deluxe-wheel .presentation-actions {min-height:67px;}
+    }
+    @media(max-height:460px) {
+      .deluxe-wheel .presentation-head {min-height:42px;padding-block:3px;}
+      .deluxe-wheel .presentation-actions {min-height:50px;padding-block:3px;}
+      .deluxe-wheel .presentation-actions .primary {min-height:36px;}
+      .deluxe-wheel .presentation-content {padding:5px;margin-inline:clamp(19px,5vw,55px);}
+      .deluxe-wheel .presentation-wheel-shell {width:min(36dvh,58vw,360px);}
+      .deluxe-wheel .presentation-wheel-area {gap:3px;}
+      .deluxe-wheel .dopa-lcd-status {padding:2px 8px;font-size:11px;}
+      .deluxe-wheel.revealed .show-result .presentation-kicker {font-size:clamp(24px,10dvh,48px);}
+      .deluxe-wheel.revealed .show-result .presentation-label {font-size:clamp(22px,10dvh,46px);margin-top:6px;padding:5px;}
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
       .deluxe-wheel .presentation-shell::before, .deluxe-wheel .presentation-wheel-shell::before { animation: none; }
@@ -1147,12 +1834,32 @@
   <dialog class="presentation-dialog" id="presentationDialog" aria-labelledby="presentationTitle">
     <div class="presentation-shell">
       <div class="presentation-head">
+        <span class="dopa-brand" aria-hidden="true">DOPA-GAKI</span>
         <button class="dialog-close" id="presentationCloseButton" type="button" data-i18n-aria-label="close" aria-label="閉じる">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg>
         </button>
       </div>
+      <div class="dopa-scene" aria-hidden="true"><div class="dopa-tunnel"></div><div class="dopa-orbit"></div><div class="dopa-orbit"></div><div class="dopa-side"></div><div class="dopa-side"></div></div>
+      <div class="dopa-impact-layer" id="dopaImpact" aria-hidden="true"></div>
       <div class="deluxe-confetti" id="deluxeConfetti" aria-hidden="true"></div>
-      <div class="deluxe-curtain" id="deluxeCurtain" aria-hidden="true"><div class="deluxe-curtain-inner" id="deluxeCurtainText"></div></div>
+      <div class="dopa-cabinet" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="cabinetMetal"><stop stop-color="#342824"/><stop offset=".14" stop-color="#7c6d62"/><stop offset=".26" stop-color="#d2c4a7"/><stop offset=".36" stop-color="#49413d"/><stop offset=".6" stop-color="#27242a"/><stop offset=".83" stop-color="#b3a08a"/><stop offset="1" stop-color="#534335"/></linearGradient>
+          <linearGradient id="cabinetGold"><stop stop-color="#805322"/><stop offset=".23" stop-color="#e6c58b"/><stop offset=".48" stop-color="#a57230"/><stop offset=".72" stop-color="#f5dda5"/><stop offset="1" stop-color="#795020"/></linearGradient>
+        </defs>
+        <path d="M0 0H100V5L93 9H7L0 5Z" fill="url(#cabinetMetal)"/>
+        <path d="M0 5L7 9V87L0 93Z M100 5L93 9V87L100 93Z" fill="url(#cabinetMetal)" stroke="#1d1719" stroke-width=".4"/>
+        <path d="M1 10L5 13V83L1 88Z M99 10L95 13V83L99 88Z" fill="#141217" stroke="url(#cabinetGold)" stroke-width=".6"/>
+        <path d="M0 93L7 87H93L100 93V100H0Z" fill="url(#cabinetMetal)" stroke="#1a1719" stroke-width=".4"/>
+        <path d="M8 8H92 M7 9V87 M93 9V87 M8 88H92" stroke="url(#cabinetGold)" stroke-width=".7" fill="none"/>
+        <g fill="#201a1a" stroke="#a28a6b" stroke-width=".2">
+          <path d="M1.7 15H4.2V23H1.7Z M1.7 27H4.2V35H1.7Z M1.7 39H4.2V47H1.7Z M1.7 51H4.2V59H1.7Z M1.7 63H4.2V71H1.7Z M1.7 75H4.2V81H1.7Z"/>
+          <path d="M95.8 15H98.3V23H95.8Z M95.8 27H98.3V35H95.8Z M95.8 39H98.3V47H95.8Z M95.8 51H98.3V59H95.8Z M95.8 63H98.3V71H95.8Z M95.8 75H98.3V81H95.8Z"/>
+        </g>
+        <g class="cabinet-lamp"><path d="M2 16H3.9V22H2Z M2 28H3.9V34H2Z M2 40H3.9V46H2Z M2 52H3.9V58H2Z M2 64H3.9V70H2Z M2 76H3.9V80H2Z M96.1 16H98V22H96.1Z M96.1 28H98V34H96.1Z M96.1 40H98V46H96.1Z M96.1 52H98V58H96.1Z M96.1 64H98V70H96.1Z M96.1 76H98V80H96.1Z"/></g>
+      </svg></div>
+      <div class="dopa-crown" aria-hidden="true"><i></i></div>
+      <div class="dopa-finale" aria-hidden="true"></div>
       <div class="deluxe-flash" aria-hidden="true"></div>
       <div class="presentation-content" id="presentationContent"><div><div class="presentation-kicker" id="presentationKicker"></div><div class="presentation-label" id="presentationTitle"></div><div class="presentation-sub" id="presentationSub"></div></div></div>
       <div class="presentation-actions"><button class="button" id="presentationPrevButton" type="button" hidden data-i18n="previous">前へ</button><button class="button primary" id="presentationAgainButton" type="button" data-i18n="again">もう一度</button></div>
@@ -1163,8 +1870,8 @@
     (() => {
       'use strict';
 
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Random Picker","nameJa":"ランダムピッカー","slug":"htmlapps-random-picker","version":"1.1.0","description":"A random picker for draws, ordering, team making, and wheel spins.","descriptionJa":"抽選・順番決め・チーム分け・ルーレットをすぐ使えるランダムピッカーです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-random-picker"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":1,"selfExtractWarningMb":1}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-11-14T00:31:56.8995914Z","app":{"name":"Random Picker","slug":"htmlapps-random-picker","version":"1.1.0"},"dependencies":[]};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Random Picker","nameJa":"ランダムピッカー","slug":"htmlapps-random-picker","version":"1.2.0","description":"A random picker for draws, ordering, team making, and wheel spins.","descriptionJa":"抽選・順番決め・チーム分け・ルーレットをすぐ使えるランダムピッカーです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-random-picker"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":1,"selfExtractWarningMb":1}}};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-11-14T00:31:56.8995914Z","app":{"name":"Random Picker","slug":"htmlapps-random-picker","version":"1.2.0"},"dependencies":[]};
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const $ = selector => document.querySelector(selector);
       const $$ = selector => Array.from(document.querySelectorAll(selector));
@@ -1211,7 +1918,7 @@
           introTitle: 'ランダムピッカー', lead: '抽選・順番決め・チーム分け・ルーレットに対応。', localBadge: '完全ローカル処理',
           candidateTitle: '候補', candidateMetric: '候補', candidateDesc: '1行に1つずつ入力・貼り付け', candidateInputLabel: '候補入力', candidatePlaceholder: '田中\n鈴木\n佐藤\n高木', items: '件', remaining: '残り',
           sample: 'サンプル', shareCandidates: '候補を共有', savedLists: '保存リスト', savedListsTitle: '候補リストを保存', listName: 'リスト名', listNamePlaceholder: '例: 3年A組', saveList: '保存', saveListHint: '現在の候補をこの端末に最大30件保存します。同じ名前は確認して置き換えます。', savedListsEmpty: '保存したリストはまだありません。', loadList: '読み込む', deleteList: '削除', listSaved: '「{name}」を保存しました', listUpdated: '「{name}」を更新しました', listLoaded: '「{name}」を読み込みました', listDeleted: '「{name}」を削除しました', listNameRequired: 'リスト名を入力してください。', listSourceRequired: '保存する候補を入力してください。', organize: '整理', trimLines: '前後の空白を整理', removeBlank: '空行を削除', removeDuplicates: '重複を削除', clear: 'すべて消去',
-          modePick: '抽選', modeOrder: '順番', modeTeams: 'チーム', modeWheel: 'ルーレット', pickCount: '抽選数', nextDraw: '次の抽選', excludeSelected: '選んだ候補を除外', excludeSelectedHint: '当選済みを次回から外す', orderPresentation: '大きく表示するとき', oneByOne: '1人ずつ発表', showAll: '一覧で表示', teamSplitMethod: '分け方', splitByCount: 'チーム数', splitBySize: '1チームの人数', teamCount: 'チーム数', teamSize: '1チームの人数', teamPreview: '分けた結果', teamSummaryCount: '{people}人 → {teams}チーム（{min}〜{max}人）', teamSummarySize: '{people}人 → {teams}チーム（最大{size}人）', wheelStyleLabel: '演出', wheelStyleClassic: '通常', wheelStyleDeluxe: 'ドパガキ', wheelSound: '効果音', wheelSoundHint: '初期設定はオフ', deluxeReady: 'いよいよ抽選', deluxeSpinning: '運命のルーレット', deluxeFinalStretch: 'あと少し…', deluxeSuspense: '結果発表', deluxeWinner: '当選！', wheelDisplay: '表示', openLargeWheel: '大きなルーレットで回す', distribution: '分け方', balancedTeams: '人数を均等に', balancedTeamsHint: '差は最大1人',
+          modePick: '抽選', modeOrder: '順番', modeTeams: 'チーム', modeWheel: 'ルーレット', pickCount: '抽選数', nextDraw: '次の抽選', excludeSelected: '選んだ候補を除外', excludeSelectedHint: '当選済みを次回から外す', orderPresentation: '大きく表示するとき', oneByOne: '1人ずつ発表', showAll: '一覧で表示', teamSplitMethod: '分け方', splitByCount: 'チーム数', splitBySize: '1チームの人数', teamCount: 'チーム数', teamSize: '1チームの人数', teamPreview: '分けた結果', teamSummaryCount: '{people}人 → {teams}チーム（{min}〜{max}人）', teamSummarySize: '{people}人 → {teams}チーム（最大{size}人）', wheelStyleLabel: '演出', wheelStyleClassic: '通常', wheelStyleDeluxe: 'ドパガキ', wheelSound: '効果音', wheelSoundHint: '音量に注意（初期設定はオフ）', deluxeReady: 'いよいよ抽選', deluxeSpinning: '回転中！', deluxeFinalStretch: '最終回転', deluxeStopped: '停止！', deluxeWinner: '当選！', wheelDisplay: '表示', openLargeWheel: '大きなルーレットで回す', distribution: '分け方', balancedTeams: '人数を均等に', balancedTeamsHint: '差は最大1人',
           runPick: '選ぶ', runOrder: '順番を決める', runTeams: 'チーム分けする', runWheel: 'ルーレットを回す', fairRandom: '各候補を同じ確率で抽選', restorePool: '除外をすべて戻す',
           resultTitle: '結果', copy: 'コピー', copyPick: '当選者をコピー', copyOrder: '順番をコピー', copyOrderNumbered: '番号ありでコピー', copyOrderPlain: '番号なしでコピー', copyTeams: 'チームをコピー', copyWheel: '当選者をコピー', present: '大きく表示', emptyResultTitle: '候補を入力すると抽選できます', emptyResultBody: '候補は1行に1つ。重複した名前も別候補として扱います。', again: 'もう一度', share: '共有',
           historyTitle: '抽選履歴', historyDesc: '最近の結果を最大50件記録', clearHistory: '履歴を消去', clearHistoryShort: '消去', historyEmpty: 'まだ抽選結果はありません。', cancel: 'キャンセル', clearCandidatesConfirmTitle: '候補をすべて消去しますか？', clearCandidatesConfirmBody: '入力中の候補と、この候補リストの抽選履歴・除外状態が消去されます。', clearCandidatesConfirmAction: 'すべて消去', clearHistoryConfirmTitle: '抽選履歴を消去しますか？', clearHistoryConfirmBody: 'この候補リストの抽選・ルーレット履歴をすべて消去します。候補一覧は残ります。', clearHistoryConfirmAction: '履歴を消去',
@@ -1231,7 +1938,7 @@
           introTitle: 'Random Picker', lead: 'Pick, shuffle, make teams, or spin a wheel.', localBadge: 'Fully local processing',
           candidateTitle: 'Candidates', candidateMetric: 'Items', candidateDesc: 'Enter or paste one item per line', candidateInputLabel: 'Candidate list', candidatePlaceholder: 'Alex\nJamie\nTaylor\nMorgan', items: 'items', remaining: 'left',
           sample: 'Sample', shareCandidates: 'Share candidates', savedLists: 'Saved lists', savedListsTitle: 'Save candidate list', listName: 'List name', listNamePlaceholder: 'e.g. Class 3A', saveList: 'Save', saveListHint: 'Save up to 30 named lists on this device. Confirm to replace a matching name.', savedListsEmpty: 'No saved lists yet.', loadList: 'Load', deleteList: 'Delete', listSaved: 'Saved “{name}”', listUpdated: 'Updated “{name}”', listLoaded: 'Loaded “{name}”', listDeleted: 'Deleted “{name}”', listNameRequired: 'Enter a list name.', listSourceRequired: 'Enter candidates to save.', organize: 'Clean up', trimLines: 'Trim line whitespace', removeBlank: 'Remove blank lines', removeDuplicates: 'Remove duplicates', clear: 'Clear all',
-          modePick: 'Pick', modeOrder: 'Order', modeTeams: 'Teams', modeWheel: 'Wheel', pickCount: 'Number to pick', nextDraw: 'Next draw', excludeSelected: 'Remove selected items', excludeSelectedHint: 'Keep winners out of the next draw', orderPresentation: 'When shown large', oneByOne: 'Reveal one by one', showAll: 'Show full list', teamSplitMethod: 'Split by', splitByCount: 'Number of teams', splitBySize: 'People per team', teamCount: 'Number of teams', teamSize: 'People per team', teamPreview: 'Resulting groups', teamSummaryCount: '{people} people → {teams} teams ({min}–{max} each)', teamSummarySize: '{people} people → {teams} teams (up to {size} each)', wheelStyleLabel: 'Style', wheelStyleClassic: 'Classic', wheelStyleDeluxe: 'Dopa-Gaki', wheelSound: 'Sound effects', wheelSoundHint: 'Off by default', deluxeReady: 'Ready to draw', deluxeSpinning: 'Here we go', deluxeFinalStretch: 'Almost there…', deluxeSuspense: 'And the winner is…', deluxeWinner: 'WINNER!', wheelDisplay: 'Display', openLargeWheel: 'Spin a large wheel', distribution: 'Distribution', balancedTeams: 'Balance team sizes', balancedTeamsHint: 'Difference is at most one',
+          modePick: 'Pick', modeOrder: 'Order', modeTeams: 'Teams', modeWheel: 'Wheel', pickCount: 'Number to pick', nextDraw: 'Next draw', excludeSelected: 'Remove selected items', excludeSelectedHint: 'Keep winners out of the next draw', orderPresentation: 'When shown large', oneByOne: 'Reveal one by one', showAll: 'Show full list', teamSplitMethod: 'Split by', splitByCount: 'Number of teams', splitBySize: 'People per team', teamCount: 'Number of teams', teamSize: 'People per team', teamPreview: 'Resulting groups', teamSummaryCount: '{people} people → {teams} teams ({min}–{max} each)', teamSummarySize: '{people} people → {teams} teams (up to {size} each)', wheelStyleLabel: 'Style', wheelStyleClassic: 'Classic', wheelStyleDeluxe: 'Dopa-Gaki', wheelSound: 'Sound effects', wheelSoundHint: 'Check your volume (off by default)', deluxeReady: 'Ready to draw', deluxeSpinning: 'SPIN!', deluxeFinalStretch: 'FINAL TURN', deluxeStopped: 'STOP!', deluxeWinner: 'WINNER!', wheelDisplay: 'Display', openLargeWheel: 'Spin a large wheel', distribution: 'Distribution', balancedTeams: 'Balance team sizes', balancedTeamsHint: 'Difference is at most one',
           runPick: 'Pick', runOrder: 'Randomize order', runTeams: 'Make teams', runWheel: 'Spin the wheel', fairRandom: 'Equal chance for every candidate', restorePool: 'Restore all removed items',
           resultTitle: 'Result', copy: 'Copy', copyPick: 'Copy winners', copyOrder: 'Copy order', copyOrderNumbered: 'Copy with numbers', copyOrderPlain: 'Copy names only', copyTeams: 'Copy teams', copyWheel: 'Copy winner', present: 'Show large', emptyResultTitle: 'Enter candidates to start', emptyResultBody: 'Use one item per line. Duplicate labels are treated as separate candidates.', again: 'Again', share: 'Share',
           historyTitle: 'Draw history', historyDesc: 'Up to 50 recent results', clearHistory: 'Clear history', clearHistoryShort: 'Clear', historyEmpty: 'No draw results yet.', cancel: 'Cancel', clearCandidatesConfirmTitle: 'Clear all candidates?', clearCandidatesConfirmBody: 'This clears the candidate list plus its draw history and removed-item state.', clearCandidatesConfirmAction: 'Clear all', clearHistoryConfirmTitle: 'Clear draw history?', clearHistoryConfirmBody: 'This clears all Pick and Wheel history for this candidate list. The candidates remain.', clearHistoryConfirmAction: 'Clear history',
@@ -1562,24 +2269,246 @@
         state.result = { type:'teams', teams, at:Date.now(), split:state.teamSplit, requested:state.teamSplit === 'size' ? state.teamSize : state.teamCount };
         renderResult(); burstConfetti(12);
       }
-      let showAudioContext = null;
-      function playShowNote(frequency, duration = .15) {
+      // Dopa-Gaki sound design: original synthesized score and sound effects.
+      // A single bounded output bus, with no media downloads or recorded samples.
+      let showAudioContext = null, showAudioBus = null, showNoiseBuffer = null;
+      const activeShowNotes = new Set();
+      function stopShowAudio() {
+        if (showAudioBus && showAudioContext) {
+          try {
+            const now=showAudioContext.currentTime;
+            showAudioBus.gain.cancelScheduledValues(now);
+            showAudioBus.gain.setValueAtTime(0,now);
+          } catch { /* Optional audio. */ }
+        }
+        for (const source of activeShowNotes) {
+          try { source.stop(); } catch { /* Already ended. */ }
+        }
+        activeShowNotes.clear();
+      }
+      function getShowAudio() {
+        if (!state.wheelSound || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (document.hidden) return;
+        const AudioContextType = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextType) return;
+        if (!showAudioContext || showAudioContext.state==='closed') {
+          showAudioContext = new AudioContextType();
+          const ctx=showAudioContext;
+          const compressor=ctx.createDynamicsCompressor();
+          compressor.threshold.value=-16; compressor.knee.value=12;
+          compressor.ratio.value=8; compressor.attack.value=.004; compressor.release.value=.17;
+          showAudioBus=ctx.createGain();
+          showAudioBus.gain.value=0;
+          showAudioBus.connect(compressor);
+          const output=ctx.createGain(); output.gain.value=.72;
+          compressor.connect(output); output.connect(ctx.destination);
+          showNoiseBuffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*1.4),ctx.sampleRate);
+          const samples=showNoiseBuffer.getChannelData(0);
+          for(let i=0;i<samples.length;i+=1) samples[i]=Math.random()*2-1;
+        }
+        const ctx=showAudioContext;
+        if (ctx.state==='suspended') ctx.resume().catch(()=>{});
+        showAudioBus.gain.setValueAtTime(.82,ctx.currentTime);
+        return ctx;
+      }
+      function scheduleShowSource(ctx,source,nodes,start,duration) {
+        activeShowNotes.add(source);
+        source.onended=()=>{
+          activeShowNotes.delete(source);
+          try { source.disconnect(); nodes.forEach(node=>node.disconnect()); } catch { /* Ended. */ }
+        };
+        try { source.start(start); source.stop(start+duration+.015); }
+        catch { activeShowNotes.delete(source); source.disconnect(); nodes.forEach(node=>node.disconnect()); }
+      }
+      function playShowNote(frequency,duration=.15,options={}) {
         if (!state.wheelSound || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         try {
-          const AudioContextType = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextType) return;
-          if (!showAudioContext) showAudioContext = new AudioContextType();
-          if (showAudioContext.state === 'suspended') showAudioContext.resume().catch(() => {});
-          const oscillator = showAudioContext.createOscillator();
-          const gain = showAudioContext.createGain();
-          oscillator.type = 'sine';
-          oscillator.frequency.setValueAtTime(frequency,showAudioContext.currentTime);
-          gain.gain.setValueAtTime(.0001,showAudioContext.currentTime);
-          gain.gain.exponentialRampToValueAtTime(.1,showAudioContext.currentTime+.02);
-          gain.gain.exponentialRampToValueAtTime(.0001,showAudioContext.currentTime+duration);
-          oscillator.connect(gain); gain.connect(showAudioContext.destination);
-          oscillator.start(); oscillator.stop(showAudioContext.currentTime+duration+.02);
-        } catch { /* Sound is optional; drawing never depends on audio. */ }
+          const ctx=getShowAudio(); if(!ctx) return;
+          const oscillator=ctx.createOscillator(), gain=ctx.createGain();
+          const start=ctx.currentTime+(options.delay||0);
+          const attack=Math.min(options.attack||.012,duration/3);
+          oscillator.type=options.type||'sine';
+          oscillator.frequency.setValueAtTime(frequency,start);
+          oscillator.detune.value=options.detune||0;
+          if(options.endFrequency) oscillator.frequency.exponentialRampToValueAtTime(options.endFrequency,start+duration);
+          gain.gain.setValueAtTime(.0001,start);
+          gain.gain.exponentialRampToValueAtTime(options.volume||.075,start+attack);
+          if(options.sustain) gain.gain.exponentialRampToValueAtTime((options.volume||.075)*options.sustain,start+duration*.65);
+          gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+          const nodes=[gain];
+          if(options.cutoff) {
+            const filter=ctx.createBiquadFilter();
+            filter.type='lowpass';filter.Q.value=.7;
+            filter.frequency.setValueAtTime(options.cutoff,start);
+            filter.frequency.exponentialRampToValueAtTime(Math.max(180,options.cutoff*.38),start+duration);
+            oscillator.connect(filter);filter.connect(gain);nodes.push(filter);
+          } else oscillator.connect(gain);
+          gain.connect(showAudioBus);
+          scheduleShowSource(ctx,oscillator,nodes,start,duration);
+        } catch { /* Audio failure must never interrupt a draw. */ }
+      }
+      function playShowNoise(delay,duration,volume,kind='highpass',frequency=3400,sweep=frequency,rise=false) {
+        try {
+          const ctx=getShowAudio();if(!ctx) return;
+          const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+          const start=ctx.currentTime+delay;
+          source.buffer=showNoiseBuffer; source.loop=true;
+          filter.type=kind;filter.Q.value=.65;
+          filter.frequency.setValueAtTime(frequency,start);
+          filter.frequency.exponentialRampToValueAtTime(sweep,start+duration);
+          gain.gain.setValueAtTime(.0001,start);
+          gain.gain.exponentialRampToValueAtTime(volume,start+duration*(rise?.88:.045));
+          gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+          source.connect(filter);filter.connect(gain);gain.connect(showAudioBus);
+          scheduleShowSource(ctx,source,[filter,gain],start,duration);
+        } catch { /* Optional audio. */ }
+      }
+      function showKick(delay=0,volume=.18) {
+        playShowNote(155,.26,{endFrequency:43,delay,volume});
+        playShowNoise(delay,.065,.035,'bandpass',1300,700);
+      }
+      function showSnare(delay=0,volume=.12) {
+        playShowNoise(delay,.16,volume,'bandpass',2400,950);
+        playShowNote(190,.10,{endFrequency:95,delay,volume:.06});
+      }
+      function showBrass(frequency,delay,duration,volume=.085) {
+        // Filtered detuned sawtooth + triangle produce a wide, punchy brass-like voice.
+        playShowNote(frequency,duration,{delay,type:'sawtooth',cutoff:3400,detune:-9,volume,attack:.025,sustain:.55});
+        playShowNote(frequency,duration,{delay,type:'sawtooth',cutoff:2600,detune:9,volume:volume*.75,attack:.02,sustain:.55});
+        playShowNote(frequency/2,duration,{delay,type:'triangle',volume:volume*.8,sustain:.5});
+      }
+      function playShowCountdown(frequency) {
+        showKick(0,.20);
+        showBrass(frequency,0,.36,.09);
+        playShowNote(frequency*2,.24,{type:'triangle',volume:.065});
+        playShowNoise(0,.16,.06,'highpass',4800,8500);
+      }
+      function playShowSpinScore() {
+        // A fixed opening score, not dependent on the chosen candidate.
+        // 150 BPM: the first 5.15 seconds carry drums and bass; real pointer ticks take over during braking.
+        const chordRoots=[130.81,146.83,174.61,196];
+        for(let beat=0;beat<13;beat+=1) {
+          const at=beat*.4;
+          const root=chordRoots[Math.min(3,Math.floor(beat/4))];
+          showKick(at,.14);
+          if(beat%2===1) showSnare(at,.095);
+          for(const offset of [.1,.2,.3]) playShowNoise(at+offset,.045,.035,'highpass',6500,9000);
+          playShowNote(root,.21,{delay:at,type:'triangle',volume:.13});
+          playShowNote(root*2,.12,{delay:at+.2,type:'sawtooth',cutoff:1400,volume:.055});
+          if(beat%2===0) {
+            for(const ratio of [2,2.519842,2.996614]) playShowNote(root*ratio,.24,{delay:at,type:'sawtooth',cutoff:3000,volume:.025});
+          }
+        }
+        playShowNoise(0,.65,.12,'bandpass',420,5400,true);
+        playShowNote(110,.48,{endFrequency:880,type:'sawtooth',cutoff:2200,volume:.095});
+        playShowNoise(4.1,.90,.09,'bandpass',650,4400,true);
+        for(let i=0;i<4;i+=1) showSnare(4.25+i*.19,.07+i*.004);
+      }
+      function playShowFanfare() {
+        // Original victory sting, with a metallic crash and a wider harmonic impact.
+        showKick(0,.26);
+        playShowNote(130,.48,{endFrequency:42,volume:.23});
+        playShowNoise(0,1.18,.16,'highpass',5600,3100);
+        playShowNoise(0,.35,.12,'lowpass',950,160);
+        for(const frequency of [311,467,727,1063]) playShowNote(frequency,.22,{type:'triangle',endFrequency:frequency*.72,volume:.048});
+        playShowNoise(.12,.42,.10,'bandpass',3700,820);
+        showKick(.22,.16);
+        const chords=[
+          [0,.43,[261.63,329.63,392,523.25]],
+          [.46,.30,[293.66,349.23,440,587.33]],
+          [.80,.32,[392,493.88,587.33,783.99]],
+          [1.17,1.48,[261.63,329.63,392,523.25,659.25]]
+        ];
+        for(const [at,duration,notes] of chords) {
+          notes.forEach((frequency,i)=>showBrass(frequency,at,duration,i===0?.088:.052));
+          showKick(at,.15);
+          if(at>0) showSnare(at,.085);
+        }
+        const melody=[783.99,1046.5,1174.66,1318.51,1567.98,1760,2093];
+        melody.forEach((frequency,i)=>{
+          const at=.10+i*.155;
+          playShowNote(frequency,.28,{delay:at,type:'triangle',volume:.11});
+          playShowNote(frequency*2,.18,{delay:at+.025,volume:.033});
+        });
+        for(let i=0;i<16;i+=1) {
+          const scale=[1046.5,1318.51,1567.98,2093,2637.02,3135.96];
+          playShowNote(scale[i%scale.length],.24,{delay:1.2+i*.085,volume:.038});
+        }
+        playShowNoise(1.17,.95,.13,'highpass',5200,2800);
+        playShowNote(65.41,1.3,{delay:1.17,type:'triangle',volume:.15,sustain:.65});
+        showKick(1.62,.13);showSnare(1.85,.075);showKick(2.08,.12);
+      }
+      function launchDopaShockwave(phase) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const layer=$('#dopaImpact');
+        layer.innerHTML='';
+        const waves=phase==='stop'
+          ? [['#e9893e',0,580,7]]
+          : [['#ffe29b',0,920,13],['#e65326',220,980,15]];
+        for(const [color,delay,duration,scale] of waves) {
+          const ring=document.createElement('div');ring.className='dopa-shockwave';
+          ring.style.setProperty('--impact-color',color);
+          ring.style.setProperty('--impact-delay',delay+'ms');
+          ring.style.setProperty('--impact-duration',duration+'ms');
+          ring.style.setProperty('--impact-scale',scale);
+          layer.append(ring);
+        }
+        const rays=document.createElement('div');rays.className='dopa-sunburst';
+        const count=phase==='stop'?12:(matchMedia('(max-width: 620px)').matches?28:44);
+        for(let i=0;i<count;i+=1) {
+          const ray=document.createElement('i');ray.className='dopa-blast-ray';
+          ray.style.setProperty('--ray-angle',(i*360/count)+'deg');
+          ray.style.setProperty('--ray-distance',(phase==='stop'?55:105)+secureRandomInt(phase==='stop'?85:160)+'px');
+          ray.style.setProperty('--ray-color',i%3===0?'#f06b27':'#ffd36c');
+          ray.style.setProperty('--ray-delay',(i%4)*40+'ms');
+          rays.append(ray);
+        }
+        layer.append(rays);
+      }
+      function playDopaPointerTicks(canvas,count,token,dialog) {
+        // Sample the displayed angle, not a made-up near miss. Cap audio rate on dense wheels.
+        if(!canvas || !state.wheelSound) return;
+        let previous=null,lastTick=-Infinity;
+        function frame(now) {
+          if(token!==state.wheelSpinToken || !dialog.open || dialog.dataset.dopaPhase!=='slowdown' || !state.wheelSound) return;
+          try {
+            const transform=getComputedStyle(canvas).transform;
+            const m=new DOMMatrixReadOnly(transform==='none'?undefined:transform);
+            const angle=((360-Math.atan2(m.b,m.a)*180/Math.PI)%360+360)%360;
+            const index=Math.floor(angle/(360/count));
+            if(previous!==null && index!==previous && now-lastTick>=95) {
+              playShowNote(760,.075,{type:'triangle',endFrequency:420,volume:.11});
+              playShowNoise(0,.055,.055,'bandpass',2400,1100);
+              lastTick=now;
+            }
+            previous=index;
+            requestAnimationFrame(frame);
+          } catch { /* Optional visual/audio synchronization. */ }
+        }
+        requestAnimationFrame(frame);
+      }
+      function launchDopaFireworks(root,onPhone) {
+        const layer=document.createElement('div');
+        layer.className='dopa-fireworks';
+        // Peripheral, finite bursts. No flashing full-screen overlay and no frame loop.
+        const positions=onPhone ? [[8,20],[91,21],[10,77],[89,77]] : [[11,19],[89,19],[9,76],[91,76],[30,11],[70,88]];
+        const colors=['#ffd477','#f89b4e','#ee5540','#f7e8b7'];
+        positions.forEach(([x,y],index)=>{
+          const fire=document.createElement('div');
+          fire.className='dopa-firework';
+          fire.style.setProperty('--fx',x+'%');
+          fire.style.setProperty('--fy',y+'%');
+          for(let ray=0;ray<(onPhone?14:20);ray+=1){
+            const spark=document.createElement('i');
+            spark.style.setProperty('--fire-angle',(ray*360/(onPhone?14:20)+index*11)+'deg');
+            spark.style.setProperty('--fire-distance',(onPhone?55+secureRandomInt(55):90+secureRandomInt(105))+'px');
+            spark.style.setProperty('--fire-color',colors[(index+ray)%colors.length]);
+            spark.style.setProperty('--fire-delay',(index*115+secureRandomInt(150))+'ms');
+            fire.append(spark);
+          }
+          layer.append(fire);
+        });
+        root.append(layer);
       }
       function launchDeluxeConfetti(token) {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1587,6 +2516,7 @@
         root.innerHTML = '';
         const palette = ['#ffda69','#fff3c3','#6fe7c7','#86b4f0','#f895a4','#ffffff','#db8dff'];
         const onPhone = matchMedia('(max-width: 620px)').matches;
+        launchDopaFireworks(root,onPhone);
         // A larger layered celebration: falling foil, cannons, streamers and light rings.
         // CSS transforms drive every effect; no per-frame JavaScript and no remote assets.
         for (let index=0; index<(onPhone ? 108 : 190); index+=1) {
@@ -1681,11 +2611,14 @@
         if (deluxe) {
           dialog.classList.add('deluxe-wheel');
           dialog.classList.remove('revealed','final-stretch','suspense');
+          if (!reduced) dialog.dataset.dopaPhase='countdown';
+          else delete dialog.dataset.dopaPhase;
           $('#deluxeConfetti').innerHTML='';
-          $('#deluxeCurtainText').textContent=t('deluxeSuspense');
+          $('#dopaImpact').innerHTML='';
           renderPresentationWheel(available,{wheelPending:selected.label,wheelStartRotation:startRotation,countdown:reduced ? '' : '3'});
           if (!dialog.open) dialog.showModal();
-          playShowNote(523,.16);
+          stopShowAudio();
+          playShowCountdown(523.25);
         } else if (dialog.open) {
           renderPresentationWheel(available,{wheelPending:selected.label,wheelStartRotation:startRotation});
         }
@@ -1699,16 +2632,17 @@
           addHistory([selected],'wheel'); saveState(); renderResult(); updateCandidateStats();
           if (dialog.open) {
             if (deluxe) {
+              delete dialog.dataset.dopaPhase;
               dialog.classList.remove('suspense','final-stretch');
               dialog.classList.add('revealed');
             }
             renderPresentationResult();
             if (deluxe && !reduced) {
+              launchDopaShockwave('reveal');
               launchDeluxeConfetti(token);
-              navigator.vibrate?.([35,55,90,60,130]);
-              for (const [tone,delay,duration] of [[659,0,.27],[784,110,.3],[988,220,.36],[1175,340,.48]]) {
-                setTimeout(()=>{ if (token===state.wheelSpinToken && dialog.open) playShowNote(tone,duration); },delay);
-              }
+              navigator.vibrate?.([45,55,85]);
+              stopShowAudio();
+              playShowFanfare();
             }
           }
           if (!deluxe) burstConfetti();
@@ -1717,9 +2651,16 @@
           if (token!==state.wheelSpinToken) return;
           if (deluxe && !reduced && dialog.open) {
             // A brief suspense pause AFTER the wheel settles, not a fake near-miss.
+            dialog.dataset.dopaPhase='suspense';
             dialog.classList.add('suspense');
-            playShowNote(294,.4);
-            setTimeout(finishSpin,720);
+            stopShowAudio();
+            showKick(0,.23);
+            showBrass(261.63,0,.34,.095);
+            playShowNote(780,.24,{type:'triangle',endFrequency:195,volume:.10});
+            playShowNoise(0,.16,.08,'bandpass',3100,900);
+            playShowNoise(0,.24,.09,'highpass',3700,1600);
+            launchDopaShockwave('stop');
+            setTimeout(finishSpin,420);
           } else finishSpin();
         }
         function beginSpin() {
@@ -1727,27 +2668,59 @@
           state.wheelRotation=finalRotation;
           const countdown=$('#deluxeCountdown');
           if (deluxe && countdown && dialog.open) {
+            if (!reduced) dialog.dataset.dopaPhase='spin';
             countdown.textContent=t('deluxeSpinning');
             countdown.dataset.phase='spin';
           }
           const canvases=$$('.wheel-canvas');
+          if (deluxe && !reduced && canvases.length) {
+            // Two real forward-motion stages. The last 135 degrees are reserved
+            // for controlled deceleration, independent of the selected label.
+            const brakeRotation=finalRotation-135;
+            requestAnimationFrame(()=>requestAnimationFrame(()=>{
+              if(token!==state.wheelSpinToken || !dialog.open) return;
+              canvases.forEach(canvas=>{
+                canvas.classList.add('spinning');
+                canvas.style.transitionDuration='5150ms';
+                canvas.style.transitionTimingFunction='cubic-bezier(.08,.56,.68,.97)';
+                canvas.style.setProperty('--wheel-rotation',brakeRotation+'deg');
+              });
+              playShowSpinScore();
+              setTimeout(()=>{
+                if(token!==state.wheelSpinToken || !dialog.open) return;
+                dialog.classList.add('final-stretch');
+                dialog.dataset.dopaPhase='slowdown';
+                const current=$('#deluxeCountdown');
+                if(current) current.textContent=t('deluxeFinalStretch');
+                const status=dialog.querySelector('.dopa-lcd-status');if(status) status.textContent=t('deluxeFinalStretch');
+                stopShowAudio();
+                // Continue the score through actual braking, with real pointer crossings.
+                for(const [at,root] of [[0,196],[.6,220],[1.2,246.94]]) {
+                  showKick(at,.14); showBrass(root,at,.46,.065);
+                  playShowNote(root*2,.35,{delay:at,type:'triangle',volume:.065});
+                }
+                playShowNote(110,2.08,{type:'triangle',volume:.10,attack:.08,sustain:.62});
+                playShowNoise(0,1.95,.08,'bandpass',700,3600,true);
+                showSnare(.72,.075);showSnare(1.34,.085);
+                playShowNote(392,.48,{delay:1.5,type:'sawtooth',cutoff:2200,volume:.055,endFrequency:784});
+                canvases.forEach(canvas=>{
+                  canvas.style.transitionDuration='2200ms';
+                  canvas.style.transitionTimingFunction='cubic-bezier(.24,.24,.44,1)';
+                  canvas.style.setProperty('--wheel-rotation',finalRotation+'deg');
+                });
+                playDopaPointerTicks($('#presentationWheelCanvas'),available.length,token,dialog);
+                setTimeout(afterWheelStops,2200);
+              },5150);
+            }));
+            return;
+          }
           if (canvases.length) requestAnimationFrame(()=>requestAnimationFrame(()=>{
             if (token!==state.wheelSpinToken) return;
             canvases.forEach(canvas=>{
               canvas.classList.add('spinning');
-              canvas.style.setProperty('--wheel-rotation',`${state.wheelRotation}deg`);
+              canvas.style.setProperty('--wheel-rotation',state.wheelRotation+'deg');
             });
           }));
-          if (deluxe && !reduced) {
-            playShowNote(392,.26);
-            setTimeout(()=>{
-              if (token!==state.wheelSpinToken || !dialog.open) return;
-              dialog.classList.add('final-stretch');
-              const current=$('#deluxeCountdown');
-              if (current) current.textContent=t('deluxeFinalStretch');
-              playShowNote(440,.24);
-            },5150);
-          }
           setTimeout(afterWheelStops,reduced ? 30 : spinDuration);
         }
         if (deluxe && !reduced) {
@@ -1761,7 +2734,7 @@
                 void countdown.offsetWidth;
                 countdown.style.animation='';
               }
-              playShowNote(frequency,.16);
+              playShowCountdown(frequency);
             },delay);
           }
           setTimeout(beginSpin,2300);
@@ -1788,7 +2761,7 @@
         const center = size/2, radius = center-10, count = candidates.length, segment = Math.PI*2/count;
         const deluxe = Boolean(canvas.closest?.('.deluxe-wheel'));
         const colors = deluxe
-          ? ['#145c59','#433973','#204e83','#87374e','#98513a','#305769','#674474','#98701c']
+          ? ['#9a2517','#5b1e21','#926017','#163b71','#923319','#175749','#6d316e','#7b4a16']
           : ['#dcefe8','#f4e8c9','#dde7f2','#eee1ec','#e7ead7','#f2dfd9','#dfecea','#eee9db'];
         for (let index = 0; index < count; index += 1) {
           const start = index*segment, end = start+segment;
@@ -2048,6 +3021,7 @@
         area.innerHTML = `<div class="wheel-shell presentation-wheel-shell"><canvas id="presentationWheelCanvas" class="wheel-canvas" aria-label="Wheel"></canvas></div><div class="presentation-wheel-note">${options.wheelPending ? t('wheelSpinning') : t('wheelReady')}</div>`;
         content.append(area);
         if (state.wheelStyle === 'deluxe') {
+          const status=document.createElement('div');status.className='dopa-lcd-status';status.textContent=options.wheelPending?t('deluxeSpinning'):t('wheelReady');area.append(status);
           const marquee = document.createElement('div');
           marquee.className = 'show-marquee';
           marquee.setAttribute('aria-hidden','true');
@@ -2067,6 +3041,8 @@
           countdown.setAttribute('aria-live','polite');
           countdown.textContent=options.countdown ?? t('deluxeReady');
           area.append(countdown);
+          const stopLabel=document.createElement('div');
+          stopLabel.className='dopa-stop-label'; stopLabel.textContent=t('deluxeStopped'); area.append(stopLabel);
         }
         const canvas = $('#presentationWheelCanvas'); const displayRotation = options.wheelStartRotation ?? state.wheelRotation; canvas.style.setProperty('--wheel-rotation',`${displayRotation}deg`); drawWheel(canvas,candidates);
         const shell = area.querySelector('.wheel-shell');
@@ -2088,11 +3064,6 @@
             inner.className = 'show-result';
             inner.setAttribute('role','status');
             inner.setAttribute('aria-live','polite');
-            const emblem = document.createElement('div');
-            emblem.className = 'show-emblem';
-            emblem.setAttribute('aria-hidden','true');
-            emblem.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="m12 2.2 2.95 6 6.6.96-4.78 4.65 1.13 6.56L12 17.28l-5.9 3.09 1.13-6.56-4.78-4.65 6.6-.96z"/></svg>';
-            inner.append(emblem);
           }
           const kickerEl = document.createElement('div'); kickerEl.className = 'presentation-kicker';
           const labelEl = document.createElement('div'); labelEl.className = 'presentation-label'; labelEl.id = 'presentationTitle';
@@ -2165,6 +3136,7 @@
         const canPreviewWheel = state.mode === 'wheel' && candidates.length > 0 && candidates.length <= MAX_WHEEL;
         if (!state.result && !canPreviewWheel) return;
         const dialog=$('#presentationDialog');
+        delete dialog.dataset.dopaPhase;
         dialog.classList.toggle('deluxe-wheel',state.mode === 'wheel' && state.wheelStyle === 'deluxe');
         dialog.classList.toggle('revealed',state.mode === 'wheel' && state.wheelStyle === 'deluxe' && state.result?.type === 'wheel');
         if (canPreviewWheel && (!state.result || state.result.type !== 'wheel')) renderPresentationWheel(candidates);
@@ -2202,7 +3174,9 @@
         $$('[data-order-presentation]').forEach(button=>button.addEventListener('click',()=>{state.orderPresentation=button.dataset.orderPresentation;saveState();updateModeUI();renderResult();}));
         $$('[data-step-target]').forEach(button => button.addEventListener('click', () => { const input = document.getElementById(button.dataset.stepTarget); const min = Number(input.min), max = Number(input.max), next = normalizeInt(Number(input.value)+Number(button.dataset.step),min,max,min); input.value = next; input.dispatchEvent(new Event('change',{bubbles:true})); }));
         $$('[data-wheel-style]').forEach(button=>button.addEventListener('click',()=>{state.wheelStyle=button.dataset.wheelStyle;saveState();updateModeUI();renderResult();}));
-        $('#wheelSound').addEventListener('change',event=>{state.wheelSound=event.target.checked;saveState();});
+        $('#wheelSound').addEventListener('change',event=>{state.wheelSound=event.target.checked;if(!state.wheelSound) stopShowAudio();saveState();});
+        document.addEventListener('visibilitychange',()=>{if(document.hidden) stopShowAudio();});
+        addEventListener('pagehide',stopShowAudio);
         $('#excludeToggle').addEventListener('change', event => { state.excludeSelected = event.target.checked; saveState(); });
         $('#runButton').addEventListener('click', runCurrentMode); $('#againButton').addEventListener('click', runCurrentMode); $('#wheelLargeButton').addEventListener('click', openPresentation);
         $('#presentationAgainButton').addEventListener('click', () => { if (state.result?.type === 'order' && state.orderPresentation === 'one' && $('#presentationDialog').open) { if(state.presentationOrderIndex >= state.result.values.length-1) state.presentationOrderIndex=0; else state.presentationOrderIndex+=1; renderPresentationResult(); return; } if (state.mode === 'wheel') runWheel(); else { $('#presentationDialog').close(); runCurrentMode(); } });
@@ -2230,11 +3204,15 @@
         $('#helpButton').addEventListener('click', () => $('#helpDialog').showModal()); $('#helpCloseButton').addEventListener('click', () => $('#helpDialog').close());
         $('#presentationCloseButton').addEventListener('click', () => $('#presentationDialog').close());
         $('#presentationDialog').addEventListener('close', () => {
+          stopShowAudio();
+          delete $('#presentationDialog').dataset.dopaPhase;
+          if ($('#presentationDialog').classList.contains('deluxe-wheel')) navigator.vibrate?.(0);
           $('#presentationDialog').classList.remove('deluxe-wheel');
           $('#presentationDialog').classList.remove('revealed');
           $('#presentationDialog').classList.remove('final-stretch');
           $('#presentationDialog').classList.remove('suspense');
           $('#deluxeConfetti').innerHTML='';
+          $('#dopaImpact').innerHTML='';
           if (state.isSpinning && state.mode === 'wheel' && state.wheelStyle === 'deluxe') {
             state.wheelSpinToken += 1; state.isSpinning = false; state.wheelRotation = 0;
             renderResult(); updateCandidateStats();

@@ -109,7 +109,7 @@ Use the wheel when the selection process itself should be visible.
 - Tap the wheel or the action button to spin.
 - Open the large view before spinning to show the wheel prominently during the animation.
 - The result remains visible after the wheel stops.
-- Select **Dopa-Gaki** for a full-screen countdown, chasing lights, suspense, a gold winner reveal, foil, ribbons, and expanding light rings. Sound is off by default; reduced-motion preferences skip animation.
+- Select **Dopa-Gaki** for a full-screen mechanical cabinet with an inset LCD and physical-looking lamp columns, an oversized countdown, two-stage deceleration, real pointer ticks, a visible stop with a shockwave, a full-stage gold winner title and name banner, two expanding reveal shockwaves, metallic side plates, radial gold sparks, fireworks, foil, ribbons, and a synthesized soundtrack with countdown brass, drums, bass and a layered victory fanfare. Sound is off by default; check device volume before enabling it. Reduced-motion preferences skip the animation and sound.
 
 The wheel supports up to 200 candidates. Each candidate has an equal chance, and the pointer can stop at different positions within its selected segment, away from segment boundaries. For larger lists, use Pick mode.
 
@@ -205,7 +205,7 @@ The GitHub Pages version requires the initial HTML request. After the page has l
 
 ## Dependencies
 
-Random Picker v1.1.0 has no third-party runtime dependencies. The application logic, wheel rendering, UI, storage, and randomization are implemented with browser-native APIs.
+Random Picker v1.2.0 has no third-party runtime dependencies. The application logic, wheel rendering, UI, storage, and randomization are implemented with browser-native APIs.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for dependency and notice information.
 
