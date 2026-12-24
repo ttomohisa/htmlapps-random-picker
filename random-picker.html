@@ -846,6 +846,23 @@
     @media (max-width: 680px), (pointer: coarse) {
       [data-bk-actions] { column-gap: 8px; }
     }
+    @media (max-width: 380px) {
+      header .brand-name {
+        display: block;
+        white-space: normal;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        line-height: 1.2;
+      }
+      header .brand-name > #brandName {
+        display: inline-block;
+        max-width: 100%;
+        vertical-align: middle;
+        white-space: normal;
+        overflow: visible;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1215,7 +1232,7 @@
       'use strict';
 
       const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Random Picker","nameJa":"ランダムピッカー","slug":"htmlapps-random-picker","version":"1.1.0","description":"A random picker for draws, ordering, team making, and wheel spins.","descriptionJa":"抽選・順番決め・チーム分け・ルーレットをすぐ使えるランダムピッカーです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-random-picker"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":1,"selfExtractWarningMb":1}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-12-24T22:26:03.4493022Z","app":{"name":"Random Picker","slug":"htmlapps-random-picker","version":"1.1.0"},"dependencies":[]};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-12-24T23:32:16.3866904Z","app":{"name":"Random Picker","slug":"htmlapps-random-picker","version":"1.1.0"},"dependencies":[]};
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const $ = selector => document.querySelector(selector);
       const $$ = selector => Array.from(document.querySelectorAll(selector));
