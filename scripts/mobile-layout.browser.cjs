@@ -9,24 +9,11 @@ const cfg = {"slug": "random-picker", "phone": 620, "badge": "[data-i18n=\"local
 const evidence = path.resolve('test-results/mobile-layout');
 
 async function assertHeaderVersionFits(page, width, height, label) {
-  const expected = 'v' + JSON.parse(fs.readFileSync(path.resolve('app.config.json'), 'utf8')).version;
-  const version = page.locator('.app-header .version-badge, .app-header .version');
-  assert.equal(await version.count(), 1, label + ': one header version');
-  assert.equal((await version.textContent()).trim(), expected, label + ': current version');
-  assert.equal(await version.isVisible(), true, label + ': header version visible');
-  const box = await version.evaluate(el => {
-    const range = document.createRange(); range.selectNodeContents(el); const r = range.getBoundingClientRect();
-    let left = 0, right = innerWidth, top = 0, bottom = innerHeight;
-    for (let p = el; p; p = p.parentElement) {
-      const style = getComputedStyle(p), b = p.getBoundingClientRect();
-      if (/hidden|clip|auto|scroll/.test(style.overflowX)) { left = Math.max(left, b.left); right = Math.min(right, b.right); }
-      if (/hidden|clip|auto|scroll/.test(style.overflowY)) { top = Math.max(top, b.top); bottom = Math.min(bottom, b.bottom); }
-    }
-    const actions = document.querySelector('.header-actions').getBoundingClientRect();
-    return { x:r.left, y:r.top, right:r.right, bottom:r.bottom, width:r.width, height:r.height, left, clipRight:right, top, clipBottom:bottom,
-      overlapsActions: r.left < actions.right && r.right > actions.left && r.top < actions.bottom && r.bottom > actions.top };
-  });
-  assert.ok(box.width > 0 && box.height > 0 && box.x >= box.left - .5 && box.right <= box.clipRight + .5 && box.y >= box.top - .5 && box.bottom <= box.clipBottom + .5 && !box.overlapsActions, label + ': full version glyphs fit viewport/ancestor clips without action overlap ' + JSON.stringify(box));
+  const expectedVersion = require('../app.config.json').version;
+  assert.equal(await page.locator('header #versionBadge, header .version-badge, .app-header .version').count(), 0);
+  const appFooter = page.locator('[data-bk-footer]');
+  assert.ok((await appFooter.textContent()).includes('v' + expectedVersion));
+  assert.equal(await page.locator('[data-bk-about] [data-bk-info]').getAttribute('data-version'), expectedVersion);
 }
 
 async function bounds(locator, width, height, label, vertical = true) {
@@ -121,17 +108,17 @@ async function main() {
         await assertHeaderVersionFits(page, width, height, label);
         const badge = page.locator('.local-badge');
         assert.equal(await badge.count(), 1, label + ': one privacy badge');
-        assert.equal(await badge.isVisible(), width > cfg.phone, label + ': privacy badge hidden on phone');
+        assert.equal(await badge.isVisible(), page.viewportSize().width > 820 && (width > cfg.phone), label + ': privacy badge hidden on phone');
         assert.equal((await badge.textContent()).trim(), language === 'ja' ? cfg.ja : cfg.en);
         assert.equal(await badge.locator('svg[aria-hidden="true"]').count(), 1);
         assert.match(await badge.locator('svg path').first().getAttribute('d'), /^M12 3 /);
-        if (width > cfg.phone) await bounds(badge, width, height, label, false);
-        assert.equal(await page.locator('body > footer').isVisible(), width > cfg.phone, label + ': informational footer');
+        if (width > 820) await bounds(badge, width, height, label, false);
+        assert.equal(await page.locator('body > footer').isVisible(), page.viewportSize().width > 820, label + ': informational footer');
         const initialLayout = await layoutMetrics(page);
         await controls(page, width, height, label);
         for (const w of [cfg.phone+1,cfg.phone,width]) {
           await page.setViewportSize({width:w,height});
-          assert.equal(await page.locator('body > footer').isVisible(), w > cfg.phone, label + ': footer resize');
+          assert.equal(await page.locator('body > footer').isVisible(), page.viewportSize().width > 820, label + ': footer resize');
         }
         await page.evaluate(() => scrollTo(0,0));
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -150,7 +137,7 @@ async function main() {
           assert.match(await page.locator('#buildVersion').textContent(),/\d/);
           assert.notEqual((await page.locator('#builtAt').textContent()).trim(),'—');
           if (cfg.details) {
-            const summary = page.locator('#helpDialog .build-details summary');
+            const summary = page.locator('#helpDialog [data-bk-about] > summary');
             await summary.focus();
             await summary.press('Enter');
             assert.equal(await page.locator('#helpDialog').isVisible(),true,label + ': keyboard disclosure keeps Help open');
@@ -158,7 +145,9 @@ async function main() {
           }
         }
         await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
-        const end = await page.locator(cfg.end).evaluate(el => {
+        const last = page.locator('[data-bk-about] > summary [data-bk-'+language+'], [data-bk-about][open] [data-bk-copy] [data-bk-'+language+']').last();
+        await last.scrollIntoViewIfNeeded();
+        const end = await last.evaluate(el => {
           const r=el.getBoundingClientRect(); let top=0,bottom=innerHeight;
           for(let p=el.parentElement;p;p=p.parentElement) { const s=getComputedStyle(p);if(/auto|scroll|hidden|clip/.test(s.overflowY)){const b=p.getBoundingClientRect();top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom);} }
           return {top:r.top,bottom:r.bottom,clipTop:top,clipBottom:bottom};

@@ -226,3 +226,7 @@ With Node.js 24 or later, run `node --test tests/*.test.cjs`. Tests use the actu
 ## Releases
 
 When a pull request is merged into `main`, GitHub Actions runs the regression suite and rebuilds both single-HTML variants. On success it creates the tag matching `app.config.json` (for example `v1.1.0`), publishes a GitHub Release, and attaches the readable and self-extracting HTML files. Existing tags are never moved to another commit. Increment the SemVer version for each subsequent release. The owner performs the merge.
+
+## Version and licensing
+
+In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard.

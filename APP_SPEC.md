@@ -179,7 +179,7 @@ Current stable desktop and mobile Chromium, Firefox, and Safari. Direct `file://
 - Help accurately describes privacy, storage, editing reset behavior, and wheel limits.
 - At narrow and short viewports, outside-wheel scrolling must not move the page behind an open modal; inner dialog content remains scrollable, and closing restores normal page scrolling.
 
-- Hide only the informational page footer at the existing 620px smartphone breakpoint, preserving the sticky Run action. Show the existing version/date metadata at the end of Help on desktop and phones; candidate-sharing creation is removed, and legacy import remains.
+- Hide only the informational page footer at 820px and below, preserving the sticky Run action. Show the existing version/date metadata at the end of Help on desktop and phones; candidate-sharing creation is removed, and legacy import remains.
 
 - Keep the Help header within the existing dialog bounds while its body shrinks and scrolls, including the relocated final build metadata on desktop and phones. Other dialogs and drawing behavior are unchanged.
 
@@ -188,7 +188,7 @@ Current stable desktop and mobile Chromium, Firefox, and Safari. Direct `file://
 - Show a decorative localized shield badge beside the one-line introduction on desktop. Hide it at the 620px smartphone breakpoint.
 - No candidate-sharing creation action remains. Legacy URL-fragment import is allowed and must not overwrite subsequent local edits after reload.
 
-- Keep the complete current header version visible at 320px, 360px and 390px; only the app title may truncate, never the version or header controls.
+- Keep the language switch and Help fully visible at 320px, 360px and 390px. The app title may truncate. Read the current version in About this app at every width.
 
 ## v1.1.0 UI and regression requirements
 
@@ -215,3 +215,11 @@ Current stable desktop and mobile Chromium, Firefox, and Safari. Direct `file://
 - Idempotence: rerunning a release for the same version and commit does not duplicate the release; an existing tag pointing elsewhere must never be moved or overwritten.
 - Do not merge pull requests automatically. GitHub Pages deployment is separate from the Release workflow.
 - Legacy compressed share-link imports must limit compressed and expanded bytes, so hostile URL fragments cannot exhaust browser memory.
+
+## Offline application information
+
+- Keep the app title, language switch and Help in the header. Use the desktop footer for the version, the app license and the configured GitHub link. At 820 CSS pixels or less hide the informational footer, preserving controls and operational notices.
+- Finish Help with a collapsed **アプリ情報 / About this app** section. Show the same release version, a UTC build timestamp and the original license. Keep the source address readable offline. A repository link opens only at the user's request.
+- Copy only the public app name, version, build time, variant and source revision when available. If clipboard access fails, offer the same text for manual copying. Never read the clipboard or include file paths or user input in this operation.
+- Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
+- Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.
