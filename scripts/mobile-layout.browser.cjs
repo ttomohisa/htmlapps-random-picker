@@ -78,6 +78,10 @@ async function controls(page, width, height, label) {
     await run.click();
     assert.equal(await page.locator('#presentationDialog').isVisible(),true,label + ': show opens fullscreen');
     await page.locator('#presentationDialog.revealed .presentation-label').waitFor();
+    assert.equal(await page.locator('.dopa-firework').count(),0,label + ': reduced motion skips fireworks');
+    assert.equal(await page.locator('.dopa-shockwave').count(),0,label + ': reduced motion skips shockwaves');
+    assert.equal(await page.locator('.dopa-blast-ray').count(),0,label + ': reduced motion skips radial rays');
+    assert.equal(await page.locator('#presentationDialog .dopa-tunnel').isVisible(),false,label + ': reduced motion hides tunnel');
     assert.ok(['Alpha','Beta','Gamma'].includes((await page.locator('#presentationDialog .presentation-label').textContent()).trim()),label + ': show selects one candidate');
     await page.locator('#presentationCloseButton').click();
     assert.equal(await page.locator('#presentationDialog').isVisible(),false,label + ': show closes');
@@ -194,18 +198,94 @@ async function main() {
         await page.locator('[data-wheel-style="deluxe"]').click();
         assert.equal((await page.locator('[data-wheel-style="deluxe"]').textContent()).trim(),'ドパガキ');
         assert.equal(await page.locator('#wheelSound').isChecked(),false,'Dopa-Gaki sound defaults to off');
+        // Instrument real native Web Audio scheduling without relying on speakers.
+        await page.evaluate(()=>{
+          const ctx=window.AudioContext||window.webkitAudioContext;
+          if(!ctx) return;
+          const counts=window.__showAudioTest={oscillators:0,noise:0,compressors:0,stopped:0};
+          for(const [method,key] of [['createOscillator','oscillators'],['createBufferSource','noise'],['createDynamicsCompressor','compressors']]) {
+            const original=ctx.prototype[method];
+            ctx.prototype[method]=function(...args){
+              const node=original.apply(this,args);counts[key]++;
+              if(typeof node.stop==='function') {
+                const stop=node.stop.bind(node);
+                node.stop=(...times)=>{if(!times.length) counts.stopped++;return stop(...times);};
+              }
+              return node;
+            };
+          }
+        });
+        // Record transient stages inside the browser before starting the draw.
+        // A screenshot or a slow CI round trip must not miss the 420ms stop.
+        await page.evaluate(()=>{
+          const dialog=document.querySelector('#presentationDialog');
+          const evidence=window.__showStageTest={phases:[],stop:null,reveal:null};
+          const observer=new MutationObserver(()=>{
+            const phase=dialog.dataset.dopaPhase || (dialog.classList.contains('revealed')?'revealed':'');
+            if(!phase || evidence.phases.at(-1)===phase) return;
+            evidence.phases.push(phase);
+            if(phase==='suspense') {
+              const canvas=dialog.querySelector('#presentationWheelCanvas');
+              const style=canvas && getComputedStyle(canvas);
+              const matrix=style && new DOMMatrixReadOnly(style.transform);
+              const angle=matrix ? ((360-Math.atan2(matrix.b,matrix.a)*180/Math.PI)%360+360)%360 : null;
+              evidence.stop={
+                waves:dialog.querySelectorAll('#dopaImpact .dopa-shockwave').length,
+                impactRays:dialog.querySelectorAll('#dopaImpact .dopa-blast-ray').length,
+                curtain:dialog.querySelectorAll('#deluxeCurtain').length,
+                visible:!!canvas && !!canvas.getClientRects().length && style.visibility==='visible' && style.display!=='none',
+                index:angle===null?null:Math.floor(angle/90)
+              };
+            }
+            if(phase==='revealed') {
+              evidence.reveal={
+                waves:dialog.querySelectorAll('#dopaImpact .dopa-shockwave').length,
+                impactRays:dialog.querySelectorAll('#dopaImpact .dopa-blast-ray').length,
+                cannons:dialog.querySelectorAll('#deluxeConfetti > .show-cannon').length,
+                streamers:dialog.querySelectorAll('#deluxeConfetti > .show-streamer').length,
+                rings:dialog.querySelectorAll('#deluxeConfetti > .show-burst-ring').length,
+                fireworks:dialog.querySelectorAll('#deluxeConfetti .dopa-firework').length,
+                rays:dialog.querySelectorAll('#deluxeConfetti .dopa-firework i').length
+              };
+              observer.disconnect();
+            }
+          });
+          observer.observe(dialog,{attributes:true,attributeFilter:['data-dopa-phase','class']});
+        });
+        await page.locator('#wheelSoundRow .switch-track').click();
+        assert.equal(await page.locator('#wheelSound').isChecked(),true,'sound toggle enabled');
         await page.locator('#runButton').click();
         await page.locator('#presentationDialog.deluxe-wheel').waitFor();
-        assert.equal(await page.locator('#presentationDialog .show-marquee > span').count(),32,'32 chasing marquee lamps');
-        await page.locator('#presentationDialog.final-stretch').waitFor({timeout:14000});
-        await page.locator('#presentationDialog.suspense').waitFor({timeout:8000});
-        await page.locator('#presentationDialog.revealed .show-result .presentation-label').waitFor({timeout:6000});
+        assert.equal(await page.locator('#presentationDialog .show-marquee > span').count(),32,'32 marquee lamps');
+        assert.equal(await page.locator('.dopa-meter').count(),0,'spin gauge removed');
+        assert.equal(await page.locator('.dopa-cabinet').isVisible(),true,'mechanical bezel visible');
+        assert.equal(await page.locator('.dopa-lcd-status').isVisible(),true,'LCD status visible');
+        await bounds(page.locator('#presentationCloseButton'),390,844,'cabinet close');
+        // Do not take screenshots on the critical path of transient stages.
+        await page.locator('#presentationDialog.revealed .show-result .presentation-label').waitFor({timeout:20000});
+        const stage=await page.evaluate(()=>window.__showStageTest);
+        assert.deepEqual(stage.phases,['countdown','spin','slowdown','suspense','revealed'],'all stages observed in order');
+        assert.ok(stage.stop,'actual stop observed');
+        assert.equal(stage.stop.waves,1,'one stop shockwave');
+        assert.equal(stage.stop.impactRays,12,'stop radial burst');
+        assert.equal(stage.stop.curtain,0,'no opaque stop curtain');
+        assert.equal(stage.stop.visible,true,'actual stopped wheel stays visible');
         const selected=(await page.locator('#presentationDialog .show-result .presentation-label').textContent()).trim();
         assert.ok(['ラーメン','カレー','寿司','焼肉'].includes(selected),'Show winner is a real candidate');
+        assert.equal(selected,['ラーメン','カレー','寿司','焼肉'][stage.stop.index],'actual final pointer angle matches winner');
         assert.equal(await page.locator('#historyList .history-item').count(),1,'one recorded draw');
-        assert.ok(await page.locator('#deluxeConfetti > .show-cannon').count()>=50,'left and right confetti cannons');
-        assert.ok(await page.locator('#deluxeConfetti > .show-streamer').count()>=18,'falling metallic streamers');
-        assert.equal(await page.locator('#deluxeConfetti > .show-burst-ring').count(),3,'expanding light rings');
+        assert.ok(stage.reveal,'reveal observed');
+        assert.ok(stage.reveal.cannons>=50,'left and right confetti cannons');
+        assert.ok(stage.reveal.streamers>=18,'falling metallic streamers');
+        assert.equal(stage.reveal.rings,3,'expanding light rings');
+        assert.equal(stage.reveal.waves,2,'two reveal shockwaves');
+        assert.equal(stage.reveal.impactRays,28,'bounded phone reveal rays');
+        assert.equal(stage.reveal.fireworks,4,'four bounded phone fireworks');
+        assert.equal(stage.reveal.rays,56,'bounded number of firework rays');
+        const audio=await page.evaluate(()=>window.__showAudioTest);
+        assert.ok(audio && audio.oscillators>100 && audio.noise>40,'rich score and fanfare schedule native tone and noise sources');
+        assert.equal(audio.compressors,1,'one shared compressor');
+        assert.equal(await page.locator('#presentationDialog').getAttribute('data-dopa-phase'),null,'phase cleared on reveal');
         // Winner screen should be fixed in the viewport; only exceptionally long
         // winner labels may scroll inside the card itself.
         const startScroll = await page.evaluate(() => ({
@@ -237,6 +317,7 @@ async function main() {
         await page.waitForFunction(() => !document.querySelector('#runButton').disabled,{},{timeout:3000});
         assert.equal(await page.locator('#runButton').isEnabled(),true,'Run re-enabled after cancelling Show');
         assert.equal(await page.locator('#historyList .history-item').count(),1,'cancelled draw was not recorded');
+        assert.ok(await page.evaluate(()=>window.__showAudioTest.stopped)>0,'dialog close stops scheduled sources');
         assert.deepEqual(errors,[],'Show did not cause console errors');
         assert.deepEqual(requests,[],'Show made no network requests');
         console.log('PASS full-speed Dopa-Gaki ja 390x844: suspense, no winner-scroll, celebration and cancellation');
