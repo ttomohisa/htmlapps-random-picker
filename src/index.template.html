@@ -181,7 +181,7 @@
     .mode-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 16px 0 14px; padding: 4px; border-radius: 12px; background: var(--surface-muted); }
     .mode-button { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 42px; padding: 7px 8px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 750; cursor: pointer; }
     .mode-button svg { width: 16px; height: 16px; flex: 0 0 auto; }
-    .mode-button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(25,28,24,.08); }
+    .mode-button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(25,28,24,.08); }
     .settings-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
     .settings-card.single { grid-template-columns: 1fr; }
     .segmented-control { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3px; min-height: 42px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-muted); }
@@ -768,6 +768,8 @@
       .section-head p { white-space: nowrap; font-size: 10px; }
       .history-clear-full { display: none; }
       .history-clear-short { display: inline; }
+      .history-section .section-head { flex-wrap: wrap; }
+      .history-section .section-head > * { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
       #clearHistoryButton { min-height: 34px; padding: 6px 8px; font-size: 11px; }
       .app-toast { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: none; }
       dialog:not(.presentation-dialog) { width: 100%; max-width: none; max-height: calc(100dvh - max(12px,env(safe-area-inset-top))); margin: auto 0 0; border-width: 1px 0 0; border-radius: 22px 22px 0 0; }
@@ -1666,11 +1668,11 @@
           </div>
         </div>
 
-        <div class="mode-strip" role="tablist" aria-label="Mode">
-          <button class="mode-button" type="button" data-mode="pick" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="modePick">抽選</span></button>
-          <button class="mode-button" type="button" data-mode="order" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11"/><path d="m3.5 5 1.5 1.5L6.5 5M3.5 11 5 12.5 6.5 11M3.5 17 5 18.5 6.5 17"/></svg><span data-i18n="modeOrder">順番</span></button>
-          <button class="mode-button" type="button" data-mode="teams" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c.6-3.3 2.3-5 5-5s4.4 1.7 5 5M14 15c1-.8 2-1.2 3.2-1.2 2.1 0 3.4 1.3 3.8 3.7"/></svg><span data-i18n="modeTeams">チーム</span></button>
-          <button class="mode-button" type="button" data-mode="wheel" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5.7 5.7M12 12 5.1 16"/><circle cx="12" cy="12" r="1.5"/></svg><span data-i18n="modeWheel">ルーレット</span></button>
+        <div class="mode-strip" role="group" data-i18n-aria-label="pickerMode" aria-label="抽選モード">
+          <button class="mode-button" type="button" data-mode="pick" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="modePick">抽選</span></button>
+          <button class="mode-button" type="button" data-mode="order" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11"/><path d="m3.5 5 1.5 1.5L6.5 5M3.5 11 5 12.5 6.5 11M3.5 17 5 18.5 6.5 17"/></svg><span data-i18n="modeOrder">順番</span></button>
+          <button class="mode-button" type="button" data-mode="teams" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c.6-3.3 2.3-5 5-5s4.4 1.7 5 5M14 15c1-.8 2-1.2 3.2-1.2 2.1 0 3.4 1.3 3.8 3.7"/></svg><span data-i18n="modeTeams">チーム</span></button>
+          <button class="mode-button" type="button" data-mode="wheel" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5.7 5.7M12 12 5.1 16"/><circle cx="12" cy="12" r="1.5"/></svg><span data-i18n="modeWheel">ルーレット</span></button>
         </div>
 
         <div id="pickSettings">
@@ -1773,7 +1775,7 @@
         <div class="result-head">
           <h2 id="resultTitle" data-i18n="resultTitle">結果</h2>
           <div class="result-actions">
-            <button class="button ghost" id="copyResultButton" type="button" disabled>
+            <button class="button ghost" id="copyResultButton" data-i18n-aria-label="copy" aria-label="コピー" type="button" disabled>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5H5v11h3"/></svg><span class="label-desktop" id="copyResultLabel" data-i18n="copy">コピー</span>
             </button>
             <button class="button ghost order-copy-button" id="copyOrderNumberedButton" type="button" hidden disabled>
@@ -1782,7 +1784,7 @@
             <button class="button ghost order-copy-button" id="copyOrderPlainButton" type="button" hidden disabled>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5H5v11h3"/></svg><span data-i18n="copyOrderPlain">番号なしでコピー</span>
             </button>
-            <button class="button ghost" id="presentButton" type="button" disabled>
+            <button class="button ghost" id="presentButton" data-i18n-aria-label="present" aria-label="大きく表示" type="button" disabled>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg><span class="label-desktop" data-i18n="present">大きく表示</span>
             </button>
           </div>
@@ -2046,7 +2048,7 @@
           duplicateList: '複製', listCopySuffix: '（コピー）', listCopyNumberSuffix: '（コピー {number}）', listDuplicated: '「{name}」を複製しました', renameList: '名前を変更', saveName: '名前を保存', searchLists: '名前で検索', savedListCount: '{matched}件表示 · {total} / {max}件保存', noMatchingLists: '一致する保存リストはありません。', listLimitReached: '保存は最大{max}件です。既存リストを削除するか、同じ名前で更新してください。', listNameDuplicate: '同じ名前のリストがあります。別の名前を入力してください。', listRenamed: '「{name}」に名前を変更しました', replaceList: '候補を置き換える', replaceListQuestion: '「{name}」の保存済み候補を現在の候補で置き換えますか？', listStorageFailed: '変更を保存できませんでした。以前の保存リストは保持されています。ブラウザーの保存設定や空き容量を確認して再試行してください。', helpSavedLists: '保存リストは最大30件。名前で検索・複製・名前変更ができます。「複製」はその行の保存済み候補を空行・重複も含めて別名でコピーし、現在の抽選を変えません。成功すると検索を解除して複製を表示します。31件目は保存せず、既存リストを保持します。同じ名前の候補置き換えには確認が必要です。直前の複製・置き換え・名前変更・削除は画面内の「元に戻す」で戻せます。名前が変わらない保存では直前の「元に戻す」を保持します。保存に失敗した変更は反映しません。', helpShortcut: 'Ctrl / Cmd + Enter で抽選します（候補入力欄でも使えます）。ダイアログ内や他の入力欄、キー長押し・日本語変換中には実行しません。',
           brandMeta: '抽選・順番・チーム・ルーレット', switchLanguage: '英語に切り替え', helpTitle: '使い方と注意事項', close: '閉じる',
 
-          introTitle: 'ランダムピッカー', lead: '抽選・順番決め・チーム分け・ルーレットに対応。', localBadge: '完全ローカル処理',
+          pickerMode: '抽選モード', introTitle: 'ランダムピッカー', lead: '抽選・順番決め・チーム分け・ルーレットに対応。', localBadge: '完全ローカル処理',
           candidateTitle: '候補', candidateMetric: '候補', candidateDesc: '1行に1つずつ入力・貼り付け', candidateInputLabel: '候補入力', candidatePlaceholder: '田中\n鈴木\n佐藤\n高木', items: '件', remaining: '残り',
           sample: 'サンプル', shareCandidates: '候補を共有', savedLists: '保存リスト', savedListsTitle: '候補リストを保存', listName: 'リスト名', listNamePlaceholder: '例: 3年A組', saveList: '保存', saveListHint: '現在の候補をこの端末に最大30件保存します。同じ名前は確認して置き換えます。', savedListsEmpty: '保存したリストはまだありません。', loadList: '読み込む', deleteList: '削除', listSaved: '「{name}」を保存しました', listUpdated: '「{name}」を更新しました', listLoaded: '「{name}」を読み込みました', listDeleted: '「{name}」を削除しました', listNameRequired: 'リスト名を入力してください。', listSourceRequired: '保存する候補を入力してください。', organize: '整理', trimLines: '前後の空白を整理', removeBlank: '空行を削除', removeDuplicates: '重複を削除', clear: 'すべて消去',
           modePick: '抽選', modeOrder: '順番', modeTeams: 'チーム', modeWheel: 'ルーレット', pickCount: '抽選数', nextDraw: '次の抽選', excludeSelected: '選んだ候補を除外', excludeSelectedHint: '当選済みを次回から外す', orderPresentation: '大きく表示するとき', oneByOne: '1人ずつ発表', showAll: '一覧で表示', teamSplitMethod: '分け方', splitByCount: 'チーム数', splitBySize: '1チームの人数', teamCount: 'チーム数', teamSize: '1チームの人数', teamPreview: '分けた結果', teamSummaryCount: '{people}人 → {teams}チーム（{min}〜{max}人）', teamSummarySize: '{people}人 → {teams}チーム（最大{size}人）', wheelStyleLabel: '演出', wheelStyleClassic: '通常', wheelStyleDeluxe: 'ドパガキ', wheelSound: '効果音', wheelSoundHint: '音量に注意（初期設定はオフ）', deluxeReady: 'いよいよ抽選', deluxeSpinning: '回転中！', deluxeFinalStretch: '最終回転', deluxeStopped: '停止！', deluxeWinner: '当選！', wheelDisplay: '表示', openLargeWheel: '大きなルーレットで回す', distribution: '分け方', balancedTeams: '人数を均等に', balancedTeamsHint: '差は最大1人',
@@ -2066,7 +2068,7 @@
           duplicateList: 'Duplicate', listCopySuffix: ' (copy)', listCopyNumberSuffix: ' (copy {number})', listDuplicated: 'Duplicated as “{name}”', renameList: 'Rename', saveName: 'Save name', searchLists: 'Search by name', savedListCount: '{matched} shown · {total} / {max} saved', noMatchingLists: 'No saved lists match this search.', listLimitReached: 'You can save up to {max} lists. Delete a list or update a matching name first.', listNameDuplicate: 'A list with this name already exists. Choose another name.', listRenamed: 'Renamed to “{name}”', replaceList: 'Replace candidates', replaceListQuestion: 'Replace the saved candidates in “{name}” with the current candidates?', listStorageFailed: 'Could not save changes. Your previous saved lists are unchanged. Check browser storage settings or free space and try again.', helpSavedLists: 'Save up to 30 lists, search, duplicate, or rename them. Duplicate copies that row’s stored candidates, including blank lines and duplicate labels, under a new name without changing the current draw. Success clears the search to reveal the copy. A 31st list is rejected without removing existing lists. Replacing candidates under a matching name asks for confirmation. Undo the latest duplicate, replacement, rename, or deletion inside Saved lists. Saving an unchanged name keeps the previous Undo. Changes that fail to save are not applied.', helpShortcut: 'Ctrl / Cmd + Enter runs the current mode, including from the candidate input. It does not run inside dialogs, other input fields, while holding the key, or during IME composition.',
           brandMeta: 'Pick · Order · Teams · Wheel', switchLanguage: 'Switch to Japanese', helpTitle: 'How to use & notes', close: 'Close',
 
-          introTitle: 'Random Picker', lead: 'Pick, shuffle, make teams, or spin a wheel.', localBadge: 'Fully local processing',
+          pickerMode: 'Selection mode', introTitle: 'Random Picker', lead: 'Pick, shuffle, make teams, or spin a wheel.', localBadge: 'Fully local processing',
           candidateTitle: 'Candidates', candidateMetric: 'Items', candidateDesc: 'Enter or paste one item per line', candidateInputLabel: 'Candidate list', candidatePlaceholder: 'Alex\nJamie\nTaylor\nMorgan', items: 'items', remaining: 'left',
           sample: 'Sample', shareCandidates: 'Share candidates', savedLists: 'Saved lists', savedListsTitle: 'Save candidate list', listName: 'List name', listNamePlaceholder: 'e.g. Class 3A', saveList: 'Save', saveListHint: 'Save up to 30 named lists on this device. Confirm to replace a matching name.', savedListsEmpty: 'No saved lists yet.', loadList: 'Load', deleteList: 'Delete', listSaved: 'Saved “{name}”', listUpdated: 'Updated “{name}”', listLoaded: 'Loaded “{name}”', listDeleted: 'Deleted “{name}”', listNameRequired: 'Enter a list name.', listSourceRequired: 'Enter candidates to save.', organize: 'Clean up', trimLines: 'Trim line whitespace', removeBlank: 'Remove blank lines', removeDuplicates: 'Remove duplicates', clear: 'Clear all',
           modePick: 'Pick', modeOrder: 'Order', modeTeams: 'Teams', modeWheel: 'Wheel', pickCount: 'Number to pick', nextDraw: 'Next draw', excludeSelected: 'Remove selected items', excludeSelectedHint: 'Keep winners out of the next draw', orderPresentation: 'When shown large', oneByOne: 'Reveal one by one', showAll: 'Show full list', teamSplitMethod: 'Split by', splitByCount: 'Number of teams', splitBySize: 'People per team', teamCount: 'Number of teams', teamSize: 'People per team', teamPreview: 'Resulting groups', teamSummaryCount: '{people} people → {teams} teams ({min}–{max} each)', teamSummarySize: '{people} people → {teams} teams (up to {size} each)', wheelStyleLabel: 'Style', wheelStyleClassic: 'Classic', wheelStyleDeluxe: 'Dopa-Gaki', wheelSound: 'Sound effects', wheelSoundHint: 'Check your volume (off by default)', deluxeReady: 'Ready to draw', deluxeSpinning: 'SPIN!', deluxeFinalStretch: 'FINAL TURN', deluxeStopped: 'STOP!', deluxeWinner: 'WINNER!', wheelDisplay: 'Display', openLargeWheel: 'Spin a large wheel', distribution: 'Distribution', balancedTeams: 'Balance team sizes', balancedTeamsHint: 'Difference is at most one',
@@ -2345,7 +2347,7 @@
         $('#teamSummary').textContent = state.teamSplit === 'size' ? t('teamSummarySize',{people,teams:count,size:state.teamSize}) : t('teamSummaryCount',{people,teams:count,min,max});
       }
       function updateModeUI() {
-        $$('.mode-button').forEach(button => button.setAttribute('aria-selected', String(button.dataset.mode === state.mode)));
+        $$('.mode-button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode)));
         $('#pickSettings').hidden = state.mode !== 'pick';
         $('#orderSettings').hidden = state.mode !== 'order';
         $('#teamSettings').hidden = state.mode !== 'teams';
