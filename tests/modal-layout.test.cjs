@@ -23,8 +23,8 @@ test('phone informational footer is hidden and build metadata is last in Help', 
   assert.match(mobile, /footer\s*\{\s*display:\s*none;?\s*\}/);
   assert.match(mobile, /\.primary-action\s*\{\s*position:\s*sticky;/);
   const help = html.match(/<dialog\b[^>]*id="helpDialog"[\s\S]*?<\/dialog>/)[0];
-  assert.match(help, /data-i18n="helpShortcut"[\s\S]*class="build-meta"[\s\S]*id="buildVersion"[\s\S]*id="builtAt"[^>]*>[^<]*<\/span><\/span>\s*<\/div>/);
-  assert.doesNotMatch(html.match(/<footer>[\s\S]*?<\/footer>/)[0], /build-meta|id="builtAt"|id="buildVersion"/);
+  assert.match(help, /data-i18n="helpShortcut"[\s\S]*<details [^>]*data-bk-about[^>]*>[\s\S]*id="buildVersion"[\s\S]*id="builtAt"[\s\S]*data-bk-license[\s\S]*<\/details>/);
+  assert.doesNotMatch(html.match(/<footer data-bk-footer>[\s\S]*?<\/footer>/)[0], /build-meta|id="builtAt"|id="buildVersion"/);
   for (const id of ['buildVersion','builtAt']) assert.equal((html.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1);
 });
 
