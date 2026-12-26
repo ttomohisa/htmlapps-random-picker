@@ -234,3 +234,9 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.2.1
 
 Announce selection mode and result actions and wrap the history controls when text is enlarged.
+
+## v1.2.2
+
+Wrap the candidate totals onto a new line when space is tight. Both counts fit on a narrow screen with enlarged text in Japanese and English.
+
+With Playwright installed, run `node scripts/verify-ux.cjs firefox` after building to test enlarged text and controls in both languages.

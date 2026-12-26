@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 - 2026-12-26
+
+- Wrap the candidate totals onto a new line when space is tight. Both counts fit on a narrow screen with enlarged text in Japanese and English.
+
 ## 1.2.1 - 2026-12-26
 
 - Announce selection mode and result actions and wrap the history controls when text is enlarged.
