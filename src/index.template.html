@@ -125,10 +125,11 @@
     .panel { min-width: 0; max-width: 100%; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-sm); }
     .input-panel { padding: 18px; }
     .result-panel { position: sticky; top: calc(var(--header-height) + 16px); overflow: hidden; scroll-margin-top: calc(var(--header-height) + 10px); }
-    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .panel-head > :first-child { flex: 1 1 7em; min-width: 0; overflow-wrap: anywhere; }
     .panel-title { margin: 0; font-size: 17px; line-height: 1.35; letter-spacing: -.02em; }
     .panel-desc { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
-    .candidate-stats { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+    .candidate-stats { display: inline-flex; flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
     .stat-pill { display: inline-flex; flex-direction: row-reverse; align-items: baseline; gap: 5px; min-width: 0; padding: 4px 7px; border-radius: 7px; background: var(--surface-muted); white-space: nowrap; }
     .stat-pill strong { font-size: 12px; line-height: 1.2; }
     .stat-pill span { color: var(--muted); font-size: 10px; }

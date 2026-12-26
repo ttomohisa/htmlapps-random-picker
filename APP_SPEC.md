@@ -227,3 +227,7 @@ Current stable desktop and mobile Chromium, Firefox, and Safari. Direct `file://
 ## v1.2.1 — Interaction requirements
 
 Announce selection mode and result actions and wrap the history controls when text is enlarged.
+
+## v1.2.2 — Interaction requirements
+
+Wrap the candidate totals onto a new line when space is tight. Both counts fit on a narrow screen with enlarged text in Japanese and English.
