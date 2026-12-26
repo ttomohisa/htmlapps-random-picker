@@ -240,3 +240,7 @@ Announce selection mode and result actions and wrap the history controls when te
 Wrap the candidate totals onto a new line when space is tight. Both counts fit on a narrow screen with enlarged text in Japanese and English.
 
 With Playwright installed, run `node scripts/verify-ux.cjs firefox` after building to test enlarged text and controls in both languages.
+
+## v1.2.3
+
+Show the sample confirmation and Undo in the header. The pick button stays available on narrow screens and after rotation.

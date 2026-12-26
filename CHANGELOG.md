@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.3 - 2026-12-26
+
+- Show the sample confirmation and Undo in the header. The pick button stays available on narrow screens and after rotation.
+
 ## 1.2.2 - 2026-12-26
 
 - Wrap the candidate totals onto a new line when space is tight. Both counts fit on a narrow screen with enlarged text in Japanese and English.
