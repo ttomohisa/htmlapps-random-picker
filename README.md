@@ -230,3 +230,7 @@ When a pull request is merged into `main`, GitHub Actions runs the regression su
 ## Version and licensing
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard.
+
+## v1.2.1
+
+Announce selection mode and result actions and wrap the history controls when text is enlarged.
