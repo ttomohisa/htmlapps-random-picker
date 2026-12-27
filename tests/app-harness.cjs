@@ -53,8 +53,10 @@ function fixture({ rejectStorage = false, stored = new Map() } = {}) {
   };
   const storageWrites = [];
   const timers = new Map(); let nextTimer = 0, nextId = 0, rejection = rejectStorage;
+  get('#localSaveWarning').hidden = true;
+  const page = new Element('window');
   const context = {
-    document, HTMLElement: Element, window: {}, addEventListener() {},
+    document, HTMLElement: Element, window: {}, addEventListener: (type, listener) => page.addEventListener(type, listener),
     setTimeout(fn) { timers.set(++nextTimer, fn); return nextTimer; }, clearTimeout(id) { timers.delete(id); }, requestAnimationFrame(fn) { fn(); },
     matchMedia: query => ({ matches: query.includes('reduced-motion') }),
     localStorage: { getItem: key => stored.get(key) ?? null, setItem(key, value) { storageWrites.push({ key, value }); if (rejection) throw new Error('QuotaExceededError'); stored.set(key, value); } },
@@ -73,7 +75,7 @@ function fixture({ rejectStorage = false, stored = new Map() } = {}) {
     for (const listener of document.listeners.keydown || []) listener(event);
     return event;
   };
-  return { api: context.api, get, document, stored, storageWrites, Element, keydown, rejectStorage(value) { rejection = value; }, flushTimers() { for (const [id, fn] of timers) { timers.delete(id); fn(); } } };
+  return { api: context.api, get, document, page, stored, storageWrites, Element, keydown, rejectStorage(value) { rejection = value; }, flushTimers() { for (const [id, fn] of timers) { timers.delete(id); fn(); } } };
 }
 const list = (id = 'a', name = 'Class A', source = 'Alice\nBob') => ({ id, name, source, createdAt: 1, updatedAt: 2 });
 const plain = value => JSON.parse(JSON.stringify(value));

@@ -2236,7 +2236,7 @@
         // An idle tab must never rewrite a newer list saved by another tab.
         if (saveTimer) saveState();
       }
-      window.addEventListener('pagehide', flushCandidateEdits);
+      addEventListener('pagehide', flushCandidateEdits);
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) flushCandidateEdits();
       });
