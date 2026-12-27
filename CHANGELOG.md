@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.5 - 2026-12-28
+
+- Adding a candidate list keeps snapshots saved in other tabs. A conflicting name or an undo based on an older list shows the latest list without overwriting it.
+
 ## 1.2.4 - 2026-12-27
 
 - Pending edits to the candidate list are saved when the tab is hidden or the page closes. If the browser cannot save your current list and settings, you can retry without retyping.

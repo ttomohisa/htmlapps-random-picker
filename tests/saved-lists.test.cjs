@@ -138,3 +138,23 @@ test('retained saved-list feedback and Undo follow language when reopening', () 
   assert.match(f.get('#savedListStatusMessage').textContent,/削除/); assert.equal(f.get('#savedListUndoButton').hidden,false);
   f.get('#savedListUndoButton').dispatch('click'); f.get('#savedListsDialog').close(); f.api.state.language='en'; f.get('#savedListsButton').dispatch('click'); assert.equal(f.get('#savedListStatusMessage').textContent,'Restored');
 });
+
+test('saving in a second tab retains new lists and does not resurrect removed ones', () => {
+  const f = ready(1);
+  const other = list('other', 'Other class');
+  f.stored.set(key, JSON.stringify([other]));
+  save(f, 'New class');
+  const saved = JSON.parse(f.stored.get(key));
+  assert.deepEqual(saved.map(item => item.name), ['New class', 'Other class']);
+  assert.deepEqual(saved[1], other);
+});
+
+test('a name added elsewhere is not overwritten by a stale save', () => {
+  const f = ready(0);
+  const value = JSON.stringify([list('other', 'Same')]);
+  f.stored.set(key, value);
+  save(f, 'Same');
+  assert.equal(f.stored.get(key), value);
+  assert.equal(f.api.state.savedLists.length, 1);
+  assert.match(f.get('#savedListStatusMessage').textContent, /タブ|another tab/);
+});
