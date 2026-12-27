@@ -239,3 +239,7 @@ Show the sample confirmation and Undo in the header. The pick button stays avail
 ## v1.2.4 — Interaction requirements
 
 Pending edits to the candidate list are saved when the tab is hidden or the page closes. If the browser cannot save your current list and settings, you can retry without retyping.
+
+## v1.2.5 — Interaction requirements
+
+Adding a candidate list keeps snapshots saved in other tabs. A conflicting name or an undo based on an older list shows the latest list without overwriting it.
