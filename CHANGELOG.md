@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4 - 2026-12-27
+
+- Pending edits to the candidate list are saved when the tab is hidden or the page closes. If the browser cannot save your current list and settings, you can retry without retyping.
+
 ## 1.2.3 - 2026-12-26
 
 - Show the sample confirmation and Undo in the header. The pick button stays available on narrow screens and after rotation.

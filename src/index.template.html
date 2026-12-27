@@ -1619,6 +1619,18 @@
     @media (max-width: 450px) {
       .brand:has(> #appToast.show) .brand-mark { display: none; }
     }
+    .local-save-warning:not([hidden]) {
+      grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+      padding: 10px 12px; margin-block: 10px; background: #fff8ea; color: #663f08;
+      border: 1px solid #b57f2e; border-radius: 10px; font-size: 14px; line-height: 1.55;
+    }
+    .local-save-warning span { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; }
+    .local-save-warning button {
+      min-height: 40px; padding: 6px 12px; color: inherit; background: #fff;
+      border: 1px solid currentColor; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer;
+    }
+    .local-save-warning button:hover { background: #ffefce; }
+    .local-save-warning button:focus-visible { outline: 3px solid #176b59; outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -1666,6 +1678,10 @@
           </div>
         </div>
 
+        <div id="localSaveWarning" class="local-save-warning" hidden>
+          <span role="alert" id="localSaveMessage" aria-atomic="true"></span>
+          <button type="button" id="retryLocalSave" aria-describedby="localSaveMessage"></button>
+        </div>
         <label class="sr-only" for="candidateInput" data-i18n="candidateInputLabel">候補入力</label>
         <textarea id="candidateInput" spellcheck="false" maxlength="500000" data-i18n-placeholder="candidatePlaceholder" placeholder="田中\n鈴木\n佐藤\n高木"></textarea>
 
@@ -2183,15 +2199,47 @@
 
       function safeStorageGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
       function safeStorageSet(key, value) { try { localStorage.setItem(key, value); return true; } catch { return false; } }
+      function showLocalSaveWarning(failed) {
+        const notice = $('#localSaveWarning');
+        if (notice.hidden === !failed) return;
+        notice.hidden = !failed;
+        if (failed) localSaveLabels();
+        else $('#localSaveMessage').textContent = '';
+      }
+      function localSaveLabels() {
+        if ($('#localSaveWarning').hidden) return;
+        const ja = state.language === 'ja';
+        $('#localSaveMessage').textContent = ja
+          ? '現在の候補と設定を保存できませんでした。ページを閉じる前に再試行するか、候補をコピーしてください。'
+          : 'Your current list and settings could not be saved. Try again or copy the list before leaving this page.';
+        $('#retryLocalSave').textContent = ja ? '保存を再試行' : 'Retry save';
+      }
+      $('#retryLocalSave').addEventListener('click', () => {
+        saveState();
+        if ($('#localSaveWarning').hidden) {
+          const field = $('#candidateInput');
+          if (field) field.focus();
+        }
+      });
+
       let saveTimer = 0;
       function saveState() {
         clearTimeout(saveTimer); saveTimer = 0;
-        safeStorageSet(storageKey, JSON.stringify({ source: state.source, mode: state.mode, pickCount: state.pickCount, teamCount: state.teamCount, teamSize: state.teamSize, teamSplit: state.teamSplit, orderPresentation: state.orderPresentation, wheelStyle: state.wheelStyle, wheelSound: state.wheelSound, excludeSelected: state.excludeSelected, excluded: Array.from(state.excluded), history: state.history.slice(0,50) }));
+        const saved = safeStorageSet(storageKey, JSON.stringify({ source: state.source, mode: state.mode, pickCount: state.pickCount, teamCount: state.teamCount, teamSize: state.teamSize, teamSplit: state.teamSplit, orderPresentation: state.orderPresentation, wheelStyle: state.wheelStyle, wheelSound: state.wheelSound, excludeSelected: state.excludeSelected, excluded: Array.from(state.excluded), history: state.history.slice(0,50) }));
+        showLocalSaveWarning(!saved);
       }
       function scheduleSave() {
         clearTimeout(saveTimer);
         saveTimer = setTimeout(saveState, 180);
       }
+      function flushCandidateEdits() {
+        // An idle tab must never rewrite a newer list saved by another tab.
+        if (saveTimer) saveState();
+      }
+      window.addEventListener('pagehide', flushCandidateEdits);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) flushCandidateEdits();
+      });
       function loadState() {
         const raw = safeStorageGet(storageKey); if (!raw) return;
         try {
@@ -2343,6 +2391,7 @@
 
       function setLanguage(language) {
         state.language = language;
+        localSaveLabels();
         if ($('.app-header #appToast.show')) {
           $('#appToastMessage').textContent = t('sampleLoaded');
           $('#appToastAction').textContent = t('undo');
