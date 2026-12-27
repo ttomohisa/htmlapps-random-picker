@@ -235,3 +235,7 @@ Wrap the candidate totals onto a new line when space is tight. Both counts fit o
 ## v1.2.3 — Interaction requirements
 
 Show the sample confirmation and Undo in the header. The pick button stays available on narrow screens and after rotation.
+
+## v1.2.4 — Interaction requirements
+
+Pending edits to the candidate list are saved when the tab is hidden or the page closes. If the browser cannot save your current list and settings, you can retry without retyping.

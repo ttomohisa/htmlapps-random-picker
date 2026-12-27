@@ -108,3 +108,39 @@ test('Clear all Undo restores the complete previous session',async()=>{
   assert.deepEqual(plain(f.api.state.history),previous.history);
   assert.deepEqual(plain(f.api.state.result),previous.result);
 });
+
+test('pagehide saves a pending input once and leaves another tab’s changes alone', () => {
+  const f = fixture();
+  const key = 'htmlapps-random-picker:state-v1';
+  const input = f.get('#candidateInput');
+  input.value = 'A\nB\nB';
+  input.dispatch('input');
+  f.page.dispatch('pagehide');
+  assert.equal(JSON.parse(f.stored.get(key)).source, input.value);
+  f.stored.set(key, '{"source":"Newer list"}');
+  f.flushTimers();
+  f.page.dispatch('pagehide');
+  assert.equal(JSON.parse(f.stored.get(key)).source, 'Newer list');
+});
+
+test('unsaved candidates remain editable and retry writes the latest list', () => {
+  const f = fixture({rejectStorage: true});
+  const input = f.get('#candidateInput');
+  const retry = f.get('#retryLocalSave');
+  const warning = f.get('#localSaveWarning');
+  input.value = 'A\nB';
+  input.dispatch('input');
+  f.document.hidden = true;
+  for (const fn of f.document.listeners.visibilitychange) fn();
+  assert.equal(warning.hidden, false);
+  assert.match(f.get('#localSaveMessage').textContent, /could not be saved/);
+  retry.dispatch('click');
+  assert.equal(warning.hidden, false);
+  assert.equal(input.value, 'A\nB');
+  input.value += '\nC';
+  input.dispatch('input');
+  f.rejectStorage(false);
+  retry.dispatch('click');
+  assert.equal(warning.hidden, true);
+  assert.equal(JSON.parse(f.stored.get('htmlapps-random-picker:state-v1')).source, 'A\nB\nC');
+});

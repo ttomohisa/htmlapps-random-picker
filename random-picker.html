@@ -1619,6 +1619,18 @@
     @media (max-width: 450px) {
       .brand:has(> #appToast.show) .brand-mark { display: none; }
     }
+    .local-save-warning:not([hidden]) {
+      grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+      padding: 10px 12px; margin-block: 10px; background: #fff8ea; color: #663f08;
+      border: 1px solid #b57f2e; border-radius: 10px; font-size: 14px; line-height: 1.55;
+    }
+    .local-save-warning span { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; }
+    .local-save-warning button {
+      min-height: 40px; padding: 6px 12px; color: inherit; background: #fff;
+      border: 1px solid currentColor; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer;
+    }
+    .local-save-warning button:hover { background: #ffefce; }
+    .local-save-warning button:focus-visible { outline: 3px solid #176b59; outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -1666,6 +1678,10 @@
           </div>
         </div>
 
+        <div id="localSaveWarning" class="local-save-warning" hidden>
+          <span role="alert" id="localSaveMessage" aria-atomic="true"></span>
+          <button type="button" id="retryLocalSave" aria-describedby="localSaveMessage"></button>
+        </div>
         <label class="sr-only" for="candidateInput" data-i18n="candidateInputLabel">候補入力</label>
         <textarea id="candidateInput" spellcheck="false" maxlength="500000" data-i18n-placeholder="candidatePlaceholder" placeholder="田中\n鈴木\n佐藤\n高木"></textarea>
 
@@ -1855,7 +1871,7 @@
 
   <footer data-bk-footer>
     <div class="footer-inner">
-      <div class="footer-meta"><span>v1.2.3</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div>
+      <div class="footer-meta"><span>v1.2.4</span><span aria-hidden="true">·</span><span><span data-bk-ja>アプリ本体</span><span data-bk-en>App license</span> MIT License</span></div>
       <a class="footer-link" href="https://github.com/ttomohisa/htmlapps-random-picker" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a>
     </div>
   </footer>
@@ -1971,9 +1987,9 @@
           <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <dl class="about-list">
-          <div class="about-row"><dt><span data-bk-ja>バージョン</span><span data-bk-en>Version</span></dt><dd id="buildVersion">1.2.3</dd></div>
+          <div class="about-row"><dt><span data-bk-ja>バージョン</span><span data-bk-en>Version</span></dt><dd id="buildVersion">1.2.4</dd></div>
           <div class="about-row"><dt><span data-bk-ja>本体ライセンス</span><span data-bk-en>App license</span></dt><dd>MIT License</dd></div>
-          <div class="about-row"><dt><span data-bk-ja>生成日時</span><span data-bk-en>Built</span></dt><dd id="builtAt">2026-12-26 07:39 UTC</dd></div>
+          <div class="about-row"><dt><span data-bk-ja>生成日時</span><span data-bk-en>Built</span></dt><dd id="builtAt">2026-12-27 15:10 UTC</dd></div>
         </dl>
         <details class="license-details" data-bk-license>
           <summary><span data-bk-ja>ライセンス全文</span><span data-bk-en>Full license text</span></summary>
@@ -1999,7 +2015,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
         </details>
-        <div data-bk-info data-name="Random Picker" data-version="1.2.3" data-built="2026-12-26 07:39 UTC" data-revision="" data-variant="">
+        <div data-bk-info data-name="Random Picker" data-version="1.2.4" data-built="2026-12-27 15:10 UTC" data-revision="" data-variant="">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
           <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-random-picker" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-random-picker</a></div>
           <div class="bk-actions">
@@ -2055,8 +2071,8 @@ SOFTWARE.</pre>
     (() => {
       'use strict';
 
-      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Random Picker","nameJa":"ランダムピッカー","slug":"htmlapps-random-picker","version":"1.2.3","description":"A random picker for draws, ordering, team making, and wheel spins.","descriptionJa":"抽選・順番決め・チーム分け・ルーレットをすぐ使えるランダムピッカーです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-random-picker"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":1,"selfExtractWarningMb":1}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-12-26T07:39:48.4518368Z","app":{"name":"Random Picker","slug":"htmlapps-random-picker","version":"1.2.3"},"dependencies":[]};
+      const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"Random Picker","nameJa":"ランダムピッカー","slug":"htmlapps-random-picker","version":"1.2.4","description":"A random picker for draws, ordering, team making, and wheel spins.","descriptionJa":"抽選・順番決め・チーム分け・ルーレットをすぐ使えるランダムピッカーです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-random-picker"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":1,"selfExtractWarningMb":1}}};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-12-27T15:10:36.2182009Z","app":{"name":"Random Picker","slug":"htmlapps-random-picker","version":"1.2.4"},"dependencies":[]};
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const $ = selector => document.querySelector(selector);
       const $$ = selector => Array.from(document.querySelectorAll(selector));
@@ -2203,15 +2219,47 @@ SOFTWARE.</pre>
 
       function safeStorageGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
       function safeStorageSet(key, value) { try { localStorage.setItem(key, value); return true; } catch { return false; } }
+      function showLocalSaveWarning(failed) {
+        const notice = $('#localSaveWarning');
+        if (notice.hidden === !failed) return;
+        notice.hidden = !failed;
+        if (failed) localSaveLabels();
+        else $('#localSaveMessage').textContent = '';
+      }
+      function localSaveLabels() {
+        if ($('#localSaveWarning').hidden) return;
+        const ja = state.language === 'ja';
+        $('#localSaveMessage').textContent = ja
+          ? '現在の候補と設定を保存できませんでした。ページを閉じる前に再試行するか、候補をコピーしてください。'
+          : 'Your current list and settings could not be saved. Try again or copy the list before leaving this page.';
+        $('#retryLocalSave').textContent = ja ? '保存を再試行' : 'Retry save';
+      }
+      $('#retryLocalSave').addEventListener('click', () => {
+        saveState();
+        if ($('#localSaveWarning').hidden) {
+          const field = $('#candidateInput');
+          if (field) field.focus();
+        }
+      });
+
       let saveTimer = 0;
       function saveState() {
         clearTimeout(saveTimer); saveTimer = 0;
-        safeStorageSet(storageKey, JSON.stringify({ source: state.source, mode: state.mode, pickCount: state.pickCount, teamCount: state.teamCount, teamSize: state.teamSize, teamSplit: state.teamSplit, orderPresentation: state.orderPresentation, wheelStyle: state.wheelStyle, wheelSound: state.wheelSound, excludeSelected: state.excludeSelected, excluded: Array.from(state.excluded), history: state.history.slice(0,50) }));
+        const saved = safeStorageSet(storageKey, JSON.stringify({ source: state.source, mode: state.mode, pickCount: state.pickCount, teamCount: state.teamCount, teamSize: state.teamSize, teamSplit: state.teamSplit, orderPresentation: state.orderPresentation, wheelStyle: state.wheelStyle, wheelSound: state.wheelSound, excludeSelected: state.excludeSelected, excluded: Array.from(state.excluded), history: state.history.slice(0,50) }));
+        showLocalSaveWarning(!saved);
       }
       function scheduleSave() {
         clearTimeout(saveTimer);
         saveTimer = setTimeout(saveState, 180);
       }
+      function flushCandidateEdits() {
+        // An idle tab must never rewrite a newer list saved by another tab.
+        if (saveTimer) saveState();
+      }
+      addEventListener('pagehide', flushCandidateEdits);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) flushCandidateEdits();
+      });
       function loadState() {
         const raw = safeStorageGet(storageKey); if (!raw) return;
         try {
@@ -2363,6 +2411,7 @@ SOFTWARE.</pre>
 
       function setLanguage(language) {
         state.language = language;
+        localSaveLabels();
         if ($('.app-header #appToast.show')) {
           $('#appToastMessage').textContent = t('sampleLoaded');
           $('#appToastAction').textContent = t('undo');
